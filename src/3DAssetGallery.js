@@ -1,31 +1,27 @@
 import React, { useState } from "react";
-import "./AssetGallery.css";
+import "./3DAssetGallery.css";
 
-function AssetGallery() {
-  const [openCategory, setOpenCategory] = useState(null);
+export default function AssetGallery3D() {
+  const [open, setOpen] = useState(null);
 
   const categories = {
-    "Magic Wand": [
-      process.env.PUBLIC_URL + "/img/art_assets/3D/MagicWand/VR_MagicWand.gif",
-    ],
-
-    "Marble Race": [
+    "Marble Race (Modular)": [
       process.env.PUBLIC_URL + "/img/art_assets/3D/MarbleRace/3D_MarbleRace_Model.png",
       process.env.PUBLIC_URL + "/img/art_assets/3D/MarbleRace/3D_MarbleRace_Parts.png",
       process.env.PUBLIC_URL + "/img/art_assets/3D/MarbleRace/VR_MarbleRace_Display1.gif",
       process.env.PUBLIC_URL + "/img/art_assets/3D/MarbleRace/VR_MarbleRace_Display2.gif",
     ],
 
-    Piano: [
+    "Piano (Interaction)": [
       process.env.PUBLIC_URL + "/img/art_assets/3D/Piano/VR_Piano.gif",
       process.env.PUBLIC_URL + "/img/art_assets/3D/Piano/VR_Piano_Hand.png",
     ],
 
-    "Ring Toss": [
+    "Ring Toss (Physics & Interaction)": [
       process.env.PUBLIC_URL + "/img/art_assets/3D/RingToss/VR_RingToss.gif",
     ],
 
-    "Sea Snail": [
+    "Sea/Slugs (Sensor System & Model)": [
       process.env.PUBLIC_URL + "/img/art_assets/3D/SeaSnail/3D_SeaSnail_Model.png",
       process.env.PUBLIC_URL + "/img/art_assets/3D/SeaSnail/3D_SeaSnail_Outline.png",
       process.env.PUBLIC_URL + "/img/art_assets/3D/SeaSnail/3D_SeaSnail_Animation.gif",
@@ -33,55 +29,43 @@ function AssetGallery() {
       process.env.PUBLIC_URL + "/img/art_assets/3D/SeaSnail/VR_Sea2.gif",
     ],
 
-    Terrain: [
+    "Terrain (Gameplay Environment)": [
       process.env.PUBLIC_URL + "/img/art_assets/3D/Terrain/3D_Terrain.png",
     ],
 
-    "AI Demos": [
+    "Rover (AI Tracker System)": [
       process.env.PUBLIC_URL + "/img/art_assets/3D/AI/VR_MarsRoverAI1.gif",
       process.env.PUBLIC_URL + "/img/art_assets/3D/AI/VR_MarsRoverAI2.gif",
     ],
   };
 
   return (
-    <div className="asset-gallery">
-      <div className="asset-link-list">
-        <h3 className="pixel-text">3D Asset Categories</h3>
-        <ul>
-          {Object.keys(categories).map((cat) => (
-            <li key={cat} onClick={() => setOpenCategory(cat)}>
-              {cat}
-            </li>
-          ))}
-        </ul>
-      </div>
+    <div>
+<h5 className="pixel-text">3D Assets</h5>
 
-      {openCategory && (
-        <div
-          className="asset-modal-overlay"
-          onClick={() => setOpenCategory(null)}
-        >
-          <div
-            className="asset-modal"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="modal-header">
-              <h2 className="pixel-text">{openCategory}</h2>
-              <button onClick={() => setOpenCategory(null)}>X</button>
-            </div>
+      <ul className="asset-list">
+        {Object.keys(categories).map((cat) => (
+          <li key={cat} onClick={() => setOpen(cat)}>
+            {cat}
+          </li>
+        ))}
+      </ul>
 
-            <div className="modal-content">
-              {categories[openCategory].map((src, idx) => (
-                <div className="asset-item" key={idx}>
-                  <img src={src} alt={openCategory + idx} />
-                </div>
+      {open && (
+        <div className="modal-bg" onClick={() => setOpen(null)}>
+<div className="modal-3d" style={{ position: "relative", maxHeight: "80vh", overflowY: "auto" }} onClick={(e) => e.stopPropagation()}>
+            <h4 className="pixel-text modal-title">{open}</h4>
+
+            <div className="modal-images">
+              {categories[open].map((img, idx) => (
+                <img key={idx} src={img} alt="" className="render-img" />
               ))}
             </div>
+
+            <button className="modal-exit-btn" onClick={() => setOpen(false)}>✕</button>
           </div>
         </div>
       )}
     </div>
   );
 }
-
-export default AssetGallery;
