@@ -1,4 +1,4 @@
-# Mingwei Zhang — Software & Game Developer
+# Mingwei Zhang: Software & Game Developer
 
 Personal portfolio showcasing gameplay development, software projects, and interactive work.
 
