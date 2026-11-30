@@ -19,10 +19,10 @@ React, JavaScript, CSS, and supporting front-end libraries. The project is devel
 
 ## Source layout
 
-- `src/App.js` — page composition and section state
-- `src/components/` — navigation, effects, and shared UI
-- `src/sections/` — portfolio content and interactive features
-- `src/data/` — technology and skills data
-- `src/styles/` — global layout, typography, and responsive styling
-- `public/video/` — gameplay previews and thumbnails
-- `public/img/` — portraits, logos, and art assets
+- `src/App.js`: page composition and section state
+- `src/components/`: navigation, effects, and shared UI
+- `src/sections/`: portfolio content and interactive features
+- `src/data/`: technology and skills data
+- `src/styles/`: global layout, typography, and responsive styling
+- `public/video/`: gameplay previews and thumbnails
+- `public/img/`: portraits, logos, and art assets
