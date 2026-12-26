@@ -5,7 +5,7 @@
 }
 
 /* "View Resume" button */
-.portfolio-app .portfolio-hero-resume-button {
+.portfolio-app .portfolio-intro-resume-button {
   appearance: none;
   background: transparent;
   border: 0;
@@ -13,14 +13,14 @@
   padding: 0;
 }
 
-.portfolio-app .portfolio-hero.portfolio-hero-banner {
+.portfolio-app .portfolio-intro.portfolio-intro-banner {
   text-align: center;
   margin: 0 auto;
   padding: 38px 28px 48px;
   max-width: 1370px;
 }
 
-.portfolio-app .portfolio-hero-intro {
+.portfolio-app .portfolio-intro-profile {
   display: grid;
   grid-template-columns: minmax(248px, 300px) minmax(0, 1fr);
   align-items: center;
@@ -30,13 +30,13 @@
   max-width: 1270px;
 }
 
-.portfolio-app .portfolio-hero-portrait {
+.portfolio-app .portfolio-intro-portrait {
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-.portfolio-app .portfolio-hero-portrait .portfolio-avatar {
+.portfolio-app .portfolio-intro-portrait .portfolio-avatar {
   display: block;
   width: clamp(240px, 19vw, 280px);
   height: clamp(240px, 19vw, 280px);
@@ -46,11 +46,11 @@
   image-rendering: pixelated;
 }
 
-.portfolio-app .portfolio-hero-copy {
+.portfolio-app .portfolio-intro-copy {
   min-width: 0;
 }
 
-.portfolio-app .portfolio-hero-copy .portfolio-eyebrow {
+.portfolio-app .portfolio-intro-copy .portfolio-eyebrow {
   line-height: 1.75;
   letter-spacing: .45px;
   color: #95dcdf;
@@ -58,7 +58,7 @@
   font-size: clamp(15px, 1.1vw, 18px);
 }
 
-.portfolio-app .portfolio-hero-copy h1.pixel-heading {
+.portfolio-app .portfolio-intro-copy h1.pixel-heading {
   font-size: clamp(29px, 3vw, 43px);
   line-height: 1.42;
   margin: 0 0 17px;
@@ -73,7 +73,7 @@
   color: #ffda8a;
 }
 
-.portfolio-app .portfolio-hero-copy .software-title {
+.portfolio-app .portfolio-intro-copy .software-title {
   font-size: clamp(14px, 1.25vw, 18px);
   line-height: 1.75;
   text-align: left;
@@ -84,7 +84,7 @@
   color: #00d4ff;
 }
 
-.portfolio-app .portfolio-hero-copy .portfolio-hero-subtitle {
+.portfolio-app .portfolio-intro-copy .portfolio-intro-subtitle {
   margin: 22px 0 26px;
   font: 21px/1.6 VT323, monospace;
   text-align: left;
@@ -94,7 +94,7 @@
   max-width: 615px;
 }
 
-.portfolio-app .portfolio-hero-copy .portfolio-hero-actions {
+.portfolio-app .portfolio-intro-copy .portfolio-intro-actions {
   display: flex;
   justify-content: flex-start;
   align-items: center;
@@ -157,17 +157,17 @@
   line-height: 1.7;
 }
 
-.portfolio-app .portfolio-hero-secondary-link:focus-visible {
+.portfolio-app .portfolio-intro-secondary-link:focus-visible {
   outline: 2px solid #ffe49d;
   outline-offset: 4px;
 }
 
-.portfolio-app .portfolio-hero-actions .portfolio-action {
+.portfolio-app .portfolio-intro-actions .portfolio-action {
   line-height: 1.5;
   font-size: 16px;
 }
 
-.portfolio-app .portfolio-hero-actions .portfolio-hero-secondary-link {
+.portfolio-app .portfolio-intro-actions .portfolio-intro-secondary-link {
   color: #9ee3e7;
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -203,7 +203,7 @@
   font-size: .9em;
 }
 
-.portfolio-app .portfolio-hero-secondary-link:hover {
+.portfolio-app .portfolio-intro-secondary-link:hover {
   color: #fff;
   background: rgba(44, 103, 106, .22);
 }
@@ -243,36 +243,36 @@
 }
 
 @media (max-width: 920px) {
-  .portfolio-app .portfolio-hero.portfolio-hero-banner {
+  .portfolio-app .portfolio-intro.portfolio-intro-banner {
     padding: 28px 18px 44px;
   }
 
-  .portfolio-app .portfolio-hero-intro {
+  .portfolio-app .portfolio-intro-profile {
     grid-template-columns: 1fr;
     text-align: center;
     gap: 21px;
   }
 
-  .portfolio-app .portfolio-hero-portrait .portfolio-avatar {
+  .portfolio-app .portfolio-intro-portrait .portfolio-avatar {
     width: 226px;
     height: 226px;
   }
 
-  .portfolio-app .portfolio-hero-copy .portfolio-eyebrow,
-  .portfolio-app .portfolio-hero-copy .software-title,
-  .portfolio-app .portfolio-hero-copy .portfolio-hero-subtitle {
+  .portfolio-app .portfolio-intro-copy .portfolio-eyebrow,
+  .portfolio-app .portfolio-intro-copy .software-title,
+  .portfolio-app .portfolio-intro-copy .portfolio-intro-subtitle {
     text-align: center;
   }
 
-  .portfolio-app #home .portfolio-hero-copy h1.pixel-heading {
+  .portfolio-app #home .portfolio-intro-copy h1.pixel-heading {
     text-align: center;
   }
 
-  .portfolio-app .portfolio-hero-copy .portfolio-hero-subtitle {
+  .portfolio-app .portfolio-intro-copy .portfolio-intro-subtitle {
     margin: 18px auto 23px;
   }
 
-  .portfolio-app .portfolio-hero-copy .portfolio-hero-actions {
+  .portfolio-app .portfolio-intro-copy .portfolio-intro-actions {
     justify-content: center;
   }
 
@@ -286,11 +286,11 @@
     font-size: 14px;
   }
 
-  .portfolio-app .portfolio-hero-actions .portfolio-action {
+  .portfolio-app .portfolio-intro-actions .portfolio-action {
     font-size: 14px;
   }
 
-  .portfolio-app .portfolio-hero-actions .portfolio-hero-secondary-link {
+  .portfolio-app .portfolio-intro-actions .portfolio-intro-secondary-link {
     font-size: 16px;
   }
 
@@ -307,7 +307,7 @@
 }
 
 @media (max-width: 640px) {
-  .portfolio-app .portfolio-hero-copy .portfolio-hero-subtitle {
+  .portfolio-app .portfolio-intro-copy .portfolio-intro-subtitle {
     font-size: 18px;
   }
 
@@ -326,25 +326,25 @@
 }
 
 @media (max-width: 540px) {
-  .portfolio-app .portfolio-hero.portfolio-hero-banner {
+  .portfolio-app .portfolio-intro.portfolio-intro-banner {
     padding: 12px 2px 35px;
   }
 
-  .portfolio-app .portfolio-hero-intro {
+  .portfolio-app .portfolio-intro-profile {
     gap: 17px;
   }
 
-  .portfolio-app .portfolio-hero-portrait .portfolio-avatar {
+  .portfolio-app .portfolio-intro-portrait .portfolio-avatar {
     width: 192px;
     height: 192px;
   }
 
-  .portfolio-app .portfolio-hero-copy h1.pixel-heading {
+  .portfolio-app .portfolio-intro-copy h1.pixel-heading {
     font-size: clamp(22px, 5.6vw, 28px);
     line-height: 1.5;
   }
 
-  .portfolio-app .portfolio-hero-copy .software-title {
+  .portfolio-app .portfolio-intro-copy .software-title {
     font-size: clamp(11px, 3.1vw, 14px);
   }
 }

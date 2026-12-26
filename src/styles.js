@@ -6,7 +6,7 @@ import "./shared/base.css";
 import "./components/effects/effects.css";
 import "./components/loading/loading.css";
 import "./components/navigation/navigation.css";
-import "./sections/hero/hero.css";
+import "./sections/intro/intro.css";
 import "./sections/about/about.css";
 import "./sections/projects/projects.css";
 import "./sections/architecture/architecture.css";

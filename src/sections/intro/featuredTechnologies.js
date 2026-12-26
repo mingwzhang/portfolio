@@ -1,4 +1,4 @@
-// Short technology list used in the expandable hero summary; detailed categories are in sections/skills-education.
+// Short technology list used in the expandable intro summary; detailed categories are in sections/skills-education.
 export const featuredTechnologies = [
   "Unity",
   "Unreal Engine",

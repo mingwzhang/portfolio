@@ -11,13 +11,13 @@ const scrollToSection = (id) => (event) => {
   window.history.replaceState(null, "", `#${id}`);
 };
 
-export default function Hero({ onResumeClick }) {
+export default function Intro({ onResumeClick }) {
   const [showAllTech, setShowAllTech] = useState(true);
 
   return (
-    <header className="portfolio-hero portfolio-hero-banner">
-      <div className="portfolio-hero-intro">
-        <div className="portfolio-hero-portrait">
+    <header className="portfolio-intro portfolio-intro-banner">
+      <div className="portfolio-intro-profile">
+        <div className="portfolio-intro-portrait">
           <img
             src={`${process.env.PUBLIC_URL}/img/profile-picture.png`}
             alt="Pixel-art portrait of Mingwei Zhang"
@@ -26,14 +26,14 @@ export default function Hero({ onResumeClick }) {
             height="260"
           />
         </div>
-        <div className="portfolio-hero-copy">
+        <div className="portfolio-intro-copy">
           <p className="portfolio-eyebrow pixel-text">WELCOME TO MY PORTFOLIO</p>
           <h1 className="pixel-text pixel-heading">Mingwei Zhang</h1>
           <p className="pixel-text pixel-subheading software-title">Software &amp; Game Developer</p>
-          <p className="portfolio-hero-subtitle">
+          <p className="portfolio-intro-subtitle">
             Gameplay programming, interactive systems, and software development.
           </p>
-          <div className="portfolio-hero-actions">
+          <div className="portfolio-intro-actions">
             <a
               className="portfolio-action portfolio-action-primary"
               href="#projects"
@@ -43,14 +43,14 @@ export default function Hero({ onResumeClick }) {
             </a>
             <button
               type="button"
-              className="portfolio-hero-secondary-link portfolio-hero-resume-button"
+              className="portfolio-intro-secondary-link portfolio-intro-resume-button"
               onClick={onResumeClick}
               aria-haspopup="dialog"
             >
               View Resume
             </button>
             <a
-              className="portfolio-hero-secondary-link"
+              className="portfolio-intro-secondary-link"
               href="https://github.com/mingwzhang"
               target="_blank"
               rel="noopener noreferrer"

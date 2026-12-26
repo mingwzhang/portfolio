@@ -8,7 +8,7 @@ import FloatingShapes from "./components/effects/FloatingShapes";
 import EffectsToggle from "./components/effects/EffectsToggle";
 import AboutMe from "./sections/about/AboutMe";
 import TopButton from "./components/navigation/TopButton";
-import Hero from "./sections/hero/Hero";
+import Intro from "./sections/intro/Intro";
 import ResumeModal from "./components/resume-modal/ResumeModal";
 import ProjectsSection from "./sections/projects/ProjectsSection";
 import ArchitectureSection from "./sections/architecture/ArchitectureSection";
@@ -34,7 +34,7 @@ function App() {
       <NavBar onResumeClick={openResume} />
 
       <main id="home" className="portfolio-main">
-        <Hero onResumeClick={openResume} />
+        <Intro onResumeClick={openResume} />
 
         <AboutMe />
 
