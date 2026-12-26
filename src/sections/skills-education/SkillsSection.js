@@ -5,7 +5,11 @@ import { skills } from "./skillsData";
 
 export default function SkillsSection() {
   return (
-    <section id="skills-section" className="portfolio-section portfolio-skills-section" aria-labelledby="portfolio-skills-heading">
+    <section
+      id="skills-section"
+      className="portfolio-section portfolio-skills-section"
+      aria-labelledby="portfolio-skills-heading"
+    >
       <SectionHeading
         kicker="03 / TECHNICAL BACKGROUND"
         id="portfolio-skills-heading"

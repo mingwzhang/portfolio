@@ -43,10 +43,7 @@ const LoadingScreen = ({ onFinish }) => {
         <div className="loading-text">LOADING {progress}%</div>
       )}
       <div className="loading-bar">
-        <div
-          className="loading-bar-inner"
-          style={{ width: `${progress}%` }}
-        ></div>
+        <div className="loading-bar-inner" style={{ width: `${progress}%` }}></div>
       </div>
     </div>
   );

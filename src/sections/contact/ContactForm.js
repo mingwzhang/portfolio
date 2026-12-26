@@ -26,10 +26,10 @@ const ContactForm = () => {
 
     try {
       await emailjs.send(
-        "service_s3eh3hi",  // Existing EmailJS service ID
+        "service_s3eh3hi", // Existing EmailJS service ID
         "template_7i16ush", // Existing EmailJS template ID
-        formData,           // Existing form field names
-        "mnQpaviz3_3d37L_1" // Existing public key (safe to include in client code)
+        formData, // Existing form field names
+        "mnQpaviz3_3d37L_1", // Existing public key (safe to include in client code)
       );
 
       setStatus("Message sent successfully!");
@@ -51,9 +51,7 @@ const ContactForm = () => {
 
   return (
     <form onSubmit={handleSubmit} className="contact-form">
-      <h4 className="pixel-text pixel-bold-title contact-title">
-        Contact Me
-      </h4>
+      <h4 className="pixel-text pixel-bold-title contact-title">Contact Me</h4>
       <div style={{ marginBottom: "1rem" }}>
         <input
           type="text"
@@ -101,10 +99,7 @@ const ContactForm = () => {
       <div className="contact-fallback">
         <p>If the form does not work, you can contact me directly:</p>
         <p>
-          Email:{" "}
-          <a href="mailto:mingw.zhang123@gmail.com">
-            mingw.zhang123@gmail.com
-          </a>
+          Email: <a href="mailto:mingw.zhang123@gmail.com">mingw.zhang123@gmail.com</a>
         </p>
       </div>
     </form>

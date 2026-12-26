@@ -4,7 +4,11 @@ import VideoCarousel from "./VideoCarousel";
 
 export default function ProjectsSection() {
   return (
-    <section id="projects" className="portfolio-section portfolio-featured-section" aria-labelledby="portfolio-projects-heading">
+    <section
+      id="projects"
+      className="portfolio-section portfolio-featured-section"
+      aria-labelledby="portfolio-projects-heading"
+    >
       <SectionHeading
         kicker="01 / SELECTED WORK"
         id="portfolio-projects-heading"

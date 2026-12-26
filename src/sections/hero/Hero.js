@@ -38,9 +38,25 @@ export default function Hero({ onResumeClick }) {
               className="portfolio-action portfolio-action-primary"
               href="#projects"
               onClick={scrollToSection("projects")}
-            >Explore projects</a>
-            <button type="button" className="portfolio-hero-secondary-link portfolio-hero-resume-button" onClick={onResumeClick} aria-haspopup="dialog">View Resume</button>
-            <a className="portfolio-hero-secondary-link" href="https://github.com/mingwzhang" target="_blank" rel="noopener noreferrer">GitHub</a>
+            >
+              Explore projects
+            </a>
+            <button
+              type="button"
+              className="portfolio-hero-secondary-link portfolio-hero-resume-button"
+              onClick={onResumeClick}
+              aria-haspopup="dialog"
+            >
+              View Resume
+            </button>
+            <a
+              className="portfolio-hero-secondary-link"
+              href="https://github.com/mingwzhang"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub
+            </a>
           </div>
         </div>
       </div>
@@ -50,12 +66,16 @@ export default function Hero({ onResumeClick }) {
         <SlideReveal id="portfolio-tech-details" open={showAllTech} className="portfolio-tech-slide">
           <div className="portfolio-tech-details portfolio-tech-list">
             <div className="portfolio-tech-strip" aria-label="Highlighted technologies">
-              {featuredTechnologies.map((name) => <span key={name}>{name}</span>)}
+              {featuredTechnologies.map((name) => (
+                <span key={name}>{name}</span>
+              ))}
               <a
                 className="portfolio-all-skills-link"
                 href="#skills-section"
                 onClick={scrollToSection("skills-section")}
-              >See all skills &amp; tools</a>
+              >
+                See all skills &amp; tools
+              </a>
             </div>
           </div>
         </SlideReveal>

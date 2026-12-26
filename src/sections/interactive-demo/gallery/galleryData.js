@@ -4,7 +4,10 @@ const image2D = (path, description) => ({ src: `${process.env.PUBLIC_URL}/img/ga
 
 export const categories2D = {
   "Character Sprites": [
-    image2D("SpriteSheets/character_spritesheet.png", "Full player animation sheet I drew, with frames for movement and combat"),
+    image2D(
+      "SpriteSheets/character_spritesheet.png",
+      "Full player animation sheet I drew, with frames for movement and combat",
+    ),
     image2D("SpriteSheets/character_example.gif", "Quick preview of the sprite in motion"),
   ],
   "Enemy Sprites": [
@@ -17,15 +20,27 @@ export const categories2D = {
     image2D("Props/Props.png", "Various props I drew for level decoration and hazards, each made as separate assets"),
   ],
   "Tileset/Tilemap & Example Usage": [
-    image2D("TerrainTilemap/Terrain_Tilesheet.png", "Tile sheet I drew containing a clean grass terrain style and an alternate corrupted style for visual contrast"),
+    image2D(
+      "TerrainTilemap/Terrain_Tilesheet.png",
+      "Tile sheet I drew containing a clean grass terrain style and an alternate corrupted style for visual contrast",
+    ),
     image2D("TerrainTilemap/Terrain_InGame.png", "Example of the clean grassy tile style applied in-game"),
-    image2D("TerrainTilemap/TerrainCorrupted_InGame.png", "Example of the corrupted tile style in use, showing a more chaotic look"),
+    image2D(
+      "TerrainTilemap/TerrainCorrupted_InGame.png",
+      "Example of the corrupted tile style in use, showing a more chaotic look",
+    ),
   ],
   "Complex Animations": [
     image2D("Animation/komachi_pose.gif", "Idle stance with subtle aura animation"),
     image2D("Animation/komachi_run.gif", "Running animation for movement or chasing"),
-    image2D("Animation/komachi_attacklist_melee.gif", "Ground melee combo animations with multiple possible transition paths"),
-    image2D("Animation/komachi_attacklist_aerial.gif", "Mid-air combo animations with multiple possible transition orders"),
+    image2D(
+      "Animation/komachi_attacklist_melee.gif",
+      "Ground melee combo animations with multiple possible transition paths",
+    ),
+    image2D(
+      "Animation/komachi_attacklist_aerial.gif",
+      "Mid-air combo animations with multiple possible transition orders",
+    ),
   ],
 };
 

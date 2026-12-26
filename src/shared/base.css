@@ -4,7 +4,7 @@
 
 /* Expand/collapse animation shared by the technology list and asset galleries. */
 /* Grid rows animate between zero and the natural content height. */
-.portfolio-v2 .slide-reveal {
+.portfolio-app .slide-reveal {
   display: grid;
   grid-template-rows: 0fr;
   visibility: hidden;
@@ -14,7 +14,7 @@
     visibility 0s linear 380ms;
 }
 
-.portfolio-v2 .slide-reveal.slide-reveal-open {
+.portfolio-app .slide-reveal.slide-reveal-open {
   grid-template-rows: 1fr;
   visibility: visible;
   opacity: 1;
@@ -23,31 +23,33 @@
     visibility 0s linear 0s;
 }
 
-.portfolio-v2 .slide-reveal-inner {
+.portfolio-app .slide-reveal-inner {
   min-height: 0;
   overflow: hidden;
 }
 
-.portfolio-v2 {
+.portfolio-app {
   color: #f1fbfc;
   --pixel-ui: "Silkscreen", "Press Start 2P", monospace;
   --pixel-display: "Press Start 2P", "Silkscreen", monospace;
   font-family: var(--pixel-ui);
 }
 
-.portfolio-v2 .portfolio-main {
+.portfolio-app .portfolio-main {
   position: relative;
   z-index: 1;
   margin: 0 auto;
   padding: 180px 22px 60px;
-}
-
-.portfolio-v2 #home {
+  padding-top: 185px;
+  width: 100%;
+  padding-left: clamp(16px, 2.25vw, 34px);
+  padding-right: clamp(16px, 2.25vw, 34px);
+  max-width: 1400px;
   scroll-margin-top: 130px;
 }
 
-.portfolio-v2 a:focus-visible,
-.portfolio-v2 button:focus-visible {
+.portfolio-app a:focus-visible,
+.portfolio-app button:focus-visible {
   outline: 3px solid #ffee8d;
   outline-offset: 3px;
 }
@@ -81,7 +83,7 @@
   border-color: #4ce6ef;
 }
 
-.portfolio-v2 .portfolio-section {
+.portfolio-app .portfolio-section {
   margin: 26px auto 0;
   border: 1px solid rgba(72,212,216,.36);
   border-radius: 12px;
@@ -90,12 +92,12 @@
   box-shadow: 0 18px 40px rgba(0,0,0,.23);
 }
 
-.portfolio-v2 .portfolio-section-heading {
+.portfolio-app .portfolio-section-heading {
   text-align: center;
   margin-bottom: 29px;
 }
 
-.portfolio-v2 .portfolio-kicker {
+.portfolio-app .portfolio-kicker {
   display: inline-block;
   color: #70e3c6;
   font-size: clamp(15px, 1.02vw, 18px) !important;
@@ -103,13 +105,13 @@
   letter-spacing: .2px;
 }
 
-.portfolio-v2 .portfolio-section-heading h2 {
+.portfolio-app .portfolio-section-heading h2 {
   margin: 13px 0 14px;
   font-size: clamp(24px, 1.75vw, 30px);
   line-height: 1.55;
 }
 
-.portfolio-v2 .portfolio-section-heading p {
+.portfolio-app .portfolio-section-heading p {
   color: #d5eded;
   margin: auto;
   line-height: 1.75;
@@ -121,7 +123,7 @@
   color: #afd0d0;
 }
 
-.portfolio-v2 .pixel-bold-title {
+.portfolio-app .pixel-bold-title {
   animation: none;
   color: #c4fff5;
   font-weight: bold;
@@ -130,32 +132,32 @@
   letter-spacing: 1px;
 }
 
-.portfolio-v2 .pixel-text,
-.portfolio-v2 .portfolio-section-heading h2 {
+.portfolio-app .pixel-text,
+.portfolio-app .portfolio-section-heading h2 {
   text-shadow: 0 0 2px rgba(89, 238, 238, .39),
                0 0 5px rgba(58, 205, 218, .14);
 }
 
-.portfolio-v2 :where( h1, h2, h3, h4, h5, h6, p, a, button, input, textarea, label, div, span:not([aria-hidden="true"]), small, strong, em, figcaption, summary, li, time, output ) {
+.portfolio-app :where( h1, h2, h3, h4, h5, h6, p, a, button, input, textarea, label, div, span:not([aria-hidden="true"]), small, strong, em, figcaption, summary, li, time, output ) {
   font-family: var(--pixel-ui) !important;
 }
 
-.portfolio-v2 :where( .portfolio-hero-copy h1.pixel-heading, .portfolio-hero-copy .software-title, .portfolio-section-heading h2, #about h2.pixel-bold-title, #skills-education h4, #skills-education h6, .portfolio-demo-description h3, .portfolio-asset-panel h5, .featured-project-copy h3 ) {
+.portfolio-app :where( .portfolio-hero-copy h1.pixel-heading, .portfolio-hero-copy .software-title, .portfolio-section-heading h2, #about h2.pixel-bold-title, #skills-education h4, #skills-education h6, .portfolio-demo-description h3, .portfolio-asset-panel h5, .featured-project-copy h3 ) {
   font-family: var(--pixel-display) !important;
 }
 
-.portfolio-v2 :is(.effects-toggle, .nav-toggle-btn, .top-button) {
+.portfolio-app :is(.effects-toggle, .nav-toggle-btn, .top-button) {
   font-size: 12px;
 }
 
-.portfolio-v2 .portfolio-main > :is(#about, .portfolio-section) {
+.portfolio-app .portfolio-main > :is(#about, .portfolio-section) {
   width: 100%;
   max-width: none;
   padding-left: clamp(18px, 2.2vw, 36px);
   padding-right: clamp(18px, 2.2vw, 36px);
 }
 
-.portfolio-v2 .portfolio-footer {
+.portfolio-app .portfolio-footer {
   font-size: 15px;
   position: relative;
   z-index: 1;
@@ -164,6 +166,12 @@
   line-height: 1.9;
   text-align: center;
   overflow-wrap: anywhere;
+  font-family: "Press Start 2P", cursive;
+  letter-spacing: 1.2px;
+  color: rgb(255, 255, 255);
+  opacity: 0.8;
+  user-select: none;
+  text-shadow: 0px 0px 6px rgba(0,255,200,0.5);
 }
 
 .pixel-text {
@@ -223,33 +231,44 @@ html {
   touch-action: auto;
 }
 
-.footer-note {
-  font-family: "Press Start 2P", cursive;
-  letter-spacing: 1.2px;
-  color: rgb(255, 255, 255);
-  opacity: 0.8;
-  user-select: none;
-  text-shadow: 0px 0px 6px rgba(0,255,200,0.5);
+@media (max-width: 640px) {
+  .portfolio-app .portfolio-main {
+    padding: 80px 12px 40px;
+    scroll-margin-top: 55px;
+  }
+  .portfolio-app .portfolio-section {
+    border-radius: 8px;
+  }
+
+  .portfolio-action {
+    padding: 9px 11px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .portfolio-app .portfolio-main {
+    padding-top: 218px;
+  }
 }
 
 @media (max-width: 768px) {
-  .portfolio-v2 .portfolio-main > :is(#about, .portfolio-section) {
+  .portfolio-app .portfolio-main > :is(#about, .portfolio-section) {
     padding: 22px 14px;
   }
 
-  .portfolio-v2 .portfolio-kicker {
+  .portfolio-app .portfolio-kicker {
     font-size: 13px !important;
   }
 
-  .portfolio-v2 .portfolio-section-heading h2 {
+  .portfolio-app .portfolio-section-heading h2 {
     font-size: 20px;
   }
 
-  .portfolio-v2 .portfolio-section-heading p {
+  .portfolio-app .portfolio-section-heading p {
     font-size: 16px;
   }
 
-  .portfolio-v2 .portfolio-footer {
+  .portfolio-app .portfolio-footer {
     padding-bottom: calc(122px + env(safe-area-inset-bottom, 0px));
     font-size: 13px;
   }
@@ -257,63 +276,26 @@ html {
   .pixel-text {
     font-size: 0.9rem;
   }
-}
-
-@media (max-width: 640px) {
-  .portfolio-v2 .portfolio-main {
-    padding: 80px 12px 40px;
-  }
-}
-
-.portfolio-v2 .portfolio-main {
-  padding-top: 185px;
-  width: 100%;
-  padding-left: clamp(16px, 2.25vw, 34px);
-  padding-right: clamp(16px, 2.25vw, 34px);
-  max-width: 1400px;
-}
-
-@media (max-width: 1100px) {
-  .portfolio-v2 .portfolio-main {
-    padding-top: 218px;
-  }
-}
-
-@media (max-width: 768px) {
-  .portfolio-v2 .portfolio-main {
+  .portfolio-app .portfolio-main {
     padding-top: 82px;
     padding-left: 12px;
     padding-right: 12px;
   }
 }
 
-@media (max-width: 640px) {
-  .portfolio-v2 .portfolio-section {
-    border-radius: 8px;
-  }
-
-  .portfolio-action {
-    padding: 9px 11px;
-  }
-
-  .portfolio-v2 #home {
-    scroll-margin-top: 55px;
-  }
-}
-
 @media (max-width: 480px) {
-  .portfolio-v2 .portfolio-main > :is(#about, .portfolio-section) {
+  .portfolio-app .portfolio-main > :is(#about, .portfolio-section) {
     padding: 18px 11px;
   }
 
-  .portfolio-v2 .portfolio-kicker {
+  .portfolio-app .portfolio-kicker {
     font-size: 12px !important;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .portfolio-v2 .slide-reveal,
-  .portfolio-v2 .slide-reveal.slide-reveal-open {
+  .portfolio-app .slide-reveal,
+  .portfolio-app .slide-reveal.slide-reveal-open {
     transition: none;
   }
 

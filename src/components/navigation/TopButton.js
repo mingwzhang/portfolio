@@ -1,4 +1,3 @@
-
 export default function TopButton() {
   const scrollToTop = () => {
     const home = document.getElementById("home");

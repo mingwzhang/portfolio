@@ -70,9 +70,7 @@ const MiniGameBox = () => {
 
     // Reposition when the container or viewport changes size.
     const container = containerRef.current;
-    const observer = typeof ResizeObserver !== "undefined"
-      ? new ResizeObserver(() => moveTarget())
-      : null;
+    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(() => moveTarget()) : null;
     if (container && observer) observer.observe(container);
     window.addEventListener("resize", moveTarget);
 

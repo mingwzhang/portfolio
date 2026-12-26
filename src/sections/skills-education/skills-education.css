@@ -1,5 +1,5 @@
 /* Skills and education */
-.portfolio-v2 #skills-section {
+.portfolio-app #skills-section {
   scroll-margin-top: 130px;
 }
 
@@ -8,24 +8,34 @@
   width: 100% !important;
   max-width: none;
   margin: 0;
+  scroll-margin-top: 80px;
 }
 
 .portfolio-skills-section #skills-education .card {
+  background-color: rgba(255, 255, 255, 0.021) !important;
+  background-image: radial-gradient(circle at 50% 50%,
+      rgba(255, 255, 255, 0.05),
+      rgba(255, 255, 255, 0.15)) !important;
+  background-blend-mode: lighten;
+  border: 2px solid rgba(0, 225, 255, 0.3);
+  border-radius: 10px;
+  box-shadow: none;
   background: rgba(65,75,81,.62);
+  padding: 8px 7px !important;
 }
 
-.portfolio-v2 #skills-education h4,
-.portfolio-v2 #skills-education h6 {
+.portfolio-app #skills-education h4,
+.portfolio-app #skills-education h6 {
   animation: none;
   text-shadow: 0 0 2px rgba(89, 238, 238, .39),
                0 0 5px rgba(58, 205, 218, .14);
 }
 
-.portfolio-v2 #skills-education .icon-wrapper img[src*="/img/skills/"] {
+.portfolio-app #skills-education .icon-wrapper img[src*="/img/skills/"] {
   image-rendering: auto;
 }
 
-.portfolio-v2 #skills-education .icon-wrapper {
+.portfolio-app #skills-education .icon-wrapper {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -45,10 +55,13 @@
   padding: 9px 3px 7px;
   cursor: default !important;
   transform: scale(1);
+  position: relative;
+  transform-origin: center;
+  transition: transform 180ms ease-out, border-color 180ms ease-out;
 }
 
-.portfolio-v2 #skills-education .icon-wrapper img,
-.portfolio-v2 #skills-education .icon-wrapper i {
+.portfolio-app #skills-education .icon-wrapper img,
+.portfolio-app #skills-education .icon-wrapper i {
   display: block;
   flex: 0 0 auto;
   max-width: 100%;
@@ -62,8 +75,8 @@
   line-height: 37px;
 }
 
-.portfolio-v2 #skills-education .icon-wrapper .icon-label,
-.portfolio-v2 #skills-education .icon-wrapper:hover .icon-label {
+.portfolio-app #skills-education .icon-wrapper .icon-label,
+.portfolio-app #skills-education .icon-wrapper:hover .icon-label {
   position: static;
   display: block;
   opacity: 1;
@@ -77,38 +90,27 @@
   text-align: center;
 }
 
-.portfolio-v2 #skills-education .icon-wrapper-education {
-  filter: none;
-}
-
-.portfolio-v2 #skills-education .card {
-  padding: 8px 7px !important;
-}
-
-.portfolio-v2 #skills-education .icon-wrapper .icon-label {
-  font-family: "VT323", "Silkscreen", monospace !important;
+.portfolio-app #skills-education .icon-wrapper .icon-label {
   color: #eaf4f5;
-  text-transform: none;
-  text-shadow: none;
 }
 
-.portfolio-v2 #skills-education .icon-wrapper .devicon-photoshop-plain {
+.portfolio-app #skills-education .icon-wrapper .devicon-photoshop-plain {
   color: #31a8ff;
 }
 
-.portfolio-v2 #skills-education .icon-wrapper .devicon-unrealengine-original {
+.portfolio-app #skills-education .icon-wrapper .devicon-unrealengine-original {
   color: #f3f7f8;
 }
 
-.portfolio-v2 #skills-education .icon-wrapper .devicon-github-original {
+.portfolio-app #skills-education .icon-wrapper .devicon-github-original {
   color: #f2f4f6;
 }
 
-.portfolio-v2 #skills-education .icon-wrapper .devicon-cplusplus-plain {
+.portfolio-app #skills-education .icon-wrapper .devicon-cplusplus-plain {
   color: #49a5e9;
 }
 
-.portfolio-v2 #skills-education h4 {
+.portfolio-app #skills-education h4 {
   line-height: 1.6;
   font-size: clamp(22px, 1.52vw, 27px);
   text-align: center;
@@ -117,12 +119,7 @@
   transform: scale(1);
 }
 
-.portfolio-v2 #skills-education h6 {
-  line-height: 1.65;
-  font-size: clamp(15px, 1.04vw, 18px);
-}
-
-.portfolio-v2 #skills-education .col-md-6:first-child .card > .d-flex.justify-content-center.flex-wrap {
+.portfolio-app #skills-education .col-md-6:first-child .card > .d-flex.justify-content-center.flex-wrap {
   flex-wrap: nowrap !important;
   align-items: stretch;
   gap: 1px;
@@ -135,42 +132,44 @@
   padding: 4px 2px 7px;
 }
 
-.portfolio-v2 #skills-education .col-md-6:last-child .card p.pixel-text {
+.portfolio-app #skills-education .col-md-6:last-child .card p.pixel-text {
   font-size: clamp(18px, 1.25vw, 20px);
   line-height: 1.7;
   letter-spacing: .08px;
   overflow-wrap: break-word;
 }
 
-.portfolio-v2 #skills-education .col-md-6:last-child .card p.pixel-text:nth-of-type(1),
-.portfolio-v2 #skills-education .col-md-6:last-child .card p.pixel-text:nth-of-type(3) {
+.portfolio-app #skills-education .col-md-6:last-child .card p.pixel-text:nth-of-type(1),
+.portfolio-app #skills-education .col-md-6:last-child .card p.pixel-text:nth-of-type(3) {
   color: #8eeed5;
   font-weight: 700;
   text-shadow: 0 0 3px rgba(93, 212, 205, .16);
 }
 
-.portfolio-v2 #skills-education .col-md-6:last-child .card p.pixel-text:nth-of-type(2) {
+.portfolio-app #skills-education .col-md-6:last-child .card p.pixel-text:nth-of-type(2) {
   color: #f0fafb;
   font-weight: 400;
 }
 
-.portfolio-v2 #skills-education .col-md-6:last-child .card p.pixel-text:nth-of-type(4) {
+.portfolio-app #skills-education .col-md-6:last-child .card p.pixel-text:nth-of-type(4) {
   color: #ffe2a1;
   font-weight: 700;
 }
 
 /* Skills readability and subtle hover emphasis. */
-.portfolio-v2 #skills-section #skills-education .icon-wrapper .icon-label {
+.portfolio-app #skills-section #skills-education .icon-wrapper .icon-label {
   font-size: 17px;
   line-height: 1.3;
   letter-spacing: 0;
   overflow-wrap: anywhere;
-}
-
-.portfolio-v2 #skills-section #skills-education .icon-wrapper {
-  position: relative;
-  transform-origin: center;
-  transition: transform 180ms ease-out, border-color 180ms ease-out;
+  bottom: 100%;
+  left: 50%;
+  border-radius: 4px;
+  transition: opacity 0.2s ease-in-out;
+  pointer-events: none;
+  font-family: "VT323", "Silkscreen", monospace !important;
+  text-transform: none;
+  text-shadow: none;
 }
 
 .icon-wrapper i {
@@ -180,6 +179,7 @@
 .icon-wrapper-education {
   position: relative;
   margin: 0.1rem;
+  filter: none;
 }
 
 .stony-brook-logo {
@@ -198,47 +198,25 @@
   margin-bottom: 1.5rem;
 }
 
-.icon-label {
-  bottom: 100%;
-  left: 50%;
-  border-radius: 4px;
-  transition: opacity 0.2s ease-in-out;
-  pointer-events: none;
-}
-
-#skills-education {
-  scroll-margin-top: 80px;
-}
-
-.card {
-  background-color: rgba(255, 255, 255, 0.021) !important;
-  background-image: radial-gradient(circle at 50% 50%,
-      rgba(255, 255, 255, 0.05),
-      rgba(255, 255, 255, 0.15)) !important;
-  background-blend-mode: lighten;
-  border: 2px solid rgba(0, 225, 255, 0.3) !important;
-  border-radius: 10px !important;
-  padding: 1rem !important;
-  box-shadow: none !important;
-}
-
 .card h6 {
   color: #ffffff;
   text-shadow: 0px 0px 6px rgba(0, 255, 255, 0.7),
     0px 0px 10px rgba(0, 162, 255, 0.5);
+  line-height: 1.65;
+  font-size: clamp(15px, 1.04vw, 18px);
 }
 
 @media (max-width: 1100px) {
-  .portfolio-v2 #skills-education > .row > .col-md-6 {
+  .portfolio-app #skills-education > .row > .col-md-6 {
     flex: 0 0 100%;
     width: 100%;
   }
 
-  .portfolio-v2 #skills-education .col-md-6:first-child .card > .d-flex.justify-content-center.flex-wrap {
+  .portfolio-app #skills-education .col-md-6:first-child .card > .d-flex.justify-content-center.flex-wrap {
     justify-content: flex-start !important;
   }
 
-  .portfolio-v2 #skills-education .icon-wrapper {
+  .portfolio-app #skills-education .icon-wrapper {
     flex-basis: 80px;
     width: 80px;
     min-width: 80px;
@@ -246,7 +224,7 @@
 }
 
 @media (max-width: 768px) {
-  .portfolio-v2 #skills-education h4 {
+  .portfolio-app #skills-education h4 {
     font-size: 20px;
     transform: scale(0.8);
     display: flex;
@@ -258,21 +236,21 @@
     flex-wrap: nowrap;
   }
 
-  .portfolio-v2 #skills-education h6 {
+  .portfolio-app #skills-education h6 {
     font-size: 14px;
   }
 
-  .portfolio-v2 #skills-education .icon-wrapper {
+  .portfolio-app #skills-education .icon-wrapper {
     flex-basis: 74px;
     width: 74px;
     min-width: 74px;
   }
 
-  .portfolio-v2 #skills-education .col-md-6:last-child .card p.pixel-text {
+  .portfolio-app #skills-education .col-md-6:last-child .card p.pixel-text {
     font-size: 17px;
   }
 
-  .portfolio-v2 #skills-section #skills-education .icon-wrapper .icon-label {
+  .portfolio-app #skills-section #skills-education .icon-wrapper .icon-label {
     font-size: 15px;
   }
 
@@ -282,17 +260,17 @@
 }
 
 @media (max-width: 640px) {
-  .portfolio-v2 #skills-section {
+  .portfolio-app #skills-section {
     scroll-margin-top: 55px;
   }
 }
 
 @media (max-width: 480px) {
-  .portfolio-v2 #skills-education .col-md-6:first-child .card > .d-flex.justify-content-center.flex-wrap {
+  .portfolio-app #skills-education .col-md-6:first-child .card > .d-flex.justify-content-center.flex-wrap {
     gap: 2px;
   }
 
-  .portfolio-v2 #skills-education .icon-wrapper {
+  .portfolio-app #skills-education .icon-wrapper {
     flex-basis: 71px;
     width: 71px;
     min-width: 71px;
@@ -300,23 +278,23 @@
 }
 
 @media (max-width: 420px) {
-  .portfolio-v2 #skills-education .col-md-6:last-child .card p.pixel-text {
+  .portfolio-app #skills-education .col-md-6:last-child .card p.pixel-text {
     font-size: 16px;
   }
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .portfolio-v2 #skills-section #skills-education .icon-wrapper:hover,
-  .portfolio-v2 #skills-section #skills-education .icon-wrapper.hover-scale:hover {
+  .portfolio-app #skills-section #skills-education .icon-wrapper:hover,
+  .portfolio-app #skills-section #skills-education .icon-wrapper.hover-scale:hover {
     transform: scale(1.16);
     z-index: 2;
   }
 }
 
 @media (hover: none), (prefers-reduced-motion: reduce) {
-  .portfolio-v2 #skills-section #skills-education .icon-wrapper,
-  .portfolio-v2 #skills-section #skills-education .icon-wrapper:hover,
-  .portfolio-v2 #skills-section #skills-education .icon-wrapper.hover-scale:hover {
+  .portfolio-app #skills-section #skills-education .icon-wrapper,
+  .portfolio-app #skills-section #skills-education .icon-wrapper:hover,
+  .portfolio-app #skills-section #skills-education .icon-wrapper.hover-scale:hover {
     transform: none;
     transition: none;
   }

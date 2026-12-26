@@ -95,11 +95,15 @@ export default function GameplayArchitecture() {
   return (
     <div className="arch-content">
       <div className="arch-introduction">
-        <span className="arch-introduction-mark" aria-hidden="true">&lt;/&gt;</span>
+        <span className="arch-introduction-mark" aria-hidden="true">
+          &lt;/&gt;
+        </span>
         <div>
           <p className="arch-introduction-heading">The concept comes before the engine.</p>
           <p className="arch-introduction-text">
-            Game engines provide different tools, but they often present the same design challenges: managing character actions, enemy decisions, interactive objects, and shared systems. I choose a structure that fits the problem, then adapt the implementation to the engine and project.
+            Game engines provide different tools, but they often present the same design challenges: managing character
+            actions, enemy decisions, interactive objects, and shared systems. I choose a structure that fits the
+            problem, then adapt the implementation to the engine and project.
           </p>
         </div>
       </div>
@@ -112,7 +116,11 @@ export default function GameplayArchitecture() {
           const Icon = system.Icon;
 
           return (
-            <article className={`arch-system ${isOpen ? "arch-system-open" : ""}`} key={system.id} aria-labelledby={headingId}>
+            <article
+              className={`arch-system ${isOpen ? "arch-system-open" : ""}`}
+              key={system.id}
+              aria-labelledby={headingId}
+            >
               <h3 className="arch-system-heading" id={headingId}>
                 <button
                   type="button"
@@ -122,19 +130,27 @@ export default function GameplayArchitecture() {
                   onClick={() => setOpenId(isOpen ? null : system.id)}
                 >
                   <span className="arch-number">{system.number}</span>
-                  <span className="arch-icon" aria-hidden="true"><Icon size={20} /></span>
+                  <span className="arch-icon" aria-hidden="true">
+                    <Icon size={20} />
+                  </span>
                   <span className="arch-toggle-copy">
                     <span className="arch-toggle-title">{system.title}</span>
                     <span className="arch-toggle-subtitle">{system.subtitle}</span>
                   </span>
-                  <FiChevronDown size={19} aria-hidden="true" className={`arch-toggle-chevron ${isOpen ? "arch-toggle-chevron-up" : ""}`} />
+                  <FiChevronDown
+                    size={19}
+                    aria-hidden="true"
+                    className={`arch-toggle-chevron ${isOpen ? "arch-toggle-chevron-up" : ""}`}
+                  />
                 </button>
               </h3>
 
               <SlideReveal id={detailsId} open={isOpen} className="arch-system-reveal">
                 <div className="arch-system-details">
                   <div className="arch-concepts" aria-label="Related concepts">
-                    {system.concepts.map((concept) => <span key={concept}>{concept}</span>)}
+                    {system.concepts.map((concept) => (
+                      <span key={concept}>{concept}</span>
+                    ))}
                   </div>
 
                   <div className="arch-detail-grid">
@@ -152,7 +168,9 @@ export default function GameplayArchitecture() {
                         <div className="arch-flow-root">{system.flowTop}</div>
                         <div className="arch-flow-connector" aria-hidden="true" />
                         <div className="arch-flow-nodes">
-                          {system.flowNodes.map((node) => <div key={node}>{node}</div>)}
+                          {system.flowNodes.map((node) => (
+                            <div key={node}>{node}</div>
+                          ))}
                         </div>
                         <p className="arch-flow-footnote">Conceptual diagram — implementation varies by project.</p>
                       </div>

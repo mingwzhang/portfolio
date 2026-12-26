@@ -1,4 +1,3 @@
-
 import React, { useRef, useState } from "react";
 import { projects } from "./projectsData";
 
@@ -104,7 +103,9 @@ function VideoCarousel() {
             type="button"
             key={project.id}
             role="tab"
-            ref={(element) => { tabRefs.current[index] = element; }}
+            ref={(element) => {
+              tabRefs.current[index] = element;
+            }}
             id={`project-tab-${project.id}`}
             aria-controls="featured-project-panel"
             aria-selected={currentIndex === index}
@@ -119,13 +120,21 @@ function VideoCarousel() {
         ))}
       </div>
 
-      <div id="featured-project-panel" role="tabpanel" aria-labelledby={`project-tab-${current.id}`} className="featured-project-detail">
+      <div
+        id="featured-project-panel"
+        role="tabpanel"
+        aria-labelledby={`project-tab-${current.id}`}
+        className="featured-project-detail"
+      >
         <div className="featured-project-media">
           <div
             className="featured-video-frame"
             onPointerDownCapture={handlePointerDown}
             onPointerUpCapture={handlePointerUp}
-            onPointerCancel={() => { pointerStart.current = null; setIsTouchingVideoControls(false); }}
+            onPointerCancel={() => {
+              pointerStart.current = null;
+              setIsTouchingVideoControls(false);
+            }}
           >
             {current.hasVideo === false ? (
               // This project has artwork in the repository but no local gameplay video.
@@ -144,19 +153,32 @@ function VideoCarousel() {
                   preload="none"
                   playsInline
                   controls={hasStarted}
-                  onPlay={() => { setHasStarted(true); setIsPlaying(true); }}
+                  onPlay={() => {
+                    setHasStarted(true);
+                    setIsPlaying(true);
+                  }}
                   onPause={() => setIsPlaying(false)}
                   onSeeking={(event) => {
                     setIsSeeking(true);
                     if (!event.currentTarget.paused) resumeAfterSeek.current = true;
                   }}
                   onSeeked={handleSeeked}
-                  onEnded={() => { resumeAfterSeek.current = false; setIsPlaying(false); }}
-                  onLoadedMetadata={(event) => { event.currentTarget.volume = 0.25; }}
+                  onEnded={() => {
+                    resumeAfterSeek.current = false;
+                    setIsPlaying(false);
+                  }}
+                  onLoadedMetadata={(event) => {
+                    event.currentTarget.volume = 0.25;
+                  }}
                   aria-label={`${current.title} gameplay video`}
                 />
                 {!hasStarted && (
-                  <button type="button" className="featured-play-button" onClick={playSelected} aria-label={`Play ${current.title} gameplay video`}>
+                  <button
+                    type="button"
+                    className="featured-play-button"
+                    onClick={playSelected}
+                    aria-label={`Play ${current.title} gameplay video`}
+                  >
                     <PlayIcon />
                   </button>
                 )}
@@ -175,18 +197,33 @@ function VideoCarousel() {
             )}
           </div>
           <div className="featured-video-controls">
-            <button type="button" onClick={() => selectIndex(currentIndex - 1)} aria-label="Previous featured project">← Previous</button>
-            <span aria-live="polite">{currentIndex + 1} / {projects.length}</span>
-            <button type="button" onClick={() => selectIndex(currentIndex + 1)} aria-label="Next featured project">Next →</button>
+            <button type="button" onClick={() => selectIndex(currentIndex - 1)} aria-label="Previous featured project">
+              ← Previous
+            </button>
+            <span aria-live="polite">
+              {currentIndex + 1} / {projects.length}
+            </span>
+            <button type="button" onClick={() => selectIndex(currentIndex + 1)} aria-label="Next featured project">
+              Next →
+            </button>
           </div>
           <section className="featured-project-metadata" aria-label="Project technologies and genres">
             <h4 className="featured-detail-label">Technology &amp; genre</h4>
             <div className="featured-project-tags">
-              {current.stack.map((tag) => <span key={tag}>{tag}</span>)}
+              {current.stack.map((tag) => (
+                <span key={tag}>{tag}</span>
+              ))}
             </div>
           </section>
           <div className="featured-project-links">
-            <a className="portfolio-action portfolio-action-primary" href={current.itchUrl} target="_blank" rel="noopener noreferrer">View game ↗</a>
+            <a
+              className="portfolio-action portfolio-action-primary"
+              href={current.itchUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View game ↗
+            </a>
           </div>
         </div>
 
@@ -211,7 +248,16 @@ function VideoCarousel() {
           </div>
         </article>
       </div>
-      <p className="portfolio-muted featured-profile-link">More projects: <a href="https://minmakesgames.itch.io/" target="_blank" rel="noopener noreferrer">itch.io</a> · <a href="https://github.com/mingwzhang" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+      <p className="portfolio-muted featured-profile-link">
+        More projects:{" "}
+        <a href="https://minmakesgames.itch.io/" target="_blank" rel="noopener noreferrer">
+          itch.io
+        </a>{" "}
+        ·{" "}
+        <a href="https://github.com/mingwzhang" target="_blank" rel="noopener noreferrer">
+          GitHub
+        </a>
+      </p>
     </div>
   );
 }

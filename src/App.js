@@ -16,8 +16,8 @@ import SkillsSection from "./sections/skills-education/SkillsSection";
 import ContactSection from "./sections/contact/ContactSection";
 
 function App() {
-  const [effectsPaused, setEffectsPaused] = useState(() =>
-    typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  const [effectsPaused, setEffectsPaused] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
   // Static public asset: available locally and from GitHub Pages without a sign-in.
   const resumeUrl = `${process.env.PUBLIC_URL}/resume/Mingwei_Zhang_Resume.pdf?v=b50a46a85478`;
@@ -26,7 +26,7 @@ function App() {
   const closeResume = useCallback(() => setResumeOpen(false), []);
 
   return (
-    <div className={`portfolio-v2${effectsPaused ? " effects-paused" : ""}`}>
+    <div className={`portfolio-app${effectsPaused ? " effects-paused" : ""}`}>
       <TopButton />
       <AnimatedBackground paused={effectsPaused} />
       <FloatingShapes />

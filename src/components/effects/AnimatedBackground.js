@@ -46,8 +46,8 @@ export default function AnimatedBackground({ paused = false }) {
       const nextBackingHeight = Math.round(nextHeight * pixelRatio);
       const dimensionsChanged = width !== nextWidth || height !== nextHeight;
 
-      if (!force && !dimensionsChanged &&
-          backingWidth === nextBackingWidth && backingHeight === nextBackingHeight) return;
+      if (!force && !dimensionsChanged && backingWidth === nextBackingWidth && backingHeight === nextBackingHeight)
+        return;
 
       width = nextWidth;
       height = nextHeight;

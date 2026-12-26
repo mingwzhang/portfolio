@@ -15,7 +15,7 @@ export default function AssetGalleryViewer({ title, type, categories }) {
   const dialogRef = useRef(null);
   const triggerRef = useRef(null);
   const dialogTitleId = `asset-viewer-${type}-title`;
-  const images = useMemo(() => activeCategory ? (categories[activeCategory] || []) : [], [activeCategory, categories]);
+  const images = useMemo(() => (activeCategory ? categories[activeCategory] || [] : []), [activeCategory, categories]);
   const selected = images[activeIndex];
 
   const openCategory = (category, event) => {
@@ -34,32 +34,38 @@ export default function AssetGalleryViewer({ title, type, categories }) {
   }, []);
 
   // Decode the requested image before switching to avoid a blank frame.
-  const showImage = useCallback((index) => {
-    if (!images.length) return;
-    const nextIndex = (index + images.length) % images.length;
-    requestedIndexRef.current = nextIndex;
-    const requestId = ++imageRequestRef.current;
-    const preload = new Image();
-    const commit = () => {
-      if (requestId === imageRequestRef.current) setActiveIndex(nextIndex);
-      preload.onload = null;
-      preload.onerror = null;
-    };
-    preload.onload = () => {
-      if (typeof preload.decode === "function") {
-        preload.decode().then(commit, commit);
-      } else {
-        commit();
-      }
-    };
-    // Advance even if an image fails to load, rather than freezing navigation.
-    preload.onerror = commit;
-    preload.src = images[nextIndex].src;
-  }, [images]);
+  const showImage = useCallback(
+    (index) => {
+      if (!images.length) return;
+      const nextIndex = (index + images.length) % images.length;
+      requestedIndexRef.current = nextIndex;
+      const requestId = ++imageRequestRef.current;
+      const preload = new Image();
+      const commit = () => {
+        if (requestId === imageRequestRef.current) setActiveIndex(nextIndex);
+        preload.onload = null;
+        preload.onerror = null;
+      };
+      preload.onload = () => {
+        if (typeof preload.decode === "function") {
+          preload.decode().then(commit, commit);
+        } else {
+          commit();
+        }
+      };
+      // Advance even if an image fails to load, rather than freezing navigation.
+      preload.onerror = commit;
+      preload.src = images[nextIndex].src;
+    },
+    [images],
+  );
 
-  const step = useCallback((direction) => {
-    showImage(requestedIndexRef.current + direction);
-  }, [showImage]);
+  const step = useCallback(
+    (direction) => {
+      showImage(requestedIndexRef.current + direction);
+    },
+    [showImage],
+  );
 
   useEffect(() => {
     if (!activeCategory) return undefined;
@@ -81,7 +87,7 @@ export default function AssetGalleryViewer({ title, type, categories }) {
       }
       if (event.key !== "Tab") return;
 
-      const buttons = [...dialogRef.current.querySelectorAll('button:not([disabled])')];
+      const buttons = [...dialogRef.current.querySelectorAll("button:not([disabled])")];
       if (!buttons.length) return;
       const first = buttons[0];
       const last = buttons[buttons.length - 1];
@@ -115,74 +121,95 @@ export default function AssetGalleryViewer({ title, type, categories }) {
               aria-label={`View ${category}, ${entries.length} examples`}
             >
               <span>{category}</span>
-              <span className="asset-category-count" aria-hidden="true">{entries.length} →</span>
+              <span className="asset-category-count" aria-hidden="true">
+                {entries.length} →
+              </span>
             </button>
           </li>
         ))}
       </ul>
 
-      {activeCategory && selected && createPortal(
-        <div
-          className={`${type === "2d" ? "modal-bg" : "modal-bg-3d"} portfolio-asset-backdrop`}
-          style={{ zIndex: 200001 }}
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) closeCategory();
-          }}
-        >
+      {activeCategory &&
+        selected &&
+        createPortal(
           <div
-            ref={dialogRef}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby={dialogTitleId}
-            aria-describedby={`asset-viewer-${type}-hint`}
-            className={`${type === "2d" ? "modal-2d" : "modal-3d"} portfolio-asset-dialog`}
+            className={`${type === "2d" ? "modal-bg" : "modal-bg-3d"} portfolio-asset-backdrop`}
+            style={{ zIndex: 200001 }}
+            onMouseDown={(event) => {
+              if (event.target === event.currentTarget) closeCategory();
+            }}
           >
-            <header className="portfolio-asset-header">
-              <div>
-                <span className="portfolio-asset-overline">{title} / {activeIndex + 1} of {images.length}</span>
-                <h4 className="pixel-text portfolio-asset-heading" id={dialogTitleId}>{activeCategory}</h4>
-              </div>
-              <button
-                type="button"
-                ref={closeRef}
-                className={type === "2d" ? "modal-exit-btn" : "modal-exit-btn-3d"}
-                aria-label="Close asset gallery"
-                onClick={closeCategory}
-              >✕</button>
-            </header>
+            <div
+              ref={dialogRef}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby={dialogTitleId}
+              aria-describedby={`asset-viewer-${type}-hint`}
+              className={`${type === "2d" ? "modal-2d" : "modal-3d"} portfolio-asset-dialog`}
+            >
+              <header className="portfolio-asset-header">
+                <div>
+                  <span className="portfolio-asset-overline">
+                    {title} / {activeIndex + 1} of {images.length}
+                  </span>
+                  <h4 className="pixel-text portfolio-asset-heading" id={dialogTitleId}>
+                    {activeCategory}
+                  </h4>
+                </div>
+                <button
+                  type="button"
+                  ref={closeRef}
+                  className={type === "2d" ? "modal-exit-btn" : "modal-exit-btn-3d"}
+                  aria-label="Close asset gallery"
+                  onClick={closeCategory}
+                >
+                  ✕
+                </button>
+              </header>
 
-            <div className="portfolio-asset-feature">
-              <img
-                src={selected.src}
-                alt={selected.description}
-                className={type === "2d" ? "portfolio-asset-illustration pixel-art" : "portfolio-asset-illustration"}
-              />
-            </div>
-            <p className="portfolio-asset-caption">{selected.description}</p>
-
-            <div className="portfolio-asset-controls" aria-label="Gallery navigation">
-              <button type="button" onClick={() => step(-1)} disabled={images.length <= 1} aria-label="Previous image">← Previous</button>
-              <div className="portfolio-asset-pagination" aria-label="Select an image">
-                {images.map((entry, index) => (
-                  <button
-                    key={`${entry.src}-${index}`}
-                    type="button"
-                    className={index === activeIndex ? "selected" : ""}
-                    aria-current={index === activeIndex ? "true" : undefined}
-                    aria-label={`Show example ${index + 1}: ${entry.description}`}
-                    onClick={() => showImage(index)}
-                  >{index + 1}</button>
-                ))}
+              <div className="portfolio-asset-feature">
+                <img
+                  src={selected.src}
+                  alt={selected.description}
+                  className={type === "2d" ? "portfolio-asset-illustration pixel-art" : "portfolio-asset-illustration"}
+                />
               </div>
-              <button type="button" onClick={() => step(1)} disabled={images.length <= 1} aria-label="Next image">Next →</button>
+              <p className="portfolio-asset-caption">{selected.description}</p>
+
+              <div className="portfolio-asset-controls" aria-label="Gallery navigation">
+                <button
+                  type="button"
+                  onClick={() => step(-1)}
+                  disabled={images.length <= 1}
+                  aria-label="Previous image"
+                >
+                  ← Previous
+                </button>
+                <div className="portfolio-asset-pagination" aria-label="Select an image">
+                  {images.map((entry, index) => (
+                    <button
+                      key={`${entry.src}-${index}`}
+                      type="button"
+                      className={index === activeIndex ? "selected" : ""}
+                      aria-current={index === activeIndex ? "true" : undefined}
+                      aria-label={`Show example ${index + 1}: ${entry.description}`}
+                      onClick={() => showImage(index)}
+                    >
+                      {index + 1}
+                    </button>
+                  ))}
+                </div>
+                <button type="button" onClick={() => step(1)} disabled={images.length <= 1} aria-label="Next image">
+                  Next →
+                </button>
+              </div>
+              <p id={`asset-viewer-${type}-hint`} className="portfolio-asset-hint">
+                Use ← → to browse and Esc to close. You can also click outside this panel.
+              </p>
             </div>
-            <p id={`asset-viewer-${type}-hint`} className="portfolio-asset-hint">
-              Use ← → to browse and Esc to close. You can also click outside this panel.
-            </p>
-          </div>
-        </div>,
-        document.body
-      )}
+          </div>,
+          document.body,
+        )}
     </div>
   );
 }

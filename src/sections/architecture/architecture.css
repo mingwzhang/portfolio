@@ -1,16 +1,16 @@
 /* Gameplay architecture cards */
 /* Gameplay architecture — self-contained accordion styling. */
-.portfolio-v2 .portfolio-architecture-section {
+.portfolio-app .portfolio-architecture-section {
   scroll-margin-top: 130px;
 }
 
-.portfolio-v2 .arch-content {
+.portfolio-app .arch-content {
   max-width: 1080px;
   margin: 0 auto;
   color: #e3eeee;
 }
 
-.portfolio-v2 .arch-introduction {
+.portfolio-app .arch-introduction {
   display: flex;
   align-items: flex-start;
   gap: 16px;
@@ -21,7 +21,7 @@
   border-radius: 7px;
 }
 
-.portfolio-v2 .arch-introduction-mark {
+.portfolio-app .arch-introduction-mark {
   flex: none;
   color: #76d9d5;
   font-family: var(--pixel-display, "Press Start 2P", monospace);
@@ -29,7 +29,7 @@
   padding-top: 4px;
 }
 
-.portfolio-v2 .arch-introduction-heading {
+.portfolio-app .arch-introduction-heading {
   margin: 0 0 6px;
   color: #b6efed;
   font-size: 19px;
@@ -37,19 +37,19 @@
   line-height: 1.55;
 }
 
-.portfolio-v2 .arch-introduction-text {
+.portfolio-app .arch-introduction-text {
   margin: 0;
   color: #c8dbdc;
   font-size: 17px;
   line-height: 1.8;
 }
 
-.portfolio-v2 .arch-system-list {
+.portfolio-app .arch-system-list {
   display: grid;
   gap: 10px;
 }
 
-.portfolio-v2 .arch-system {
+.portfolio-app .arch-system {
   border: 1px solid rgba(83, 149, 159, .45);
   background: rgba(14, 32, 40, .88);
   border-radius: 8px;
@@ -57,17 +57,17 @@
   transition: border-color 200ms ease, background-color 200ms ease;
 }
 
-.portfolio-v2 .arch-system-open {
+.portfolio-app .arch-system-open {
   border-color: rgba(102, 217, 211, .78);
   background: rgba(15, 38, 46, .92);
 }
 
-.portfolio-v2 .arch-system-heading {
+.portfolio-app .arch-system-heading {
   margin: 0;
   font: inherit;
 }
 
-.portfolio-v2 .arch-system-toggle {
+.portfolio-app .arch-system-toggle {
   display: flex;
   align-items: center;
   width: 100%;
@@ -79,16 +79,16 @@
   text-align: left;
 }
 
-.portfolio-v2 .arch-system-toggle:hover {
+.portfolio-app .arch-system-toggle:hover {
   background: rgba(67, 137, 143, .12);
 }
 
-.portfolio-v2 .arch-system-toggle:focus-visible {
+.portfolio-app .arch-system-toggle:focus-visible {
   outline: 2px solid #e6d48a;
   outline-offset: -4px;
 }
 
-.portfolio-v2 .arch-number {
+.portfolio-app .arch-number {
   flex: 0 0 29px;
   font-family: var(--pixel-display, "Press Start 2P", monospace) !important;
   color: #6abbb8;
@@ -96,7 +96,7 @@
   line-height: 1.4;
 }
 
-.portfolio-v2 .arch-icon {
+.portfolio-app .arch-icon {
   flex: 0 0 42px;
   display: grid;
   place-items: center;
@@ -107,19 +107,19 @@
   color: #89d6d4;
 }
 
-.portfolio-v2 .arch-icon svg,
-.portfolio-v2 .arch-toggle-chevron {
+.portfolio-app .arch-icon svg,
+.portfolio-app .arch-toggle-chevron {
   flex-shrink: 0;
 }
 
-.portfolio-v2 .arch-toggle-copy {
+.portfolio-app .arch-toggle-copy {
   display: grid;
   gap: 6px;
   flex: 1 1 auto;
   min-width: 0;
 }
 
-.portfolio-v2 .arch-toggle-title {
+.portfolio-app .arch-toggle-title {
   color: #d7f3ef;
   font-size: 20px;
   font-weight: 700;
@@ -127,35 +127,35 @@
   overflow-wrap: anywhere;
 }
 
-.portfolio-v2 .arch-toggle-subtitle {
+.portfolio-app .arch-toggle-subtitle {
   color: #a9c5c6;
   font-size: 15px;
   font-weight: 400;
   line-height: 1.65;
 }
 
-.portfolio-v2 .arch-toggle-chevron {
+.portfolio-app .arch-toggle-chevron {
   color: #88d6d2;
   transition: transform 220ms ease;
 }
 
-.portfolio-v2 .arch-toggle-chevron-up {
+.portfolio-app .arch-toggle-chevron-up {
   transform: rotate(180deg);
 }
 
-.portfolio-v2 .arch-system-details {
+.portfolio-app .arch-system-details {
   padding: 20px 22px 22px;
   border-top: 1px solid rgba(82, 145, 155, .34);
 }
 
-.portfolio-v2 .arch-concepts {
+.portfolio-app .arch-concepts {
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
   margin-bottom: 17px;
 }
 
-.portfolio-v2 .arch-concepts span {
+.portfolio-app .arch-concepts span {
   padding: 4px 9px;
   font-size: 13px;
   line-height: 1.55;
@@ -165,15 +165,15 @@
   border-radius: 3px;
 }
 
-.portfolio-v2 .arch-detail-grid {
+.portfolio-app .arch-detail-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(240px, .85fr);
   align-items: start;
   gap: 25px;
 }
 
-.portfolio-v2 .arch-explanation h4,
-.portfolio-v2 .arch-practice h4 {
+.portfolio-app .arch-explanation h4,
+.portfolio-app .arch-practice h4 {
   margin: 0 0 5px;
   color: #85d9d4;
   font-size: 15px;
@@ -183,9 +183,9 @@
   letter-spacing: .5px;
 }
 
-.portfolio-v2 .arch-explanation p,
-.portfolio-v2 .arch-practice p:last-child,
-.portfolio-v2 .arch-transfer p:last-child {
+.portfolio-app .arch-explanation p,
+.portfolio-app .arch-practice p:last-child,
+.portfolio-app .arch-transfer p:last-child {
   margin: 0 0 15px;
   color: #d1e0df;
   font-size: 17px;
@@ -193,18 +193,18 @@
   font-weight: 400;
 }
 
-.portfolio-v2 .arch-explanation p:last-child,
-.portfolio-v2 .arch-practice p:last-child,
-.portfolio-v2 .arch-transfer p:last-child {
+.portfolio-app .arch-explanation p:last-child,
+.portfolio-app .arch-practice p:last-child,
+.portfolio-app .arch-transfer p:last-child {
   margin-bottom: 0;
 }
 
-.portfolio-v2 .arch-detail-aside {
+.portfolio-app .arch-detail-aside {
   display: grid;
   gap: 12px;
 }
 
-.portfolio-v2 .arch-flow {
+.portfolio-app .arch-flow {
   padding: 16px 13px 13px;
   background: rgba(5, 18, 26, .57);
   border: 1px solid rgba(74, 129, 144, .39);
@@ -212,14 +212,14 @@
   text-align: center;
 }
 
-.portfolio-v2 .arch-flow-caption {
+.portfolio-app .arch-flow-caption {
   margin: 0 0 14px;
   color: #b0c8ce;
   font-size: 14px;
   line-height: 1.55;
 }
 
-.portfolio-v2 .arch-flow-root {
+.portfolio-app .arch-flow-root {
   width: fit-content;
   max-width: 100%;
   margin: 0 auto;
@@ -232,7 +232,7 @@
   border-radius: 4px;
 }
 
-.portfolio-v2 .arch-flow-connector {
+.portfolio-app .arch-flow-connector {
   height: 16px;
   width: 1px;
   background: #73c2bd;
@@ -240,7 +240,7 @@
   position: relative;
 }
 
-.portfolio-v2 .arch-flow-connector::after {
+.portfolio-app .arch-flow-connector::after {
   content: "";
   position: absolute;
   left: -4px;
@@ -250,14 +250,14 @@
   border-top: 5px solid #73c2bd;
 }
 
-.portfolio-v2 .arch-flow-nodes {
+.portfolio-app .arch-flow-nodes {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 5px;
   align-items: stretch;
 }
 
-.portfolio-v2 .arch-flow-nodes > div {
+.portfolio-app .arch-flow-nodes > div {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -272,20 +272,20 @@
   overflow-wrap: anywhere;
 }
 
-.portfolio-v2 .arch-flow-footnote {
+.portfolio-app .arch-flow-footnote {
   margin: 12px 0 0;
   color: #85a6ad;
   font-size: 12px;
   line-height: 1.6;
 }
 
-.portfolio-v2 .arch-practice {
+.portfolio-app .arch-practice {
   padding: 13px 14px;
   background: rgba(54, 86, 91, .18);
   border-left: 2px solid rgba(100, 190, 185, .7);
 }
 
-.portfolio-v2 .arch-transfer {
+.portfolio-app .arch-transfer {
   display: flex;
   align-items: baseline;
   gap: 14px;
@@ -294,7 +294,7 @@
   border-top: 1px solid rgba(80, 144, 151, .3);
 }
 
-.portfolio-v2 .arch-transfer-label {
+.portfolio-app .arch-transfer-label {
   flex: none;
   color: #8fd5cb;
   text-transform: uppercase;
@@ -303,12 +303,12 @@
   line-height: 1.65;
 }
 
-.portfolio-v2 .arch-transfer p:last-child {
+.portfolio-app .arch-transfer p:last-child {
   color: #b7cccc;
   font-size: 16px;
 }
 
-.portfolio-v2 .arch-outro {
+.portfolio-app .arch-outro {
   margin: 16px auto 0;
   color: #91abb0;
   font-size: 15px;
@@ -317,7 +317,7 @@
 }
 
 /* Architecture section heading: larger, but allowed to wrap on narrower screens. */
-.portfolio-v2 #architecture .portfolio-section-heading h2 {
+.portfolio-app #architecture .portfolio-section-heading h2 {
   font-size: clamp(22px, 1.55vw, 26px);
   line-height: 1.65;
   white-space: normal;
@@ -325,119 +325,119 @@
 }
 
 @media (max-width: 920px) {
-  .portfolio-v2 .arch-detail-grid {
+  .portfolio-app .arch-detail-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
   }
 
-  .portfolio-v2 .arch-detail-aside {
+  .portfolio-app .arch-detail-aside {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }
 
 @media (max-width: 700px) {
-  .portfolio-v2 .portfolio-architecture-section {
+  .portfolio-app .portfolio-architecture-section {
     scroll-margin-top: 55px;
   }
 
-  .portfolio-v2 .arch-introduction {
+  .portfolio-app .arch-introduction {
     padding: 13px 12px;
     gap: 9px;
   }
 
-  .portfolio-v2 .arch-introduction-mark {
+  .portfolio-app .arch-introduction-mark {
     font-size: 12px;
     padding-top: 6px;
   }
 
-  .portfolio-v2 .arch-introduction-heading {
+  .portfolio-app .arch-introduction-heading {
     font-size: 17px;
   }
 
-  .portfolio-v2 .arch-introduction-text {
+  .portfolio-app .arch-introduction-text {
     font-size: 15px;
   }
 
-  .portfolio-v2 .arch-system-toggle {
+  .portfolio-app .arch-system-toggle {
     gap: 9px;
     padding: 15px 11px;
   }
 
-  .portfolio-v2 .arch-number {
+  .portfolio-app .arch-number {
     flex-basis: 22px;
     font-size: 12px;
   }
 
-  .portfolio-v2 .arch-icon {
+  .portfolio-app .arch-icon {
     flex-basis: 34px;
     width: 34px;
     height: 34px;
   }
 
-  .portfolio-v2 .arch-toggle-title {
+  .portfolio-app .arch-toggle-title {
     font-size: 17px;
   }
 
-  .portfolio-v2 .arch-toggle-subtitle {
+  .portfolio-app .arch-toggle-subtitle {
     font-size: 14px;
   }
 
-  .portfolio-v2 .arch-system-details {
+  .portfolio-app .arch-system-details {
     padding: 14px 12px 16px;
   }
 
-  .portfolio-v2 .arch-detail-aside {
+  .portfolio-app .arch-detail-aside {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .portfolio-v2 .arch-explanation p,
-  .portfolio-v2 .arch-practice p:last-child {
+  .portfolio-app .arch-explanation p,
+  .portfolio-app .arch-practice p:last-child {
     font-size: 16px;
   }
 
-  .portfolio-v2 .arch-transfer {
+  .portfolio-app .arch-transfer {
     display: block;
   }
 
-  .portfolio-v2 .arch-transfer-label {
+  .portfolio-app .arch-transfer-label {
     display: block;
     margin-bottom: 6px;
     font-size: 13px;
   }
 
-  .portfolio-v2 .arch-transfer p:last-child {
+  .portfolio-app .arch-transfer p:last-child {
     font-size: 15px;
   }
 
-  .portfolio-v2 .arch-flow-nodes > div {
+  .portfolio-app .arch-flow-nodes > div {
     font-size: 12px;
   }
 
-  .portfolio-v2 #architecture .portfolio-section-heading h2 {
+  .portfolio-app #architecture .portfolio-section-heading h2 {
     font-size: clamp(18px, 4vw, 22px);
   }
 
-  .portfolio-v2 .arch-explanation h4,
-  .portfolio-v2 .arch-practice h4 {
+  .portfolio-app .arch-explanation h4,
+  .portfolio-app .arch-practice h4 {
     font-size: 14px;
   }
 
-  .portfolio-v2 .arch-flow-caption {
+  .portfolio-app .arch-flow-caption {
     font-size: 13px;
   }
 
-  .portfolio-v2 .arch-flow-root {
+  .portfolio-app .arch-flow-root {
     font-size: 14px;
   }
 
-  .portfolio-v2 .arch-outro {
+  .portfolio-app .arch-outro {
     font-size: 14px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .portfolio-v2 .arch-system,
-  .portfolio-v2 .arch-toggle-chevron {
+  .portfolio-app .arch-system,
+  .portfolio-app .arch-toggle-chevron {
     transition: none;
   }
 }

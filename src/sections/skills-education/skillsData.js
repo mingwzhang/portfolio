@@ -24,10 +24,16 @@ export const skills = [
   {
     category: "Design & Multimedia",
     icons: [
-      { name: "Blender", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/blender/blender-original.svg" },
+      {
+        name: "Blender",
+        src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/blender/blender-original.svg",
+      },
       { name: "Photoshop", class: "devicon-photoshop-plain colored" },
       { name: "GIMP", class: "devicon-gimp-plain colored" },
-      { name: "DaVinci Resolve", src: "https://upload.wikimedia.org/wikipedia/commons/9/90/DaVinci_Resolve_17_logo.svg" },
+      {
+        name: "DaVinci Resolve",
+        src: "https://upload.wikimedia.org/wikipedia/commons/9/90/DaVinci_Resolve_17_logo.svg",
+      },
       { name: "Aseprite", src: `${process.env.PUBLIC_URL}/img/skills/aseprite.svg` },
       { name: "Krita", src: `${process.env.PUBLIC_URL}/img/skills/krita.svg` },
       { name: "Spine2D", src: "https://styles.redditmedia.com/t5_2mvt3f/styles/communityIcon_apt5vcye2tw41.png" },

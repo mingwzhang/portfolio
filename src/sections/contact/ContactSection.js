@@ -4,7 +4,11 @@ import ContactForm from "./ContactForm";
 
 export default function ContactSection() {
   return (
-    <section id="contact" className="portfolio-section portfolio-contact-section" aria-labelledby="portfolio-contact-heading">
+    <section
+      id="contact"
+      className="portfolio-section portfolio-contact-section"
+      aria-labelledby="portfolio-contact-heading"
+    >
       <SectionHeading
         kicker="05 / GET IN TOUCH"
         id="portfolio-contact-heading"
@@ -12,8 +16,17 @@ export default function ContactSection() {
         intro="Feel free to reach out about software engineering, gameplay development, or collaboration."
       />
       <div className="portfolio-contact-actions">
-        <a href="mailto:mingw.zhang123@gmail.com" className="portfolio-action">Email</a>
-        <a href="https://www.linkedin.com/in/mingwei-zhang1/" className="portfolio-action" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:mingw.zhang123@gmail.com" className="portfolio-action">
+          Email
+        </a>
+        <a
+          href="https://www.linkedin.com/in/mingwei-zhang1/"
+          className="portfolio-action"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          LinkedIn
+        </a>
       </div>
       <ContactForm />
     </section>

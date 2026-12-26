@@ -1,11 +1,11 @@
 /* Top banner */
 /* Keep the content wrapper inside the animated row so margins collapse with it. */
-.portfolio-v2 .portfolio-tech-slide {
+.portfolio-app .portfolio-tech-slide {
   width: 100%;
 }
 
-/* Resume preview: self-contained styles so existing portfolio layouts remain unchanged. */
-.portfolio-v2 .portfolio-hero-resume-button {
+/* "View Resume" button */
+.portfolio-app .portfolio-hero-resume-button {
   appearance: none;
   background: transparent;
   border: 0;
@@ -13,28 +13,14 @@
   padding: 0;
 }
 
-.portfolio-v2 .portfolio-hero.portfolio-hero-banner {
+.portfolio-app .portfolio-hero.portfolio-hero-banner {
   text-align: center;
   margin: 0 auto;
   padding: 38px 28px 48px;
   max-width: 1370px;
 }
 
-.portfolio-all-skills-link {
-  font: 18px/1.3 VT323, monospace;
-}
-
-.portfolio-v2 .portfolio-hero h1.pixel-heading {
-  text-shadow: 0 0 3px rgba(255, 222, 139, .48),
-               0 0 7px rgba(255, 215, 118, .13);
-}
-
-.portfolio-v2 .portfolio-hero .software-title {
-  text-shadow: 0 0 3px rgba(48, 216, 238, .45),
-               0 0 6px rgba(35, 189, 215, .12);
-}
-
-.portfolio-v2 .portfolio-hero-intro {
+.portfolio-app .portfolio-hero-intro {
   display: grid;
   grid-template-columns: minmax(248px, 300px) minmax(0, 1fr);
   align-items: center;
@@ -44,25 +30,27 @@
   max-width: 1270px;
 }
 
-.portfolio-v2 .portfolio-hero-portrait {
+.portfolio-app .portfolio-hero-portrait {
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-.portfolio-v2 .portfolio-hero-portrait .portfolio-avatar {
+.portfolio-app .portfolio-hero-portrait .portfolio-avatar {
   display: block;
   width: clamp(240px, 19vw, 280px);
   height: clamp(240px, 19vw, 280px);
   object-fit: cover;
   margin: 0;
+  border: 10px solid #000;
+  image-rendering: pixelated;
 }
 
-.portfolio-v2 .portfolio-hero-copy {
+.portfolio-app .portfolio-hero-copy {
   min-width: 0;
 }
 
-.portfolio-v2 .portfolio-hero-copy .portfolio-eyebrow {
+.portfolio-app .portfolio-hero-copy .portfolio-eyebrow {
   line-height: 1.75;
   letter-spacing: .45px;
   color: #95dcdf;
@@ -70,25 +58,33 @@
   font-size: clamp(15px, 1.1vw, 18px);
 }
 
-.portfolio-v2 .portfolio-hero-copy h1.pixel-heading {
+.portfolio-app .portfolio-hero-copy h1.pixel-heading {
   font-size: clamp(29px, 3vw, 43px);
   line-height: 1.42;
   margin: 0 0 17px;
-}
-
-.portfolio-v2 #home .portfolio-hero-copy h1.pixel-heading {
+  padding: 10px 0;
+  white-space: nowrap;
+  transform: scale(1);
   text-align: left;
+  text-shadow: 0 0 3px rgba(255, 222, 139, .48),
+               0 0 7px rgba(255, 215, 118, .13);
+  letter-spacing: 2px;
+  background-color: transparent;
+  color: #ffda8a;
 }
 
-.portfolio-v2 .portfolio-hero-copy .software-title {
+.portfolio-app .portfolio-hero-copy .software-title {
   font-size: clamp(14px, 1.25vw, 18px);
   line-height: 1.75;
   text-align: left;
   letter-spacing: .3px;
   margin: 0;
+  text-shadow: 0 0 3px rgba(48, 216, 238, .45),
+               0 0 6px rgba(35, 189, 215, .12);
+  color: #00d4ff;
 }
 
-.portfolio-v2 .portfolio-hero-copy .portfolio-hero-subtitle {
+.portfolio-app .portfolio-hero-copy .portfolio-hero-subtitle {
   margin: 22px 0 26px;
   font: 21px/1.6 VT323, monospace;
   text-align: left;
@@ -98,7 +94,7 @@
   max-width: 615px;
 }
 
-.portfolio-v2 .portfolio-hero-copy .portfolio-hero-actions {
+.portfolio-app .portfolio-hero-copy .portfolio-hero-actions {
   display: flex;
   justify-content: flex-start;
   align-items: center;
@@ -106,15 +102,7 @@
   flex-wrap: wrap;
 }
 
-.portfolio-v2 .portfolio-hero-secondary-link {
-  color: #9ee3e7;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  font: 18px/1.5 VT323, monospace;
-  transition: color .15s ease;
-}
-
-.portfolio-v2 .portfolio-tech-panel {
+.portfolio-app .portfolio-tech-panel {
   margin: 44px auto 0;
   border-top: 1px solid rgba(106, 229, 229, .2);
   padding-top: 18px;
@@ -122,7 +110,7 @@
   max-width: 1070px;
 }
 
-.portfolio-v2 .portfolio-tech-toggle {
+.portfolio-app .portfolio-tech-toggle {
   display: flex;
   width: 100%;
   gap: 10px 22px;
@@ -136,45 +124,6 @@
   text-shadow: 0 0 4px rgba(76, 215, 227, .2);
   font-size: clamp(16px, 1.1vw, 19px);
   line-height: 1.55;
-}
-
-.portfolio-v2 .portfolio-tech-toggle-action {
-  font: 20px/1.3 VT323, monospace;
-  color: #c5e4e3;
-  letter-spacing: 0;
-  white-space: nowrap;
-  line-height: 1.65;
-  font-size: 17px;
-}
-
-.portfolio-v2 .portfolio-tech-details .portfolio-all-skills-link {
-  color: #a6eeec;
-  padding: 4px 7px;
-  border-radius: 3px;
-  text-underline-offset: 5px;
-  background: rgba(51, 111, 115, .17);
-  transition: background-color 160ms ease, color 160ms ease;
-}
-
-.portfolio-v2 .portfolio-hero-secondary-link:focus-visible {
-  outline: 2px solid #ffe49d;
-  outline-offset: 4px;
-}
-
-.portfolio-v2 .portfolio-hero-actions .portfolio-action {
-  line-height: 1.5;
-  font-size: 16px;
-}
-
-.portfolio-v2 .portfolio-tech-strip span {
-  overflow-wrap: anywhere;
-}
-
-.portfolio-v2 .portfolio-hero-actions .portfolio-hero-secondary-link {
-  line-height: 1.6;
-}
-
-.portfolio-v2 .portfolio-tech-panel .portfolio-tech-toggle {
   background: rgba(39, 88, 94, .30);
   border: 1px solid rgba(112, 190, 190, .38);
   border-radius: 5px;
@@ -183,27 +132,101 @@
   margin-top: 8px;
 }
 
-.portfolio-v2 .portfolio-tech-panel .portfolio-tech-toggle:hover {
+.portfolio-app .portfolio-tech-toggle-action {
+  font: 20px/1.3 VT323, monospace;
+  color: #c5e4e3;
+  letter-spacing: 0;
+  white-space: nowrap;
+  line-height: 1.65;
+  font-size: 17px;
+}
+
+.portfolio-app .portfolio-tech-details .portfolio-all-skills-link {
+  color: #a6eeec;
+  padding: 4px 7px;
+  border-radius: 3px;
+  text-underline-offset: 5px;
+  background: rgba(51, 111, 115, .17);
+  transition: background-color 160ms ease, color 160ms ease;
+  font: 18px/1.3 VT323, monospace;
+  display: inline-flex;
+  align-items: baseline;
+  margin: 0;
+  white-space: nowrap;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.portfolio-app .portfolio-hero-secondary-link:focus-visible {
+  outline: 2px solid #ffe49d;
+  outline-offset: 4px;
+}
+
+.portfolio-app .portfolio-hero-actions .portfolio-action {
+  line-height: 1.5;
+  font-size: 16px;
+}
+
+.portfolio-app .portfolio-hero-actions .portfolio-hero-secondary-link {
+  color: #9ee3e7;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font: 18px/1.5 VT323, monospace;
+  transition: color .15s ease;
+  line-height: 1.6;
+}
+
+.portfolio-app .portfolio-tech-panel .portfolio-tech-toggle:hover {
   background: rgba(46, 103, 109, .51);
   border-color: rgba(139, 224, 217, .6);
 }
 
-.portfolio-v2 .portfolio-tech-panel .portfolio-tech-toggle:focus-visible {
+.portfolio-app .portfolio-tech-panel .portfolio-tech-toggle:focus-visible {
   outline: 2px solid #ffdf90;
   outline-offset: 3px;
 }
 
-.portfolio-v2 .portfolio-tech-details .portfolio-all-skills-link:hover {
+.portfolio-app .portfolio-tech-details .portfolio-all-skills-link:hover {
   color: #fff;
   background: rgba(59, 130, 130, .37);
 }
 
-.portfolio-v2 .portfolio-tech-details .portfolio-all-skills-link:focus-visible {
+.portfolio-app .portfolio-tech-details .portfolio-all-skills-link:focus-visible {
   outline: 2px solid #ffdf90;
   outline-offset: 3px;
 }
 
-.portfolio-v2 .portfolio-tech-details .portfolio-tech-strip span {
+.portfolio-app .portfolio-tech-details .portfolio-tech-strip span::before {
+  content: "•";
+  color: #6dd0cc;
+  font-family: monospace;
+  font-size: .9em;
+}
+
+.portfolio-app .portfolio-hero-secondary-link:hover {
+  color: #fff;
+  background: rgba(44, 103, 106, .22);
+}
+
+.portfolio-app .portfolio-tech-panel .portfolio-tech-list {
+  padding: 8px 0 0;
+}
+
+.portfolio-app .portfolio-tech-panel .portfolio-tech-list .portfolio-tech-strip {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 0 auto 14px;
+  column-gap: 16px;
+  row-gap: 11px;
+  line-height: 1.65;
+}
+
+.portfolio-app .portfolio-tech-panel .portfolio-tech-list .portfolio-tech-strip > span {
+  font-size: 17px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
   display: inline-flex;
   align-items: baseline;
   gap: 6px;
@@ -219,118 +242,55 @@
   transition: none;
 }
 
-.portfolio-v2 .portfolio-tech-details .portfolio-tech-strip span::before {
-  content: "•";
-  color: #6dd0cc;
-  font-family: monospace;
-  font-size: .9em;
-}
-
-.portfolio-v2 .portfolio-hero-secondary-link:hover {
-  color: #fff;
-  background: rgba(44, 103, 106, .22);
-}
-
-.portfolio-v2 .portfolio-tech-panel .portfolio-tech-list {
-  padding: 8px 0 0;
-}
-
-.portfolio-v2 .portfolio-tech-panel .portfolio-tech-list .portfolio-tech-strip {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  flex-wrap: wrap;
-  margin: 0 auto 14px;
-  column-gap: 16px;
-  row-gap: 11px;
-  line-height: 1.65;
-}
-
-.portfolio-v2 .portfolio-tech-panel .portfolio-tech-list .portfolio-tech-strip > span {
-  font-size: 17px;
-  line-height: 1.65;
-}
-
-.portfolio-v2 .portfolio-tech-panel .portfolio-tech-list .portfolio-tech-strip > .portfolio-all-skills-link {
-  display: inline-flex;
-  align-items: baseline;
-  margin: 0;
-  white-space: nowrap;
-  font-size: 16px;
-  line-height: 1.7;
-}
-
-.pixel-heading {
-  letter-spacing: 2px;
-  background-color: transparent;
-  color: #ffda8a !important;
-}
-
-.pixel-subheading {
-  color: #00d4ff !important;
-}
-
-.profile-pic {
-  border: 10px solid #000;
-  image-rendering: pixelated;
-}
-
-#home h1.pixel-heading {
-  text-align: center;
-  padding: 10px 0;
-  white-space: nowrap;
-  transform: scale(1);
-}
-
 @media (max-width: 920px) {
-  .portfolio-v2 .portfolio-hero.portfolio-hero-banner {
+  .portfolio-app .portfolio-hero.portfolio-hero-banner {
     padding: 28px 18px 44px;
   }
 
-  .portfolio-v2 .portfolio-hero-intro {
+  .portfolio-app .portfolio-hero-intro {
     grid-template-columns: 1fr;
     text-align: center;
     gap: 21px;
   }
 
-  .portfolio-v2 .portfolio-hero-portrait .portfolio-avatar {
+  .portfolio-app .portfolio-hero-portrait .portfolio-avatar {
     width: 226px;
     height: 226px;
   }
 
-  .portfolio-v2 .portfolio-hero-copy .portfolio-eyebrow,
-  .portfolio-v2 .portfolio-hero-copy .software-title,
-  .portfolio-v2 .portfolio-hero-copy .portfolio-hero-subtitle {
+  .portfolio-app .portfolio-hero-copy .portfolio-eyebrow,
+  .portfolio-app .portfolio-hero-copy .software-title,
+  .portfolio-app .portfolio-hero-copy .portfolio-hero-subtitle {
     text-align: center;
   }
 
-  .portfolio-v2 #home .portfolio-hero-copy h1.pixel-heading {
+  .portfolio-app #home .portfolio-hero-copy h1.pixel-heading {
     text-align: center;
   }
 
-  .portfolio-v2 .portfolio-hero-copy .portfolio-hero-subtitle {
+  .portfolio-app .portfolio-hero-copy .portfolio-hero-subtitle {
     margin: 18px auto 23px;
   }
 
-  .portfolio-v2 .portfolio-hero-copy .portfolio-hero-actions {
+  .portfolio-app .portfolio-hero-copy .portfolio-hero-actions {
     justify-content: center;
   }
 
-  .portfolio-v2 .portfolio-tech-panel {
+  .portfolio-app .portfolio-tech-panel {
     margin-top: 34px;
   }
 }
 
 @media (max-width: 768px) {
-  .portfolio-v2 .portfolio-tech-toggle {
+  .portfolio-app .portfolio-tech-toggle {
     font-size: 14px;
   }
 
-  .portfolio-v2 .portfolio-hero-actions .portfolio-action {
+  .portfolio-app .portfolio-hero-actions .portfolio-action {
     font-size: 14px;
   }
 
-  .portfolio-v2 .portfolio-hero-actions .portfolio-hero-secondary-link {
+  .portfolio-app .portfolio-hero-actions .portfolio-hero-secondary-link {
     font-size: 16px;
   }
 
@@ -347,57 +307,57 @@
 }
 
 @media (max-width: 640px) {
-  .portfolio-v2 .portfolio-hero-copy .portfolio-hero-subtitle {
+  .portfolio-app .portfolio-hero-copy .portfolio-hero-subtitle {
     font-size: 18px;
   }
 
-  .portfolio-v2 .portfolio-tech-panel .portfolio-tech-list .portfolio-tech-strip {
+  .portfolio-app .portfolio-tech-panel .portfolio-tech-list .portfolio-tech-strip {
     column-gap: 11px;
     row-gap: 8px;
   }
 
-  .portfolio-v2 .portfolio-tech-panel .portfolio-tech-list .portfolio-tech-strip > span {
+  .portfolio-app .portfolio-tech-panel .portfolio-tech-list .portfolio-tech-strip > span {
     font-size: 14px;
   }
 
-  .portfolio-v2 .portfolio-tech-panel .portfolio-tech-list .portfolio-tech-strip > .portfolio-all-skills-link {
+  .portfolio-app .portfolio-tech-panel .portfolio-tech-list .portfolio-tech-strip > .portfolio-all-skills-link {
     font-size: 14px;
   }
 }
 
 @media (max-width: 540px) {
-  .portfolio-v2 .portfolio-hero.portfolio-hero-banner {
+  .portfolio-app .portfolio-hero.portfolio-hero-banner {
     padding: 12px 2px 35px;
   }
 
-  .portfolio-v2 .portfolio-hero-intro {
+  .portfolio-app .portfolio-hero-intro {
     gap: 17px;
   }
 
-  .portfolio-v2 .portfolio-hero-portrait .portfolio-avatar {
+  .portfolio-app .portfolio-hero-portrait .portfolio-avatar {
     width: 192px;
     height: 192px;
   }
 
-  .portfolio-v2 .portfolio-hero-copy h1.pixel-heading {
+  .portfolio-app .portfolio-hero-copy h1.pixel-heading {
     font-size: clamp(22px, 5.6vw, 28px);
     line-height: 1.5;
   }
 
-  .portfolio-v2 .portfolio-hero-copy .software-title {
+  .portfolio-app .portfolio-hero-copy .software-title {
     font-size: clamp(11px, 3.1vw, 14px);
   }
 }
 
 @media (max-width: 480px) {
-  .portfolio-v2 .portfolio-tech-toggle {
+  .portfolio-app .portfolio-tech-toggle {
     font-size: 13px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .portfolio-v2 .portfolio-tech-panel .portfolio-tech-toggle,
-  .portfolio-v2 .portfolio-tech-details .portfolio-all-skills-link {
+  .portfolio-app .portfolio-tech-panel .portfolio-tech-toggle,
+  .portfolio-app .portfolio-tech-details .portfolio-all-skills-link {
     transition: none;
   }
 }

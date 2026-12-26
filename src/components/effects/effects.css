@@ -51,9 +51,9 @@
   animation: impact-spark .43s cubic-bezier(.14,.55,.36,1) var(--spark-delay) both;
 }
 
-.portfolio-v2.effects-paused .animated-background,
-.portfolio-v2.effects-paused .floating-shapes-container,
-.portfolio-v2.effects-paused .floating-shape {
+.portfolio-app.effects-paused .animated-background,
+.portfolio-app.effects-paused .floating-shapes-container,
+.portfolio-app.effects-paused .floating-shape {
   animation-play-state: paused !important;
 }
 
@@ -81,7 +81,7 @@
   outline-offset: 3px;
 }
 
-.portfolio-v2 .floating-shape {
+.portfolio-app .floating-shape {
   box-shadow: 0 0 5px rgba(77, 217, 163, .19) !important;
   filter: drop-shadow(0 0 3px rgba(81, 231, 175, .15));
   position: absolute;

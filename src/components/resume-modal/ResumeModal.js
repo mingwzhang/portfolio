@@ -28,7 +28,7 @@ export default function ResumeModal({ open, onClose, resumeUrl }) {
       if (event.key !== "Tab" || !modalRef.current) return;
 
       const controls = Array.from(
-        modalRef.current.querySelectorAll('button:not([disabled]), a[href], iframe:not([tabindex="-1"])')
+        modalRef.current.querySelectorAll('button:not([disabled]), a[href], iframe:not([tabindex="-1"])'),
       );
       if (!controls.length) return;
       const first = controls[0];
@@ -36,7 +36,10 @@ export default function ResumeModal({ open, onClose, resumeUrl }) {
       if (event.shiftKey && (document.activeElement === first || !modalRef.current.contains(document.activeElement))) {
         event.preventDefault();
         last.focus();
-      } else if (!event.shiftKey && (document.activeElement === last || !modalRef.current.contains(document.activeElement))) {
+      } else if (
+        !event.shiftKey &&
+        (document.activeElement === last || !modalRef.current.contains(document.activeElement))
+      ) {
         event.preventDefault();
         first.focus();
       }
@@ -104,10 +107,19 @@ export default function ResumeModal({ open, onClose, resumeUrl }) {
       >
         <header className="resume-modal-header">
           <div className="resume-modal-heading">
-            <span className="resume-modal-kicker"><FiFileText aria-hidden="true" /> PDF DOCUMENT</span>
+            <span className="resume-modal-kicker">
+              <FiFileText aria-hidden="true" /> PDF DOCUMENT
+            </span>
             <h2 id="resume-modal-title">Resume</h2>
           </div>
-          <button type="button" className="resume-modal-close" onClick={onClose} aria-label="Close resume" ref={closeRef} tabIndex={open ? 0 : -1}>
+          <button
+            type="button"
+            className="resume-modal-close"
+            onClick={onClose}
+            aria-label="Close resume"
+            ref={closeRef}
+            tabIndex={open ? 0 : -1}
+          >
             <FiX aria-hidden="true" size={22} />
           </button>
         </header>
@@ -126,17 +138,26 @@ export default function ResumeModal({ open, onClose, resumeUrl }) {
             <div className="resume-modal-message" role="status">
               <FiFileText size={38} aria-hidden="true" />
               <p>The resume PDF is not available yet.</p>
-              <p className="resume-modal-message-detail">Add <code>public/resume/Mingwei_Zhang_Resume.pdf</code> to the portfolio, then publish the updated site.</p>
+              <p className="resume-modal-message-detail">
+                Add <code>public/resume/Mingwei_Zhang_Resume.pdf</code> to the portfolio, then publish the updated site.
+              </p>
             </div>
           ) : (
-            <div className={`resume-modal-preview-shield${showPreview ? " resume-modal-preview-shield-ready" : ""}`} aria-hidden={showPreview}>
+            <div
+              className={`resume-modal-preview-shield${showPreview ? " resume-modal-preview-shield-ready" : ""}`}
+              aria-hidden={showPreview}
+            >
               {!showPreview && (
                 <div className="resume-modal-preview-wait" role="status">
                   <FiFileText size={32} aria-hidden="true" />
                   <p>Loading resume preview…</p>
                   {loadTimedOut && (
                     <p className="resume-modal-preview-fallback">
-                      Taking longer than expected. <a href={resumeUrl} target="_blank" rel="noopener noreferrer">Open PDF directly</a>.
+                      Taking longer than expected.{" "}
+                      <a href={resumeUrl} target="_blank" rel="noopener noreferrer">
+                        Open PDF directly
+                      </a>
+                      .
                     </p>
                   )}
                 </div>
@@ -146,6 +167,6 @@ export default function ResumeModal({ open, onClose, resumeUrl }) {
         </div>
       </section>
     </div>,
-    document.body
+    document.body,
   );
 }

@@ -5,9 +5,11 @@ export const projects = [
     title: "Fides Corvi",
     label: "Collaborative game jam · 2026",
     stack: ["Godot", "Interactive Fiction", "Turn-Based Combat"],
-    summary: "A story-driven escape adventure about trust, dialogue and battles, made by a three-person team in seven days for Brackeys Game Jam 2026.2.",
+    summary:
+      "A story-driven escape adventure about trust, dialogue and battles, made by a three-person team in seven days for Brackeys Game Jam 2026.2.",
     role: "Programming / Technical Integration / Game Design",
-    contribution: "Handled the game's programming and overall technical architecture, integrating third-party systems and team-created assets, refining gameplay and UI interactions, and resolving technical issues while collaborating on game design.",
+    contribution:
+      "Handled the game's programming and overall technical architecture, integrating third-party systems and team-created assets, refining gameplay and UI interactions, and resolving technical issues while collaborating on game design.",
     video: "projects/fides-corvi/preview.mp4",
     image: "projects/fides-corvi/cover.png",
     itchUrl: "https://amethyscent.itch.io/fides-corvi",
@@ -17,9 +19,11 @@ export const projects = [
     title: "Choco Milk Scramble",
     label: "Collaborative game jam · 2026",
     stack: ["Godot", "2D Fighting"],
-    summary: "A hand-drawn 2D boss fight over the last bottle of chocolate milk, built around dodging attack patterns, counterattacking, and a two-phase showdown.",
+    summary:
+      "A hand-drawn 2D boss fight over the last bottle of chocolate milk, built around dodging attack patterns, counterattacking, and a two-phase showdown.",
     role: "Lead developer / programmer / animator",
-    contribution: "As lead developer and sole programmer, built gameplay systems, combat mechanics, and randomized boss attack patterns, while also handling animation.",
+    contribution:
+      "As lead developer and sole programmer, built gameplay systems, combat mechanics, and randomized boss attack patterns, while also handling animation.",
     video: "projects/choco-milk-scramble/preview.mp4",
     image: "projects/choco-milk-scramble/cover.png",
     itchUrl: "https://minmakesgames.itch.io/choco-milk-scramble",
@@ -29,9 +33,11 @@ export const projects = [
     title: "Holly’s Splendid Sugar Rush Rally",
     label: "Collaborative game jam · 2026",
     stack: ["Godot", "Action Platformer"],
-    summary: "A candy-themed 2D action platformer created for Brackeys Game Jam 2026.1 and later expanded with more levels, boss fights, and gameplay systems.",
+    summary:
+      "A candy-themed 2D action platformer created for Brackeys Game Jam 2026.1 and later expanded with more levels, boss fights, and gameplay systems.",
     role: "Lead developer / programmer / technical artist / 2D animator",
-    contribution: "From its original game-jam version through the expanded release, led development of the project, implementing gameplay systems and boss AI while also contributing to game design, technical art, visual effects, and 2D animation.",
+    contribution:
+      "From its original game-jam version through the expanded release, led development of the project, implementing gameplay systems and boss AI while also contributing to game design, technical art, visual effects, and 2D animation.",
     video: "projects/hssrr/preview.mp4",
     image: "projects/hssrr/cover.jpg",
     itchUrl: "https://minmakesgames.itch.io/hollys-splendid-sugar-rush-rally",
@@ -43,7 +49,8 @@ export const projects = [
     stack: ["Godot", "2D Platformer"],
     summary: "A five-level platformer set inside a digital world that is falling apart, ending in a boss encounter.",
     role: "Solo developer",
-    contribution: "Designed and developed the game independently, including varied platforming levels, combat and movement mechanics.",
+    contribution:
+      "Designed and developed the game independently, including varied platforming levels, combat and movement mechanics.",
     video: "projects/errori/preview.mp4",
     image: "projects/errori/cover.jpg",
     itchUrl: "https://minmakesgames.itch.io/error",
@@ -55,7 +62,8 @@ export const projects = [
     stack: ["Unreal Engine", "3D Action"],
     summary: "A third-person action game built around high-mobility combat and fighting fire-themed enemies.",
     role: "Development and QA contributor",
-    contribution: "Assisted with the later stages of development and quality assurance on a collaborative Unreal Engine project.",
+    contribution:
+      "Assisted with the later stages of development and quality assurance on a collaborative Unreal Engine project.",
     video: "projects/blaze/preview.mp4",
     image: "projects/blaze/cover.jpg",
     itchUrl: "https://anoymous1.itch.io/ffblaze",
@@ -65,9 +73,11 @@ export const projects = [
     title: "Ash: Protector of Ignicity",
     label: "Team internship project · 2022",
     stack: ["Unity", "C#", "3D Action Adventure"],
-    summary: "A third-person adventure in which the player explores environments, activates totems and battles enemies.",
+    summary:
+      "A third-person adventure in which the player explores environments, activates totems and battles enemies.",
     role: "Gameplay programming, AI and content development",
-    contribution: "Contributed C# programming, enemy NPC behavior, creature rigging and animation, and level design for two levels.",
+    contribution:
+      "Contributed C# programming, enemy NPC behavior, creature rigging and animation, and level design for two levels.",
     video: "projects/ash/preview.mp4",
     image: "projects/ash/cover.jpg",
     itchUrl: "https://minmakesgames.itch.io/ash-protector-of-ignicity",
@@ -77,9 +87,11 @@ export const projects = [
     title: "Project IOTA",
     label: "Team internship project · 2022",
     stack: ["Unity", "C#", "First-Person Puzzle"],
-    summary: "A first-person puzzle and exploration game set inside a space base, with interactable systems and enemy encounters.",
+    summary:
+      "A first-person puzzle and exploration game set inside a space base, with interactable systems and enemy encounters.",
     role: "Gameplay and AI programming",
-    contribution: "Programmed player controls, interactions, minigames, health and stamina systems, and enemy NPC AI; also created 3D assets.",
+    contribution:
+      "Programmed player controls, interactions, minigames, health and stamina systems, and enemy NPC AI; also created 3D assets.",
     video: "projects/iota/preview.mp4",
     image: "projects/iota/cover.jpg",
     itchUrl: "https://minmakesgames.itch.io/project-iota",

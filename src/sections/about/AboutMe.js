@@ -7,8 +7,8 @@ const background =
   "Alongside my graduate studies in Computer Science at Queens College, I’ve worked with teams to bring game projects from initial planning to completion under tight deadlines. I expect to graduate with my M.A. in December 2026.";
 
 function AboutMe() {
-  const [skipTyping, setSkipTyping] = useState(() =>
-    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches || false
+  const [skipTyping, setSkipTyping] = useState(
+    () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches || false,
   );
   const typingFinished = useRef(false);
 
@@ -29,7 +29,8 @@ function AboutMe() {
         {skipTyping ? (
           <>
             {introduction}
-            <br /><br />
+            <br />
+            <br />
             {background}
           </>
         ) : (
@@ -41,7 +42,9 @@ function AboutMe() {
                 .pauseFor(150)
                 .typeString("<br/><br/>")
                 .typeString(background)
-                .callFunction(() => { typingFinished.current = true; })
+                .callFunction(() => {
+                  typingFinished.current = true;
+                })
                 .start();
             }}
           />

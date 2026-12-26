@@ -121,6 +121,9 @@
   background: rgba(0,0,0,.55);
   border: 1px solid rgba(66, 214, 212, .22);
   border-radius: 6px;
+  height: clamp(260px, 52vh, 480px);
+  min-height: 0;
+  overflow: hidden;
 }
 
 .portfolio-asset-illustration.pixel-art {
@@ -186,11 +189,6 @@
 }
 
 /* Hold the image viewport at a stable height when changing gallery images. */
-.portfolio-asset-dialog .portfolio-asset-feature {
-  height: clamp(260px, 52vh, 480px);
-  min-height: 0;
-  overflow: hidden;
-}
 
 .portfolio-asset-dialog .portfolio-asset-illustration {
   display: block;
@@ -204,10 +202,6 @@
 @media (max-width: 640px) {
   .portfolio-asset-header {
     padding: 10px 12px;
-  }
-
-  .portfolio-asset-feature {
-    margin: 10px 10px 6px;
   }
 
   .portfolio-asset-caption {
@@ -227,6 +221,7 @@
 
   .portfolio-asset-dialog .portfolio-asset-feature {
     height: clamp(180px, 43vh, 340px);
+    margin: 10px 10px 6px;
   }
 }
 
