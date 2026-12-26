@@ -1,6 +1,6 @@
 
 import React, { useRef, useState } from "react";
-import { projects } from "../../data/projects";
+import { projects } from "./projectsData";
 
 const PlayIcon = () => (
   <span aria-hidden="true">

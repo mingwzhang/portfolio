@@ -1,4 +1,4 @@
-// Shared portfolio technology inventories. Edit names, logos, and categories here.
+// Skill categories. Edit names, logos, and categories here.
 export const skills = [
   {
     category: "Programming Languages",
@@ -49,10 +49,4 @@ export const skills = [
       { name: "SQLite", class: "devicon-sqlite-plain colored" },
     ],
   },
-];
-
-// Short technology list used in the expandable hero summary; detailed categories are above.
-export const featuredTechnologies = [
-  "Unity", "Unreal Engine", "Godot", "C#", "Python", "Java",
-  "JavaScript", "React", "C++", "HTML / CSS", "MySQL",
 ];

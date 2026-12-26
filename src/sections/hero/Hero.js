@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import SlideReveal from "../../components/common/SlideReveal";
-import { featuredTechnologies } from "../../data/skills";
+import SlideReveal from "../../shared/SlideReveal";
+import { featuredTechnologies } from "./featuredTechnologies";
 
 const scrollToSection = (id) => (event) => {
   event.preventDefault();

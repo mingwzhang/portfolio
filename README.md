@@ -26,11 +26,13 @@ npm start
 
 ## Source layout
 
-- `src/App.js`: page composition
-- `src/sections/`: one folder per page section (hero, about, projects, architecture, skills, interactive, gallery, contact)
-- `src/components/`: navigation, effects, and shared UI
-- `src/data/`: project, gallery, and skills content
-- `src/styles/`: one stylesheet per part of the page (`base.css` holds shared styles); load order is set in `src/styles/index.js`
+Each part of the page keeps its component, styles and text content in one folder.
+
+- `src/sections/<section>/`: hero, about, projects, architecture, skills-education, interactive-demo (with its asset gallery), contact
+- `src/components/`: site-wide pieces: navigation, effects, loading screen, resume viewer
+- `src/shared/`: styles and components used across sections
+- `src/App.js`: the order of the sections
+- `src/styles.js`: the order the stylesheets load in
 - `public/projects/<project>/`: each featured project's clip and cover image
 - `public/img/`: portrait, logos, mini-game and gallery art
 - `public/resume/`: resume PDF

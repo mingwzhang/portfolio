@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import SlideReveal from "../../components/common/SlideReveal";
+import SlideReveal from "../../shared/SlideReveal";
 import { FiChevronDown, FiGitBranch, FiCpu, FiMousePointer, FiLayers } from "react-icons/fi";
 
 const systems = [
