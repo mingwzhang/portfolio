@@ -4,17 +4,19 @@ import MiniGameBox from "./MiniGameBox";
 import AssetGallery2D from "../gallery/AssetGallery2D";
 import AssetGallery3D from "../gallery/AssetGallery3D";
 import SlideReveal from "../../components/common/SlideReveal";
+import SectionHeading from "../../components/common/SectionHeading";
 
 export default function InteractiveDemo() {
   const [showAssets, setShowAssets] = useState(true);
 
   return (
         <section id="more-work" className="portfolio-section portfolio-more-work" aria-labelledby="more-work-heading">
-          <div className="portfolio-section-heading">
-            <span className="portfolio-kicker">04 / EXPLORE MORE</span>
-            <h2 id="more-work-heading" className="pixel-text pixel-bold-title">Interactive Demo &amp; Assets</h2>
-            <p>A playable React mini-game and examples of 2D and 3D development work.</p>
-          </div>
+          <SectionHeading
+            kicker="04 / EXPLORE MORE"
+            id="more-work-heading"
+            title={"Interactive Demo & Assets"}
+            intro="A playable React mini-game and examples of 2D and 3D development work."
+          />
           <div className="portfolio-demo-panel">
             <div className="portfolio-demo-description">
               <span className="portfolio-kicker">BUILT INTO THIS WEBSITE</span>

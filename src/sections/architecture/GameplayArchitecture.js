@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import SlideReveal from "../../components/common/SlideReveal";
 import { FiChevronDown, FiGitBranch, FiCpu, FiMousePointer, FiLayers } from "react-icons/fi";
-import "./GameplayArchitecture.css";
 
 const systems = [
   {

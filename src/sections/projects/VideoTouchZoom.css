@@ -1,6 +1,0 @@
-/* Touch interaction for featured videos only; main page scrolling is in global-base.css. */
-@media (pointer: coarse) {
-  .featured-video-frame {
-    touch-action: manipulation;
-  }
-}

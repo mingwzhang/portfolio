@@ -1,15 +1,4 @@
-/* Resume preview: self-contained styles so existing portfolio layouts remain unchanged. */
-.portfolio-v2 .portfolio-hero-resume-button {
-  appearance: none;
-  background: transparent;
-  border: 0;
-  border-radius: 2px;
-  padding: 0;
-  margin: 0;
-  cursor: pointer;
-  font-family: inherit;
-}
-
+/* Resume viewer */
 .resume-modal-backdrop {
   position: fixed;
   inset: 0;
@@ -21,8 +10,8 @@
   padding: 6px;
   overscroll-behavior: contain;
 }
+
 .resume-modal-panel {
-  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   width: min(100%, 1040px);
@@ -36,6 +25,7 @@
   box-shadow: 0 24px 85px rgba(0, 0, 0, .75);
   color: #e3f6f4;
 }
+
 .resume-modal-header {
   display: flex;
   align-items: center;
@@ -44,9 +34,13 @@
   flex: 0 0 auto;
   padding: 8px 14px;
   background: #102b36;
+  border-bottom: 1px solid #385f68;
 }
-.resume-modal-header { border-bottom: 1px solid #385f68; }
-.resume-modal-heading { min-width: 0; }
+
+.resume-modal-heading {
+  min-width: 0;
+}
+
 .resume-modal-kicker {
   display: inline-flex;
   gap: 8px;
@@ -54,11 +48,13 @@
   color: #8dd5d4;
   font: 12px/1.5 'Silkscreen', 'Press Start 2P', monospace;
 }
+
 .resume-modal-header h2 {
   margin: 4px 0 0;
   color: #e5f9f6;
   font: 20px/1.5 'Silkscreen', 'Press Start 2P', monospace;
 }
+
 .resume-modal-close {
   display: grid;
   place-items: center;
@@ -69,22 +65,28 @@
   border-radius: 5px;
   background: #153b49;
   color: #eaffff;
-  cursor: pointer;
 }
-.resume-modal-close:hover { background: #24566a; }
+
+.resume-modal-close:hover {
+  background: #24566a;
+}
+
+/* Cover the browser's native PDF loading/toolbar flash until it is stable. */
 .resume-modal-viewer {
   flex: 1 1 auto;
   min-height: 0;
   display: flex;
   background: #263942;
+  position: relative;
 }
+
 .resume-modal-viewer iframe {
   display: block;
   width: 100%;
   height: 100%;
-  border: 0;
   background: white;
 }
+
 .resume-modal-message {
   display: flex;
   flex-direction: column;
@@ -98,17 +100,24 @@
   color: #c7e5e5;
   font: 18px/1.5 'VT323', monospace;
 }
-.resume-modal-message p { margin: 0; }
-.resume-modal-message-detail { max-width: 600px; font-size: 15px; }
-.resume-modal-message code { color: #b7f2df; font: inherit; }
-.resume-modal-close:focus-visible { outline: 3px solid #ffdd7b; outline-offset: 3px; }
-@media (max-width: 680px) {
-  .resume-modal-backdrop { padding: 4px; }
-  .resume-modal-panel { height: calc(100dvh - 8px); }
-  .resume-modal-header { padding: 7px 10px; }
+
+.resume-modal-message p {
+  margin: 0;
 }
-@media (prefers-reduced-motion: reduce) {
-  .resume-modal-close { transition: none; }
+
+.resume-modal-message-detail {
+  max-width: 600px;
+  font-size: 15px;
+}
+
+.resume-modal-message code {
+  color: #b7f2df;
+  font: inherit;
+}
+
+.resume-modal-close:focus-visible {
+  outline: 3px solid #ffdd7b;
+  outline-offset: 3px;
 }
 
 /* Keep the PDF viewer loaded between opens, but make the closed modal inert. */
@@ -117,8 +126,6 @@
   pointer-events: none;
 }
 
-/* Cover the browser's native PDF loading/toolbar flash until it is stable. */
-.resume-modal-viewer { position: relative; }
 .resume-modal-preview-shield {
   position: absolute;
   inset: 0;
@@ -130,22 +137,57 @@
   opacity: 1;
   transition: opacity .12s ease;
 }
+
 .resume-modal-preview-shield.resume-modal-preview-shield-ready {
   opacity: 0;
   visibility: hidden;
   transition: opacity .12s ease, visibility 0s linear .12s;
   pointer-events: none;
 }
+
 .resume-modal-preview-wait {
   text-align: center;
   font: 18px/1.5 'VT323', monospace;
   color: #c7e5e5;
   padding: 20px;
 }
-.resume-modal-preview-wait p { margin: 8px 0 0; }
-.resume-modal-preview-fallback { font-size: 16px; }
-.resume-modal-preview-fallback a { color: #b7f2df; }
+
+.resume-modal-preview-wait p {
+  margin: 8px 0 0;
+}
+
+.resume-modal-preview-fallback {
+  font-size: 16px;
+}
+
+.resume-modal-preview-fallback a {
+  color: #b7f2df;
+}
+
+@media (max-width: 680px) {
+  .resume-modal-backdrop {
+    padding: 4px;
+  }
+
+  .resume-modal-panel {
+    height: calc(100dvh - 8px);
+  }
+
+  .resume-modal-header {
+    padding: 7px 10px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .resume-modal-preview-shield { transition: none; }
-  .resume-modal-preview-shield.resume-modal-preview-shield-ready { transition: none; }
+  .resume-modal-close {
+    transition: none;
+  }
+
+  .resume-modal-preview-shield {
+    transition: none;
+  }
+
+  .resume-modal-preview-shield.resume-modal-preview-shield-ready {
+    transition: none;
+  }
 }

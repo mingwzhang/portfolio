@@ -1,7 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import "./AssetGallery.css";
-import "./AssetGalleryViewer.css";
 
 /**
  * Shared 2D/3D gallery with keyboard navigation and image preloading.

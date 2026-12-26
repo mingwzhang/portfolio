@@ -1,4 +1,3 @@
-import "./TopButton.css";
 
 export default function TopButton() {
   const scrollToTop = () => {

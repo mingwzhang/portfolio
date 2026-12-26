@@ -1,10 +1,8 @@
 import React, { useState } from "react";
 import ReactDOM from "react-dom/client";
+import "./styles";
 import App from "./App";
 import LoadingScreen from "./components/loading/LoadingScreen";
-import "./styles/global-base.css";
-import "bootstrap/dist/css/bootstrap.min.css";
-import "./sections/projects/VideoTouchZoom.css";
 
 const RootComponent = () => {
   const [loading, setLoading] = useState(true);

@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
 import Typewriter from "typewriter-effect";
-import "./AboutMe.css";
 
 const introduction =
   "I’m a Software & Game Developer with a focus on interactive experiences, gameplay systems, and software development. My experience includes developing gameplay mechanics, character controllers, animation systems, and user interfaces, working with technologies such as C#, Unity, Unreal Engine, Python, and JavaScript.";

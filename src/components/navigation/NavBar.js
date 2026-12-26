@@ -1,6 +1,5 @@
 import React, { useRef, useState } from "react";
 import { FaLinkedin, FaChevronUp, FaChevronDown } from "react-icons/fa";
-import "./NavBar.css";
 
 const navigation = [
   { label: "About Me", section: "about" },
@@ -34,13 +33,13 @@ const NavBar = ({ onResumeClick }) => {
 
   return (
     <nav className={`nav-bar ${navHidden ? "hidden" : ""}`} aria-label="Main navigation">
-      <div className="nav-container nav-layout-v7">
-        <div className="nav-content-v7" id="portfolio-navigation">
-          <div className="nav-upper-v7">
+      <div className="nav-container nav-layout">
+        <div className="nav-content" id="portfolio-navigation">
+          <div className="nav-upper">
             <div className="nav-left">
               <button type="button" className="nav-btn nav-name nav-text" onClick={() => scrollToSection("home")}>Mingwei Zhang</button>
             </div>
-            <div className="nav-actions-v7" aria-label="Profile links">
+            <div className="nav-actions" aria-label="Profile links">
               <button type="button" onClick={onResumeClick} className="nav-btn nav-resume nav-text">Resume</button>
               <a href="https://github.com/mingwzhang" target="_blank" rel="noopener noreferrer" className="nav-btn nav-item nav-text nav-github">GitHub</a>
               <a href="https://www.linkedin.com/in/mingwei-zhang1/" target="_blank" rel="noopener noreferrer" className="nav-btn nav-linkedin nav-text">
@@ -48,7 +47,7 @@ const NavBar = ({ onResumeClick }) => {
               </a>
             </div>
           </div>
-          <div className="nav-section-row-v7" aria-label="Portfolio sections">
+          <div className="nav-section-row" aria-label="Portfolio sections">
             {navigation.map(({ label, section }) => (
               <button type="button" key={section} onClick={() => scrollToSection(section)} className="nav-btn nav-item nav-text">{label}</button>
             ))}

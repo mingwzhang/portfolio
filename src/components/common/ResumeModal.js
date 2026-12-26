@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { FiFileText, FiX } from "react-icons/fi";
-import "./ResumeModal.css";
 
 /** Keep the embedded PDF loaded while the modal is closed to avoid viewer flashes. */
 export default function ResumeModal({ open, onClose, resumeUrl }) {

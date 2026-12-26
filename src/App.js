@@ -1,6 +1,5 @@
 // App.js — portfolio page structure and homepage content
 import React, { useCallback, useState } from "react";
-import "devicon/devicon.min.css";
 import ParticleExplosion from "./components/effects/ParticleExplosion";
 import InteractiveDemo from "./sections/interactive/InteractiveDemo";
 import ContactForm from "./sections/contact/ContactForm";
@@ -16,10 +15,7 @@ import TopButton from "./components/navigation/TopButton";
 import Hero from "./sections/hero/Hero";
 import ResumeModal from "./components/common/ResumeModal";
 import { skills } from "./data/skills";
-import "./styles/portfolio-sections.css";
-import "./styles/page-layout-and-controls.css";
-import "./styles/navigation-skills-and-contact.css";
-import "./styles/responsive-section-layout.css";
+import SectionHeading from "./components/common/SectionHeading";
 
 function App() {
   const [effectsPaused, setEffectsPaused] = useState(() =>
@@ -45,40 +41,44 @@ function App() {
         <AboutMe />
 
         <section id="projects" className="portfolio-section portfolio-featured-section" aria-labelledby="portfolio-projects-heading">
-          <div className="portfolio-section-heading">
-            <span className="portfolio-kicker">01 / SELECTED WORK</span>
-            <h2 id="portfolio-projects-heading" className="pixel-text pixel-bold-title">Featured Projects</h2>
-            <p>Explore game footage, my role and contributions, and links to each release.</p>
-          </div>
+          <SectionHeading
+            kicker="01 / SELECTED WORK"
+            id="portfolio-projects-heading"
+            title="Featured Projects"
+            intro="Explore game footage, my role and contributions, and links to each release."
+          />
           <VideoCarousel />
         </section>
 
         <section id="architecture" className="portfolio-section portfolio-architecture-section" aria-labelledby="portfolio-architecture-heading">
-          <div className="portfolio-section-heading">
-            <span className="portfolio-kicker">02 / BEHIND THE CODE</span>
-            <h2 id="portfolio-architecture-heading" className="pixel-text pixel-bold-title">Gameplay Architecture &amp; Design Patterns</h2>
-            <p>Engine-independent principles, practical decisions, and reusable approaches to gameplay development.</p>
-          </div>
+          <SectionHeading
+            kicker="02 / BEHIND THE CODE"
+            id="portfolio-architecture-heading"
+            title={"Gameplay Architecture & Design Patterns"}
+            intro="Engine-independent principles, practical decisions, and reusable approaches to gameplay development."
+          />
           <GameplayArchitecture />
         </section>
 
         <section id="skills-section" className="portfolio-section portfolio-skills-section" aria-labelledby="portfolio-skills-heading">
-          <div className="portfolio-section-heading">
-            <span className="portfolio-kicker">03 / TECHNICAL BACKGROUND</span>
-            <h2 id="portfolio-skills-heading" className="pixel-text pixel-bold-title">Skills &amp; Education</h2>
-            <p>Programming languages, game engines, development tools, and education.</p>
-          </div>
+          <SectionHeading
+            kicker="03 / TECHNICAL BACKGROUND"
+            id="portfolio-skills-heading"
+            title={"Skills & Education"}
+            intro="Programming languages, game engines, development tools, and education."
+          />
           <SkillsEducation skills={skills} />
         </section>
 
         <InteractiveDemo />
 
         <section id="contact" className="portfolio-section portfolio-contact-section" aria-labelledby="portfolio-contact-heading">
-          <div className="portfolio-section-heading">
-            <span className="portfolio-kicker">05 / GET IN TOUCH</span>
-            <h2 id="portfolio-contact-heading" className="pixel-text pixel-bold-title">Contact</h2>
-            <p>Feel free to reach out about software engineering, gameplay development, or collaboration.</p>
-          </div>
+          <SectionHeading
+            kicker="05 / GET IN TOUCH"
+            id="portfolio-contact-heading"
+            title="Contact"
+            intro="Feel free to reach out about software engineering, gameplay development, or collaboration."
+          />
           <div className="portfolio-contact-actions">
             <a href="mailto:mingw.zhang123@gmail.com" className="portfolio-action">Email</a>
             <a href="https://www.linkedin.com/in/mingwei-zhang1/" className="portfolio-action" target="_blank" rel="noopener noreferrer">LinkedIn</a>

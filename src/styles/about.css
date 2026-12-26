@@ -1,0 +1,87 @@
+/* About me */
+/* Match text size and family between animated typing and the skipped version. */
+/* Extra selector specificity is required to override global typography rules. */
+.portfolio-v2 #about .portfolio-about-content.portfolio-about-content,
+.portfolio-v2 #about .portfolio-about-content.portfolio-about-content .Typewriter__wrapper {
+  font-family: "Silkscreen", "Press Start 2P", monospace !important;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.8;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Keep the animated cursor proportional to the same text, without */
+/* applying it to the About Me heading. */
+.portfolio-v2 #about .portfolio-about-content.portfolio-about-content .Typewriter__cursor {
+  font-family: "Silkscreen", "Press Start 2P", monospace !important;
+  font-size: 20px;
+  line-height: 1.8;
+}
+
+/* On narrow devices, allow long words to wrap rather than forcing overflow. */
+.portfolio-v2 #about .portfolio-about-content.portfolio-about-content {
+  overflow-wrap: break-word;
+  margin: 12px auto 3px;
+  text-align: left;
+  color: #e2f0f2;
+  text-shadow: 0 0 2px rgba(93, 223, 228, .12);
+  max-width: 1120px;
+}
+
+.portfolio-v2 #about.container {
+  scroll-margin-top: 130px;
+  margin: 26px auto 0;
+  border: 1px solid rgba(72,212,216,.36);
+  border-radius: 12px;
+  background: rgba(15,24,32,.93);
+  padding: 28px;
+  box-shadow: 0 18px 40px rgba(0,0,0,.23);
+  margin-bottom: 40px;
+  background-color: rgba(15, 24, 32, .93) !important;
+  background-image: none !important;
+  background-blend-mode: normal;
+  border: 1px solid rgba(72, 212, 216, .36) !important;
+  border-radius: 12px !important;
+  padding: 28px !important;
+}
+
+.portfolio-v2 #about .pixel-text {
+  text-shadow: 0 0 2px rgba(89, 238, 238, .39),
+               0 0 5px rgba(58, 205, 218, .14);
+}
+
+.portfolio-v2 #about .portfolio-about-content .Typewriter__wrapper {
+  text-shadow: inherit;
+}
+
+.portfolio-v2 #about h2.pixel-bold-title {
+  font-size: clamp(24px, 1.75vw, 30px);
+  line-height: 1.55;
+  text-align: center;
+  padding: 10px 0;
+  white-space: nowrap;
+  transform: scale(1);
+}
+
+@media (max-width: 768px) {
+  .portfolio-v2 #about h2.pixel-bold-title {
+    font-size: 20px;
+    margin-bottom: 1rem;
+    transform: scale(0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    text-align: center;
+    padding: 10px 0;
+    flex-wrap: nowrap;
+  }
+}
+
+@media (max-width: 640px) {
+  .portfolio-v2 #about.container {
+    scroll-margin-top: 55px;
+    padding: 18px 12px !important;
+  }
+}

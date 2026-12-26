@@ -1,5 +1,4 @@
 import React from "react";
-import "./SlideReveal.css";
 
 // Keep children mounted so grid-row transitions can animate in both directions.
 // aria-hidden reflects the open state; CSS hides collapsed content.

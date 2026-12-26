@@ -30,7 +30,7 @@ npm start
 - `src/sections/`: one folder per page section (hero, about, projects, architecture, skills, interactive, gallery, contact)
 - `src/components/`: navigation, effects, and shared UI
 - `src/data/`: project, gallery, and skills content
-- `src/styles/`: global layout, typography, and responsive styling
+- `src/styles/`: one stylesheet per part of the page (`base.css` holds shared styles); load order is set in `src/styles/index.js`
 - `public/projects/<project>/`: each featured project's clip and cover image
 - `public/img/`: portrait, logos, mini-game and gallery art
 - `public/resume/`: resume PDF

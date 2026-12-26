@@ -1,5 +1,4 @@
 import React, { useEffect, useState, useRef } from "react";
-import "./LoadingScreen.css";
 
 const LoadingScreen = ({ onFinish }) => {
   const [progress, setProgress] = useState(0);

@@ -1,0 +1,237 @@
+/* Asset gallery viewer */
+/* SHARED MODAL BACKGROUND */
+.modal-bg,
+.modal-bg-3d {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(2px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* SHARED MODAL CONTAINER */
+.modal-2d,
+.modal-3d {
+  position: relative;
+  border: 2px solid #00faff;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.modal-2d:after,
+.modal-3d:after {
+  position: sticky;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  background: linear-gradient(to bottom, transparent, #101010 70%);
+  pointer-events: none;
+}
+
+/* SHARED EXIT BUTTON */
+.modal-exit-btn,
+.modal-exit-btn-3d {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  color: #fff;
+  font-size: 18px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+  backdrop-filter: blur(4px);
+}
+
+.modal-exit-btn:hover,
+.modal-exit-btn-3d:hover {
+  transform: scale(1.1);
+  background: rgba(0, 255, 255, 0.25);
+  border-color: rgba(0, 255, 255, 1);
+}
+
+.portfolio-asset-dialog button:focus-visible {
+  outline: 3px solid #ffe990;
+  outline-offset: 3px;
+}
+
+.portfolio-asset-dialog {
+  width: min(880px, calc(100vw - 24px));
+  max-width: none;
+  max-height: min(90vh, 840px);
+  overflow-y: auto;
+  scrollbar-gutter: auto;
+  padding: 0 0 17px;
+  background: #111b22;
+  box-shadow: 0 22px 70px #000b;
+}
+
+.portfolio-asset-dialog::after {
+  content: none;
+}
+
+.portfolio-asset-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  background: rgba(8, 22, 28, .97);
+  padding: 15px 18px;
+  border-bottom: 1px solid rgba(60, 233, 227, .4);
+}
+
+.portfolio-asset-header > div {
+  flex: 1;
+  text-align: left;
+  min-width: 0;
+}
+
+.portfolio-asset-overline {
+  font: 16px VT323, monospace;
+  color: #8af4e0;
+}
+
+.portfolio-asset-heading {
+  margin: 8px 0 0;
+  line-height: 1.5;
+}
+
+.portfolio-asset-header .modal-exit-btn,
+.portfolio-asset-header .modal-exit-btn-3d {
+  flex-shrink: 0;
+}
+
+.portfolio-asset-feature {
+  display: grid;
+  place-items: center;
+  margin: 15px 18px 8px;
+  padding: 8px;
+  background: rgba(0,0,0,.55);
+  border: 1px solid rgba(66, 214, 212, .22);
+  border-radius: 6px;
+}
+
+.portfolio-asset-illustration.pixel-art {
+  image-rendering: pixelated;
+}
+
+.portfolio-asset-caption {
+  color: #efffff;
+  font: 21px/1.35 VT323, monospace;
+  margin: 12px 20px 16px;
+  text-align: center;
+}
+
+.portfolio-asset-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin: 0 18px;
+  flex-wrap: wrap;
+}
+
+.portfolio-asset-controls button {
+  border: 1px solid #40bbbb;
+  border-radius: 4px;
+  color: #edffff;
+  background: #143743;
+  padding: 8px 12px;
+  font: 18px/1 VT323, monospace;
+  min-height: 38px;
+}
+
+.portfolio-asset-controls button:hover:not(:disabled) {
+  background: #176470;
+}
+
+.portfolio-asset-controls button:disabled {
+  opacity: .4;
+}
+
+.portfolio-asset-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.portfolio-asset-pagination button {
+  min-width: 38px;
+}
+
+.portfolio-asset-pagination button.selected {
+  background: #087786;
+  border-color: #77ffff;
+  color: white;
+}
+
+.portfolio-asset-hint {
+  font: 15px/1.4 VT323, monospace;
+  color: #9bc6cc;
+  margin: 15px 12px 0;
+}
+
+/* Hold the image viewport at a stable height when changing gallery images. */
+.portfolio-asset-dialog .portfolio-asset-feature {
+  height: clamp(260px, 52vh, 480px);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.portfolio-asset-dialog .portfolio-asset-illustration {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+@media (max-width: 640px) {
+  .portfolio-asset-header {
+    padding: 10px 12px;
+  }
+
+  .portfolio-asset-feature {
+    margin: 10px 10px 6px;
+  }
+
+  .portfolio-asset-caption {
+    margin: 10px 12px;
+    font-size: 19px;
+  }
+
+  .portfolio-asset-controls {
+    justify-content: center;
+    margin: 0 8px;
+  }
+
+  .portfolio-asset-pagination {
+    order: 2;
+    width: 100%;
+  }
+
+  .portfolio-asset-dialog .portfolio-asset-feature {
+    height: clamp(180px, 43vh, 340px);
+  }
+}
+
+@media (hover: none) {
+  .modal-2d::after {
+    touch-action: none;
+  }
+}

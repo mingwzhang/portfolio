@@ -1,6 +1,5 @@
 // Keep the moving target inside the measured game area on every screen size.
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import "./MiniGameBox.css";
 
 const FRAME_SIZE = 50;
 const TARGET_SCALE = 1.5;

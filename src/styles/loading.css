@@ -1,6 +1,4 @@
-/* Loading animation and progress display. */
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
-
+/* Loading screen */
 .loading-screen {
   position: fixed;
   width: 100vw;
@@ -29,7 +27,6 @@
   margin-top: 10px;
 }
 
-
 .loading-bar {
   width: 300px;
   height: 12px;
@@ -41,11 +38,10 @@
 }
 
 .loading-bar-inner {
-    height: 100%;
-    background: linear-gradient(to right, #00ffcc, #00bbaa);
-    transition: none; 
-  }
-
+  height: 100%;
+  background: linear-gradient(to right, #00ffcc, #00bbaa);
+  transition: none;
+}
 
 .loading-wheel {
   width: 150px;
@@ -68,7 +64,6 @@
   border-top: 12px solid #00ffcc;
   animation: spin 1s linear infinite;
 }
-
 
 @keyframes spin {
   0% { transform: rotate(0deg); }

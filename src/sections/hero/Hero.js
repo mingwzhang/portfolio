@@ -15,9 +15,9 @@ export default function Hero({ onResumeClick }) {
   const [showAllTech, setShowAllTech] = useState(true);
 
   return (
-    <header className="portfolio-hero portfolio-hero-v8">
-      <div className="portfolio-hero-intro-v8">
-        <div className="portfolio-hero-portrait-v8">
+    <header className="portfolio-hero portfolio-hero-banner">
+      <div className="portfolio-hero-intro">
+        <div className="portfolio-hero-portrait">
           <img
             src={`${process.env.PUBLIC_URL}/img/profile-picture.png`}
             alt="Pixel-art portrait of Mingwei Zhang"
@@ -26,7 +26,7 @@ export default function Hero({ onResumeClick }) {
             height="260"
           />
         </div>
-        <div className="portfolio-hero-copy-v8">
+        <div className="portfolio-hero-copy">
           <p className="portfolio-eyebrow pixel-text">WELCOME TO MY PORTFOLIO</p>
           <h1 className="pixel-text pixel-heading">Mingwei Zhang</h1>
           <p className="pixel-text pixel-subheading software-title">Software &amp; Game Developer</p>
@@ -39,16 +39,16 @@ export default function Hero({ onResumeClick }) {
               href="#projects"
               onClick={scrollToSection("projects")}
             >Explore projects</a>
-            <button type="button" className="portfolio-hero-secondary-link-v8 portfolio-hero-resume-button" onClick={onResumeClick} aria-haspopup="dialog">View Resume</button>
-            <a className="portfolio-hero-secondary-link-v8" href="https://github.com/mingwzhang" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <button type="button" className="portfolio-hero-secondary-link portfolio-hero-resume-button" onClick={onResumeClick} aria-haspopup="dialog">View Resume</button>
+            <a className="portfolio-hero-secondary-link" href="https://github.com/mingwzhang" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
         </div>
       </div>
 
-      <div className="portfolio-tech-summary portfolio-tech-summary-v8">
+      <div className="portfolio-tech-summary portfolio-tech-panel">
         {/* Keep the full technology list and its skills link together inside the slide. */}
-        <SlideReveal id="portfolio-tech-details-v8" open={showAllTech} className="portfolio-tech-slide">
-          <div className="portfolio-tech-details-v8 portfolio-tech-list">
+        <SlideReveal id="portfolio-tech-details" open={showAllTech} className="portfolio-tech-slide">
+          <div className="portfolio-tech-details portfolio-tech-list">
             <div className="portfolio-tech-strip" aria-label="Highlighted technologies">
               {featuredTechnologies.map((name) => <span key={name}>{name}</span>)}
               <a
@@ -62,13 +62,13 @@ export default function Hero({ onResumeClick }) {
         {/* The toggle remains below the animated list in both states. */}
         <button
           type="button"
-          className="portfolio-tech-toggle-v8"
+          className="portfolio-tech-toggle"
           onClick={() => setShowAllTech((previous) => !previous)}
           aria-expanded={showAllTech}
-          aria-controls="portfolio-tech-details-v8"
+          aria-controls="portfolio-tech-details"
         >
           <span>TECHNOLOGIES I WORK WITH</span>
-          <span className="portfolio-tech-toggle-action-v8">{showAllTech ? "Hide tools −" : "Explore tools +"}</span>
+          <span className="portfolio-tech-toggle-action">{showAllTech ? "Hide tools −" : "Explore tools +"}</span>
         </button>
       </div>
     </header>

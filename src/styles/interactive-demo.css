@@ -1,0 +1,237 @@
+/* Mini-game and asset gallery tiles */
+/* Interactive mini-game presentation. */
+.mini-game-container {
+  max-width: 500px;
+  max-height: 500px;
+  margin: auto;
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 2px solid rgba(0, 255, 255, 0.5);
+  box-shadow: 0px 0px 5px rgba(0, 255, 255, 0.5);
+  background-color: rgba(69, 202, 75, 0.12);
+}
+
+.portfolio-v2 .mini-game-score {
+  color: #ffffff;
+  text-shadow: 2px 2px 5px rgba(0, 255, 255, 0.8);
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* SHARED ASSET CATEGORY BUTTONS */
+.asset-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.asset-list li {
+  font-size: 18px;
+  margin: 10px auto;
+  width: 90%;
+  text-align: center;
+  color: #ffffff;
+  background: rgba(0, 255, 255, 0.05);
+  border: 1px solid rgba(0, 255, 255, 0.25);
+  border-radius: 6px;
+  transition: 0.25s ease;
+}
+
+.asset-list li:hover {
+  background: rgba(0, 255, 255, 0.15);
+  border-color: rgba(0,255,255,0.7);
+  transform: scale(1.03);
+  text-shadow: 0 0 8px #00faff;
+}
+
+.asset-list li:active {
+  transform: scale(0.97);
+  background: rgba(0, 255, 255, 0.25);
+}
+
+/* Shared gallery improvements; keep the portfolio's existing arcade palette. */
+.asset-browser .asset-list li {
+  padding: 0;
+}
+
+.asset-category-button {
+  border: 0;
+  color: inherit;
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  font: inherit;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.asset-category-count {
+  color: #80eee6;
+  flex: none;
+}
+
+.asset-browser .asset-category-button:focus-visible {
+  outline: 3px solid #ffe990;
+  outline-offset: 3px;
+}
+
+/* Center the 2D Assets and 3D Assets headings in their own panels. */
+.portfolio-v2 .asset-browser > h5 {
+  width: 90%;
+  max-width: 100%;
+  margin: 0 auto 10px;
+  padding: 4px 22px;
+  text-align: center;
+}
+
+/* Transparent category buttons sit inside tinted parent rows; add a small */
+/* keyboard/mouse cue without changing the existing list design. */
+.portfolio-v2 .asset-browser .asset-category-button {
+  border-radius: 3px;
+  background: rgba(77, 156, 159, .045);
+  transition: background-color 150ms ease;
+}
+
+.portfolio-v2 .asset-browser .asset-category-button:hover {
+  background: rgba(77, 156, 159, .15);
+}
+
+/* Keep the content wrapper inside the animated row so margins collapse with it. */
+.portfolio-v2 .portfolio-assets-slide {
+  width: 100%;
+}
+
+.portfolio-v2 #more-work {
+  scroll-margin-top: 130px;
+}
+
+.portfolio-v2 .portfolio-demo-panel {
+  display: grid;
+  grid-template-columns: minmax(250px,0.8fr) minmax(320px,1fr);
+  gap: 28px;
+  margin: 14px 0 18px;
+  align-items: start;
+}
+
+.portfolio-v2 .portfolio-demo-description {
+  text-align: left;
+  align-self: start;
+  padding-top: 5px;
+}
+
+.portfolio-v2 .portfolio-demo-description h3 {
+  font: 16px/1.7 'Press Start 2P', cursive;
+  color: #95faff;
+  margin: 18px 0;
+  animation: none;
+  text-shadow: 0 0 2px rgba(89, 238, 238, .39),
+               0 0 5px rgba(58, 205, 218, .14);
+  line-height: 1.75;
+  font-size: 20px;
+}
+
+.portfolio-v2 .portfolio-demo-description p {
+  font: 22px/1.4 VT323, monospace;
+  line-height: 1.75;
+  font-size: 19px;
+}
+
+.portfolio-v2 .portfolio-demo-game {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+  align-self: start;
+}
+
+.portfolio-demo-game .mini-game-container {
+  width: min(100%,440px);
+  height: 350px;
+}
+
+.portfolio-asset-toggle {
+  margin: 14px auto 0;
+}
+
+.portfolio-assets-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  width: 100%;
+  margin-top: 24px;
+}
+
+.portfolio-asset-panel {
+  min-width: 0;
+  padding: 16px 10px;
+  border-radius: 7px;
+  background: rgba(51,72,76,.45);
+}
+
+.portfolio-v2 .portfolio-asset-panel :is(h5, .asset-category-label) {
+  line-height: 1.6;
+  font-size: 19px;
+}
+
+.portfolio-v2 :is(.asset-category-count, .portfolio-asset-overline, .portfolio-asset-hint, .portfolio-asset-caption, .asset-category-trigger, .portfolio-asset-heading) {
+  line-height: 1.65;
+}
+
+.portfolio-v2 .portfolio-demo-description > .portfolio-kicker {
+  font-size: clamp(15px, 1.02vw, 18px) !important;
+  line-height: 1.7;
+  letter-spacing: .2px;
+}
+
+.portfolio-v2 :is(.asset-category-count, .portfolio-asset-overline, .portfolio-asset-hint, .asset-category-trigger, .portfolio-asset-heading) {
+  font-size: 16px;
+}
+
+.portfolio-v2 .portfolio-asset-toggle:hover {
+  background: rgba(33, 91, 101, .94);
+  border-color: #92ddde;
+}
+
+@media (max-width: 768px) {
+  .portfolio-v2 .portfolio-demo-description {
+    padding-top: 0;
+  }
+
+  .portfolio-v2 .portfolio-demo-description p {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 640px) {
+  .portfolio-v2 .portfolio-demo-panel,
+  .portfolio-assets-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .portfolio-v2 .portfolio-demo-description {
+    text-align: center;
+  }
+
+  .portfolio-demo-game .mini-game-container {
+    height: 300px;
+  }
+
+  .portfolio-v2 #more-work {
+    scroll-margin-top: 55px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-v2 .asset-browser .asset-category-button {
+    transition: none;
+  }
+}

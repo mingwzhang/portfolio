@@ -1,0 +1,238 @@
+/* Contact section and form */
+/* Contact form layout and interactions. */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.contact-input,
+.contact-textarea {
+  text-align: left;
+}
+
+.contact-input::placeholder,
+.contact-textarea::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.send-button-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.contact-button {
+  letter-spacing: 2px;
+  text-shadow: 1px 1px 0px #ffffff;
+  transition: background 0.2s ease-in-out, transform 0.2s ease-in-out,
+    box-shadow 0.2s ease-in-out;
+  display: inline-block;
+  will-change: transform;
+  position: relative;
+}
+
+.contact-button:hover {
+  transform: scale(1.05);
+}
+
+.contact-status {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.contact-status.success {
+  color: #3dff4d;
+}
+
+.contact-status.error {
+  color: #ff6c65;
+}
+
+.contact-fallback {
+  text-align: center;
+  color: #e5ff00;
+}
+
+.contact-fallback a {
+  color: #00ff9d;
+  text-decoration: none;
+}
+
+.contact-fallback a:hover {
+  text-decoration: underline;
+}
+
+.portfolio-v2 #contact {
+  scroll-margin-top: 130px;
+}
+
+.portfolio-contact-actions {
+  display: flex;
+  justify-content: center;
+  gap: 11px;
+  flex-wrap: wrap;
+}
+
+.portfolio-contact-section .contact-title {
+  display: none;
+}
+
+.portfolio-v2 .contact-title {
+  text-shadow: 0 0 2px rgba(89, 238, 238, .39),
+               0 0 5px rgba(58, 205, 218, .14);
+  margin-bottom: 2rem;
+}
+
+.portfolio-v2 #contact .contact-form {
+  width: min(100%, 640px);
+  max-width: 640px;
+  min-width: 0;
+  padding: 20px 24px;
+  margin: 16px auto 0;
+  background: rgba(27, 45, 56, .9);
+  border-color: rgba(83, 185, 191, .38);
+}
+
+.portfolio-v2 #contact .contact-form > div {
+  width: 100%;
+  max-width: 560px;
+  margin-bottom: 12px !important;
+}
+
+.portfolio-v2 #contact .contact-input,
+.portfolio-v2 #contact .contact-textarea {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.portfolio-v2 #contact .contact-textarea {
+  height: 175px;
+  min-height: 175px;
+}
+
+.portfolio-v2 #contact .send-button-container {
+  min-height: 56px;
+  height: 56px;
+  margin-top: 8px;
+  overflow: visible;
+}
+
+.portfolio-v2 #contact .contact-button {
+  min-height: 43px;
+  padding: 10px 16px;
+  margin: 0 0 5px;
+  box-shadow: 0 4px 0 rgba(0,0,0,.45);
+}
+
+.portfolio-v2 #contact .contact-button:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgba(0,0,0,.45);
+}
+
+.portfolio-v2 #contact .contact-fallback {
+  margin-top: 8px;
+}
+
+.portfolio-v2 #contact .portfolio-section-heading {
+  margin-bottom: 18px;
+}
+
+.portfolio-v2 #contact .portfolio-contact-actions {
+  margin-bottom: 13px;
+}
+
+.portfolio-v2 #contact :is(input, textarea) {
+  line-height: 1.65;
+  letter-spacing: .1px;
+  font-size: 16px;
+}
+
+.portfolio-v2 #contact :is(.contact-button, .portfolio-contact-actions .portfolio-action) {
+  line-height: 1.5;
+  font-size: 15px;
+}
+
+.portfolio-v2 #contact :is(.contact-fallback, .contact-status) {
+  line-height: 1.9;
+  font-size: 15px;
+}
+
+#contact .contact-title {
+  text-align: center;
+  padding: 10px 0;
+  white-space: nowrap;
+  transform: scale(1);
+}
+
+form {
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+input,
+textarea {
+  background: rgba(0, 0, 0, 0.3);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 0.5rem;
+  border-radius: 5px;
+}
+
+button[type="submit"] {
+  background: rgba(0, 108, 170, 0.9);
+  border: 3px solid rgba(0, 255, 255, 0.9);
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+button[type="submit"]:hover {
+  background: rgba(0, 255, 255, 0.7);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+}
+
+@media (max-width: 768px) {
+  .contact-button {
+    width: 80%;
+    max-width: 250px;
+    height: 50px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .portfolio-v2 #contact .contact-form {
+    padding: 16px 13px;
+  }
+
+  .portfolio-v2 #contact .contact-textarea {
+    height: 160px;
+    min-height: 160px;
+  }
+
+  #contact .contact-title {
+    transform: scale(0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    text-align: center;
+    padding: 10px 0;
+    flex-wrap: nowrap;
+  }
+}
+
+@media (max-width: 640px) {
+  .portfolio-v2 #contact {
+    scroll-margin-top: 55px;
+  }
+}
