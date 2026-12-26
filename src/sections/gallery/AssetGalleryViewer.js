@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import "./2D3DAssetGallery.css";
+import "./AssetGallery.css";
 import "./AssetGalleryViewer.css";
 
 /**

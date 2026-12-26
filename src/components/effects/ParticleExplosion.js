@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import "./ImpactSparks.css";
+import "./ParticleExplosion.css";
 
 // One burst is spawned per pointer press, rather than continuously while held.
 const SPARK_COUNT = 15;

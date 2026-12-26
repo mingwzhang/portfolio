@@ -17,12 +17,21 @@ Personal portfolio showcasing gameplay development, software projects, and inter
 
 React, JavaScript, CSS, and supporting front-end libraries. The project is developed with the Create React App toolchain and published using GitHub Pages.
 
+## Run locally
+
+```bash
+npm install
+npm start
+```
+
 ## Source layout
 
-- `src/App.js`: page composition and section state
+- `src/App.js`: page composition
+- `src/sections/`: one folder per page section (hero, about, projects, architecture, skills, interactive, gallery, contact)
 - `src/components/`: navigation, effects, and shared UI
-- `src/sections/`: portfolio content and interactive features
-- `src/data/`: technology and skills data
+- `src/data/`: project, gallery, and skills content
 - `src/styles/`: global layout, typography, and responsive styling
-- `public/video/`: gameplay previews and thumbnails
-- `public/img/`: portraits, logos, and art assets
+- `public/projects/<project>/`: each featured project's clip and cover image
+- `public/img/`: portrait, logos, mini-game and gallery art
+- `public/resume/`: resume PDF
+- `art-source/`: editable source art, not part of the site

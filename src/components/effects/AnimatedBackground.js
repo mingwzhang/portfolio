@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import "./MobileBackgroundFix.css";
+import "./AnimatedBackground.css";
 
 // Keep the same starfield, but limit mobile redraws and refresh after pinch zoom.
 export default function AnimatedBackground({ paused = false }) {

@@ -52,7 +52,7 @@ function SkillsEducation({ skills }) {
           <div className="card m-1 p-2 text-center">
             <div className="d-flex flex-column align-items-center">
               <img
-                src={process.env.PUBLIC_URL + "/img/Queens_College_logo.png"}
+                src={process.env.PUBLIC_URL + "/img/logos/queens-college.png"}
                 alt="Queens College Logo"
                 className="icon-wrapper-education queens-college-logo"
               />
@@ -67,7 +67,7 @@ function SkillsEducation({ skills }) {
           <div className="card m-1 p-2 text-center">
             <div className="d-flex flex-column align-items-center">
               <img
-                src={process.env.PUBLIC_URL + "/img/Stony_Brook_U_logo.png"}
+                src={process.env.PUBLIC_URL + "/img/logos/stony-brook.png"}
                 alt="Stony Brook University Logo"
                 className="icon-wrapper-education stony-brook-logo"
               />

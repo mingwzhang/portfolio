@@ -1,8 +1,8 @@
 // Interactive Demo section: the target mini-game and 2D/3D asset galleries.
 import React, { useState } from "react";
 import MiniGameBox from "./MiniGameBox";
-import AssetGallery2D from "../assets/2DAssetGallery";
-import AssetGallery3D from "../assets/3DAssetGallery";
+import AssetGallery2D from "../gallery/AssetGallery2D";
+import AssetGallery3D from "../gallery/AssetGallery3D";
 import SlideReveal from "../../components/common/SlideReveal";
 
 export default function InteractiveDemo() {

@@ -131,7 +131,7 @@ const MiniGameBox = () => {
     <div ref={containerRef} className="mini-game-container">
       {isVisible && (
         <img
-          src={`${process.env.PUBLIC_URL}/img/target_circle.png`}
+          src={`${process.env.PUBLIC_URL}/img/minigame/target.png`}
           alt="Moving target — click to score"
           onClick={handleTargetClick}
           draggable={false}
@@ -146,7 +146,7 @@ const MiniGameBox = () => {
           style={{
             ...positionStyle,
             pointerEvents: "none",
-            backgroundImage: `url(${process.env.PUBLIC_URL}/img/target_circle_break.png)`,
+            backgroundImage: `url(${process.env.PUBLIC_URL}/img/minigame/target-break.png)`,
             backgroundRepeat: "no-repeat",
             backgroundPosition: `-${breakFrame * FRAME_SIZE}px 0px`,
           }}

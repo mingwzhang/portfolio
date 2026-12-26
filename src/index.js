@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import ReactDOM from "react-dom/client";
-import { BrowserRouter as Router } from "react-router-dom";
 import App from "./App";
 import LoadingScreen from "./components/loading/LoadingScreen";
 import "./styles/global-base.css";
@@ -27,9 +26,7 @@ const RootComponent = () => {
   return loading ? (
     <LoadingScreen onFinish={() => setLoading(false)} />
   ) : (
-    <Router>
-      <App />
-    </Router>
+    <App />
   );
 };
 
