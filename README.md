@@ -34,4 +34,4 @@ npm start
 - `public/projects/<project>/`: each featured project's clip and cover image
 - `public/img/`: portrait, logos, mini-game and gallery art
 - `public/resume/`: resume PDF
-- `art-source/`: editable source art, not part of the site
+- `img (do not delete)/`: important source assets, not part of the site
