@@ -156,7 +156,7 @@
   background: rgba(51,72,76,.45);
 }
 
-.portfolio-app .portfolio-asset-panel :is(h5, .asset-category-label) {
+.portfolio-app .portfolio-asset-panel h5 {
   line-height: 1.6;
   font-size: 19px;
   width: 90%;
@@ -166,7 +166,7 @@
   text-align: center;
 }
 
-.portfolio-app :is(.asset-category-count, .portfolio-asset-overline, .portfolio-asset-hint, .portfolio-asset-caption, .asset-category-trigger, .portfolio-asset-heading) {
+.portfolio-app :is(.asset-category-count, .portfolio-asset-overline, .portfolio-asset-hint, .portfolio-asset-caption, .portfolio-asset-heading) {
   line-height: 1.65;
   color: #80eee6;
   flex: none;

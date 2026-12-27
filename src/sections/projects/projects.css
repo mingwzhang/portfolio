@@ -53,24 +53,6 @@
   line-height: 1.5;
 }
 
-/* Stands in for projects that have no cover art yet. */
-.featured-project-no-preview {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  text-align: center;
-  color: #9dd4d9;
-  background: #06171d;
-}
-
-.featured-project-tab .featured-project-no-preview {
-  height: 87px;
-  border-radius: 3px;
-  font-size: 13px;
-}
-
 .featured-project-detail {
   display: grid;
   grid-template-columns: minmax(0,1.25fr) minmax(300px,1fr);
@@ -195,7 +177,7 @@
   transform: translateX(2px);
 }
 
-.portfolio-app :is(.featured-video-controls button, .featured-video-controls span, .featured-play-caption, .featured-swipe-hint, .featured-profile-link) {
+.portfolio-app :is(.featured-video-controls button, .featured-video-controls span, .featured-profile-link) {
   line-height: 1.65;
   font-size: 15px;
 }
@@ -438,14 +420,6 @@
   font-family: inherit;
 }
 
-.portfolio-app #projects .featured-video-frame .featured-project-static-preview {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: contain;
-  background: #000;
-}
-
 #projects h4 {
   transform: scale(1);
 }
@@ -518,8 +492,7 @@
 
 @media (max-width: 640px) {
 
-  .featured-project-tab img,
-  .featured-project-tab .featured-project-no-preview {
+  .featured-project-tab img {
     height: 76px;
   }
 

@@ -1,5 +1,4 @@
 // Featured project metadata, preview assets, and outbound links.
-// video, image and url are optional; a project without them shows a placeholder or no button.
 export const projects = [
   {
     id: "dead-end-orbit",
@@ -11,6 +10,7 @@ export const projects = [
     role: "Solo developer",
     contribution:
       "Developed the game in Unity, including alien formations, the two-armed boss, shields and laser, campaign dialogue, achievements and a local leaderboard.",
+    video: "projects/dead-end-orbit/preview.mp4",
     image: "projects/dead-end-orbit/cover.gif",
     url: "https://minmakesgames.itch.io/dead-end-orbit",
   },
@@ -24,6 +24,7 @@ export const projects = [
     role: "Solo developer",
     contribution:
       "Programmed tower placement and targeting, enemy paths and waves, special enemy abilities, destructible terrain, camera controls and menus, using third-party art assets.",
+    video: "projects/clumsy-defense/preview.mp4",
     image: "projects/clumsy-defense/cover.jpg",
     // Keeps the title banner inside the cropped thumbnail.
     thumbnailPosition: "center 10%",

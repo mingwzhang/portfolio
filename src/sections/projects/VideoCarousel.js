@@ -114,18 +114,12 @@ function VideoCarousel() {
             onClick={() => selectIndex(index)}
             onKeyDown={(event) => handleTabKeyDown(event, index)}
           >
-            {project.image ? (
-              <img
-                src={getPreviewImage(project)}
-                alt=""
-                loading="lazy"
-                style={{ objectPosition: project.thumbnailPosition }}
-              />
-            ) : (
-              <div className="featured-project-no-preview" aria-hidden="true">
-                No preview yet
-              </div>
-            )}
+            <img
+              src={getPreviewImage(project)}
+              alt=""
+              loading="lazy"
+              style={{ objectPosition: project.thumbnailPosition }}
+            />
             <span>{project.title}</span>
           </button>
         ))}
@@ -147,68 +141,53 @@ function VideoCarousel() {
               setIsTouchingVideoControls(false);
             }}
           >
-            {!current.video ? (
-              // Without a gameplay video, show the cover art, or a note when there is none.
-              current.image ? (
-                <img
-                  className="featured-project-static-preview"
-                  src={getPreviewImage(current)}
-                  alt={`${current.title} game artwork`}
-                />
-              ) : (
-                <div className="featured-project-no-preview">Preview coming soon</div>
-              )
-            ) : (
-              <>
-                <video
-                  key={current.id}
-                  ref={videoRef}
-                  src={`${process.env.PUBLIC_URL}/${current.video}`}
-                  poster={getPreviewImage(current)}
-                  preload="none"
-                  playsInline
-                  controls={hasStarted}
-                  onPlay={() => {
-                    setHasStarted(true);
-                    setIsPlaying(true);
-                  }}
-                  onPause={() => setIsPlaying(false)}
-                  onSeeking={(event) => {
-                    setIsSeeking(true);
-                    if (!event.currentTarget.paused) resumeAfterSeek.current = true;
-                  }}
-                  onSeeked={handleSeeked}
-                  onEnded={() => {
-                    resumeAfterSeek.current = false;
-                    setIsPlaying(false);
-                  }}
-                  onLoadedMetadata={(event) => {
-                    event.currentTarget.volume = 0.25;
-                  }}
-                  aria-label={`${current.title} gameplay video`}
-                />
-                {!hasStarted && (
-                  <button
-                    type="button"
-                    className="featured-play-button"
-                    onClick={playSelected}
-                    aria-label={`Play ${current.title} gameplay video`}
-                  >
-                    <PlayIcon />
-                  </button>
-                )}
-                {hasStarted && !isPlaying && !isSeeking && !isTouchingVideoControls && (
-                  <button
-                    type="button"
-                    className="featured-resume-button"
-                    onClick={playSelected}
-                    aria-label={`Resume ${current.title} gameplay video`}
-                    title="Resume playback"
-                  >
-                    <PlayIcon />
-                  </button>
-                )}
-              </>
+            <video
+              key={current.id}
+              ref={videoRef}
+              src={`${process.env.PUBLIC_URL}/${current.video}`}
+              poster={getPreviewImage(current)}
+              preload="none"
+              playsInline
+              controls={hasStarted}
+              onPlay={() => {
+                setHasStarted(true);
+                setIsPlaying(true);
+              }}
+              onPause={() => setIsPlaying(false)}
+              onSeeking={(event) => {
+                setIsSeeking(true);
+                if (!event.currentTarget.paused) resumeAfterSeek.current = true;
+              }}
+              onSeeked={handleSeeked}
+              onEnded={() => {
+                resumeAfterSeek.current = false;
+                setIsPlaying(false);
+              }}
+              onLoadedMetadata={(event) => {
+                event.currentTarget.volume = 0.25;
+              }}
+              aria-label={`${current.title} gameplay video`}
+            />
+            {!hasStarted && (
+              <button
+                type="button"
+                className="featured-play-button"
+                onClick={playSelected}
+                aria-label={`Play ${current.title} gameplay video`}
+              >
+                <PlayIcon />
+              </button>
+            )}
+            {hasStarted && !isPlaying && !isSeeking && !isTouchingVideoControls && (
+              <button
+                type="button"
+                className="featured-resume-button"
+                onClick={playSelected}
+                aria-label={`Resume ${current.title} gameplay video`}
+                title="Resume playback"
+              >
+                <PlayIcon />
+              </button>
             )}
           </div>
           <div className="featured-video-controls">
@@ -231,16 +210,14 @@ function VideoCarousel() {
             </div>
           </section>
           <div className="featured-project-links">
-            {current.url && (
-              <a
-                className="portfolio-action portfolio-action-primary"
-                href={current.url}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                View game ↗
-              </a>
-            )}
+            <a
+              className="portfolio-action portfolio-action-primary"
+              href={current.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View game ↗
+            </a>
           </div>
         </div>
 

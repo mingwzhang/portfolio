@@ -146,7 +146,7 @@
   font-family: var(--pixel-display) !important;
 }
 
-.portfolio-app :is(.effects-toggle, .nav-toggle-btn, .top-button) {
+.portfolio-app :is(.effects-toggle, .nav-toggle-btn) {
   font-size: 12px;
 }
 
