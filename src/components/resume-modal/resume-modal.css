@@ -2,7 +2,7 @@
 .resume-modal-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 200000;
+  z-index: 1000000; /* above the back-to-top button */
   display: flex;
   justify-content: center;
   align-items: center;
@@ -53,6 +53,26 @@
   margin: 4px 0 0;
   color: #e5f9f6;
   font: 20px/1.5 'Silkscreen', 'Press Start 2P', monospace;
+}
+
+.resume-modal-open {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  min-height: 44px;
+  margin-left: auto;
+  padding: 0 12px;
+  border: 1px solid #649ca6;
+  border-radius: 5px;
+  background: #153b49;
+  color: #eaffff;
+  font: 13px/1.5 'Silkscreen', 'Press Start 2P', monospace;
+  text-decoration: none;
+}
+
+.resume-modal-open:hover {
+  background: #24566a;
+  color: #eaffff;
 }
 
 .resume-modal-close {

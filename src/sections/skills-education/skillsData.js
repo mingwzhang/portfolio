@@ -40,6 +40,16 @@ export const skills = [
     ],
   },
   {
+    category: "Web & Cloud",
+    icons: [
+      { name: "Next.js", class: "devicon-nextjs-plain colored" },
+      { name: "Spring", class: "devicon-spring-original colored" },
+      { name: "AWS", class: "devicon-amazonwebservices-plain-wordmark colored" },
+      { name: "Google Cloud", class: "devicon-googlecloud-plain colored" },
+      { name: "Kubernetes", class: "devicon-kubernetes-plain colored" },
+    ],
+  },
+  {
     category: "Version Control & Project Management",
     icons: [
       { name: "GitHub", class: "devicon-github-original colored" },

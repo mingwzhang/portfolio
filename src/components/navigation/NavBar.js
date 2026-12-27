@@ -10,13 +10,16 @@ const navigation = [
   { label: "Contact", section: "contact" },
 ];
 
+// Narrow screens and sideways phones have little room, so the menu starts closed and closes after use.
+const isCompactScreen = () => window.matchMedia("(max-width: 768px), (max-height: 500px)").matches;
+
 const NavBar = ({ onResumeClick }) => {
-  const [navHidden, setNavHidden] = useState(() => window.innerWidth <= 768);
+  const [navHidden, setNavHidden] = useState(isCompactScreen);
   const dragStartY = useRef(null);
 
   const scrollToSection = (id) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-    if (window.innerWidth <= 768) setNavHidden(true);
+    if (isCompactScreen()) setNavHidden(true);
   };
 
   const beginDrag = (event) => {

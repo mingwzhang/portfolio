@@ -102,7 +102,7 @@
   color: #f3f7f8;
 }
 
-.portfolio-app #skills-education .icon-wrapper .devicon-github-original {
+.portfolio-app #skills-education .icon-wrapper :is(.devicon-github-original, .devicon-nextjs-plain) {
   color: #f2f4f6;
 }
 

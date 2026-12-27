@@ -368,6 +368,7 @@
   }
 
   .portfolio-app .nav-actions :is(.nav-resume, .nav-github, .nav-linkedin) {
+    text-align: center;
     padding: 9px 8px;
     font-size: 12px;
     min-height: 40px;
@@ -381,6 +382,16 @@
 @media (max-width: 420px) {
   .portfolio-app .nav-section-row .nav-item {
     font-size: 11px;
+  }
+}
+
+/* Sideways phones: the open menu scrolls instead of running off the screen. */
+@media (max-height: 500px) {
+  .portfolio-app .nav-content {
+    max-height: calc(100vh - 44px);
+    max-height: calc(100dvh - 44px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 }
 

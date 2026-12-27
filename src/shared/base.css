@@ -283,6 +283,13 @@ html {
   }
 }
 
+/* The menu starts closed on short screens, so the page needs less room above it. */
+@media (max-height: 500px) {
+  .portfolio-app .portfolio-main {
+    padding-top: 60px;
+  }
+}
+
 @media (max-width: 480px) {
   .portfolio-app .portfolio-main > :is(#about, .portfolio-section) {
     padding: 18px 11px;

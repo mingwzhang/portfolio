@@ -243,6 +243,13 @@
   text-shadow: none;
 }
 
+.portfolio-app #projects .featured-project-result {
+  margin: 8px 0 0;
+  color: #ffe2a1;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
 .portfolio-app #projects .featured-detail-label {
   display: block;
   margin: 0 0 8px;

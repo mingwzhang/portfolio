@@ -112,6 +112,16 @@ export default function ResumeModal({ open, onClose, resumeUrl }) {
             </span>
             <h2 id="resume-modal-title">Resume</h2>
           </div>
+          {/* Phone browsers often cannot preview a PDF inside the page. */}
+          <a
+            className="resume-modal-open"
+            href={resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            tabIndex={open ? 0 : -1}
+          >
+            Open PDF ↗
+          </a>
           <button
             type="button"
             className="resume-modal-close"

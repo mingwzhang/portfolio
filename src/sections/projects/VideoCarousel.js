@@ -225,6 +225,7 @@ function VideoCarousel() {
           <header className="featured-project-intro">
             <span className="portfolio-kicker">{current.label}</span>
             <h3>{current.title}</h3>
+            {current.jamResult && <p className="featured-project-result">{current.jamResult}</p>}
           </header>
           <section className="featured-project-overview" aria-label="Project overview">
             <h4 className="featured-detail-label">Overview</h4>

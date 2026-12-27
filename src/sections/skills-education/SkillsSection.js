@@ -14,7 +14,7 @@ export default function SkillsSection() {
         kicker="03 / TECHNICAL BACKGROUND"
         id="portfolio-skills-heading"
         title={"Skills & Education"}
-        intro="Programming languages, game engines, development tools, and education."
+        intro="Programming languages, game engines, web and cloud, development tools, and education."
       />
       <SkillsEducation skills={skills} />
     </section>
