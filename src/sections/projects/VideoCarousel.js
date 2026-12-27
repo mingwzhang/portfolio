@@ -115,7 +115,12 @@ function VideoCarousel() {
             onKeyDown={(event) => handleTabKeyDown(event, index)}
           >
             {project.image ? (
-              <img src={getPreviewImage(project)} alt="" loading="lazy" />
+              <img
+                src={getPreviewImage(project)}
+                alt=""
+                loading="lazy"
+                style={{ objectPosition: project.thumbnailPosition }}
+              />
             ) : (
               <div className="featured-project-no-preview" aria-hidden="true">
                 No preview yet

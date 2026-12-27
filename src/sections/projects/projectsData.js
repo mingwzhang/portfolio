@@ -11,7 +11,7 @@ export const projects = [
     role: "Solo developer",
     contribution:
       "Developed the game in Unity, including alien formations, the two-armed boss, shields and laser, campaign dialogue, achievements and a local leaderboard.",
-    image: "projects/dead-end-orbit/cover.png",
+    image: "projects/dead-end-orbit/cover.gif",
     url: "https://minmakesgames.itch.io/dead-end-orbit",
   },
   {
@@ -24,6 +24,9 @@ export const projects = [
     role: "Solo developer",
     contribution:
       "Programmed tower placement and targeting, enemy paths and waves, special enemy abilities, destructible terrain, camera controls and menus, using third-party art assets.",
+    image: "projects/clumsy-defense/cover.jpg",
+    // Keeps the title banner inside the cropped thumbnail.
+    thumbnailPosition: "center 10%",
     url: "https://minmakesgames.itch.io/clumsy-defense",
   },
   {
