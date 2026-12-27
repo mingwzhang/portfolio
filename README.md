@@ -36,4 +36,4 @@ Each part of the page keeps its component, styles and text content in one folder
 - `public/projects/<project>/`: each featured project's clip and cover image
 - `public/img/`: portrait, logos, mini-game and gallery art
 - `public/resume/`: resume PDF
-- `img (do not delete)/`: important source assets, not part of the site
+- `img (do not delete)/`: important source assets, not part of the site; `original covers/` keeps still covers that a GIF replaced

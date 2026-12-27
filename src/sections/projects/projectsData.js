@@ -25,7 +25,7 @@ export const projects = [
     contribution:
       "Programmed tower placement and targeting, enemy paths and waves, special enemy abilities, destructible terrain, camera controls and menus, using third-party art assets.",
     video: "projects/clumsy-defense/preview.mp4",
-    image: "projects/clumsy-defense/cover.jpg",
+    image: "projects/clumsy-defense/cover.gif",
     // Keeps the title banner inside the cropped thumbnail.
     thumbnailPosition: "center 10%",
     url: "https://minmakesgames.itch.io/clumsy-defense",
