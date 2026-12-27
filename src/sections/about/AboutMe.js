@@ -4,7 +4,7 @@ import Typewriter from "typewriter-effect";
 const introduction =
   "I’m a Software & Game Developer with a focus on interactive experiences, gameplay systems, and software development. My experience includes developing gameplay mechanics, character controllers, animation systems, and user interfaces, working with technologies such as C#, Unity, Unreal Engine, Python, and JavaScript.";
 const background =
-  "Alongside my graduate studies in Computer Science at Queens College, I’ve worked with teams to bring game projects from initial planning to completion under tight deadlines. I expect to graduate with my M.A. in December 2026.";
+  "Alongside my graduate studies in Computer Science at Queens College, I’ve worked with teams to bring game projects from initial planning to completion under tight deadlines. I expect to graduate with my M.A. in January 2027.";
 
 function AboutMe() {
   const [skipTyping, setSkipTyping] = useState(

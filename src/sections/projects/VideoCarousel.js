@@ -114,7 +114,13 @@ function VideoCarousel() {
             onClick={() => selectIndex(index)}
             onKeyDown={(event) => handleTabKeyDown(event, index)}
           >
-            <img src={getPreviewImage(project)} alt="" loading="lazy" />
+            {project.image ? (
+              <img src={getPreviewImage(project)} alt="" loading="lazy" />
+            ) : (
+              <div className="featured-project-no-preview" aria-hidden="true">
+                No preview yet
+              </div>
+            )}
             <span>{project.title}</span>
           </button>
         ))}
@@ -136,13 +142,17 @@ function VideoCarousel() {
               setIsTouchingVideoControls(false);
             }}
           >
-            {current.hasVideo === false ? (
-              // This project has artwork in the repository but no local gameplay video.
-              <img
-                className="featured-project-static-preview"
-                src={getPreviewImage(current)}
-                alt={`${current.title} game artwork`}
-              />
+            {!current.video ? (
+              // Without a gameplay video, show the cover art, or a note when there is none.
+              current.image ? (
+                <img
+                  className="featured-project-static-preview"
+                  src={getPreviewImage(current)}
+                  alt={`${current.title} game artwork`}
+                />
+              ) : (
+                <div className="featured-project-no-preview">Preview coming soon</div>
+              )
             ) : (
               <>
                 <video
@@ -216,14 +226,16 @@ function VideoCarousel() {
             </div>
           </section>
           <div className="featured-project-links">
-            <a
-              className="portfolio-action portfolio-action-primary"
-              href={current.itchUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              View game ↗
-            </a>
+            {current.url && (
+              <a
+                className="portfolio-action portfolio-action-primary"
+                href={current.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {current.linkLabel || "View game"} ↗
+              </a>
+            )}
           </div>
         </div>
 

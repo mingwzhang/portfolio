@@ -119,17 +119,29 @@
   transform: scale(1);
 }
 
-.portfolio-app #skills-education .col-md-6:first-child .card > .d-flex.justify-content-center.flex-wrap {
-  flex-wrap: nowrap !important;
+.portfolio-app #skills-education .skill-icon-row {
+  display: flex;
+  flex-wrap: nowrap;
   align-items: stretch;
+  width: 100%;
   gap: 1px;
   min-width: 0;
   max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
+  overscroll-behavior-x: contain;
   scrollbar-width: thin;
   scrollbar-color: rgba(92, 209, 217, .65) transparent;
   padding: 4px 2px 7px;
+}
+
+/* Auto margins center a short row. A row that overflows starts at the left, so every icon stays reachable. */
+.portfolio-app #skills-education .skill-icon-row > .icon-wrapper:first-child {
+  margin-left: auto !important;
+}
+
+.portfolio-app #skills-education .skill-icon-row > .icon-wrapper:last-child {
+  margin-right: auto !important;
 }
 
 .portfolio-app #skills-education .col-md-6:last-child .card p.pixel-text {
@@ -212,8 +224,9 @@
     width: 100%;
   }
 
-  .portfolio-app #skills-education .col-md-6:first-child .card > .d-flex.justify-content-center.flex-wrap {
-    justify-content: flex-start !important;
+  .portfolio-app #skills-education .skill-icon-row > .icon-wrapper:first-child,
+  .portfolio-app #skills-education .skill-icon-row > .icon-wrapper:last-child {
+    margin: 2px !important;
   }
 
   .portfolio-app #skills-education .icon-wrapper {
@@ -266,7 +279,7 @@
 }
 
 @media (max-width: 480px) {
-  .portfolio-app #skills-education .col-md-6:first-child .card > .d-flex.justify-content-center.flex-wrap {
+  .portfolio-app #skills-education .skill-icon-row {
     gap: 2px;
   }
 

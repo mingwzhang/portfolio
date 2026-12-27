@@ -53,6 +53,24 @@
   line-height: 1.5;
 }
 
+/* Stands in for projects that have no cover art yet. */
+.featured-project-no-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  color: #9dd4d9;
+  background: #06171d;
+}
+
+.featured-project-tab .featured-project-no-preview {
+  height: 87px;
+  border-radius: 3px;
+  font-size: 13px;
+}
+
 .featured-project-detail {
   display: grid;
   grid-template-columns: minmax(0,1.25fr) minmax(300px,1fr);
@@ -500,7 +518,8 @@
 
 @media (max-width: 640px) {
 
-  .featured-project-tab img {
+  .featured-project-tab img,
+  .featured-project-tab .featured-project-no-preview {
     height: 76px;
   }
 

@@ -1,5 +1,43 @@
-// Featured project metadata, preview assets, and outbound game links.
+// Featured project metadata, preview assets, and outbound links.
+// video, image and url are optional; a project without them shows a placeholder or no button.
 export const projects = [
+  {
+    id: "dead-end-orbit",
+    title: "Dead End Orbit",
+    label: "Solo project · 2026",
+    stack: ["Unity", "C#", "2D Shooter"],
+    summary:
+      "A Space Invaders-inspired 2D shooter in which you defend Earth across five levels and a final boss fight, with an unlimited mode for high scores.",
+    role: "Solo developer",
+    contribution:
+      "Developed the game in Unity, including alien formations, the two-armed boss, shields and laser, campaign dialogue, achievements and a local leaderboard.",
+    image: "projects/dead-end-orbit/cover.png",
+    url: "https://minmakesgames.itch.io/dead-end-orbit",
+  },
+  {
+    id: "clumsy-defense",
+    title: "Clumsy Defense",
+    label: "Solo project · 2026",
+    stack: ["Unity", "C#", "3D Tower Defense"],
+    summary:
+      "A 3D tower defense game in which ballistas, catapults, cannons and a magic spell hold back waves of monsters.",
+    role: "Solo developer",
+    contribution:
+      "Programmed tower placement and targeting, enemy paths and waves, special enemy abilities, destructible terrain, camera controls and menus, using third-party art assets.",
+  },
+  {
+    id: "motion-capture-ik",
+    title: "Motion Capture and IK",
+    label: "Solo project · 2026",
+    stack: ["Unity", "C#", "Animation", "Inverse Kinematics"],
+    summary:
+      "A playable simulation that compares motion capture animation with procedural IK adjustments on slopes, stairs and climbable ledges.",
+    role: "Solo developer",
+    contribution:
+      "Built the movement and camera controller, ledge climbing and hand and foot IK, adapting parts from Unity's Character Controller Samples and OpenKCC.",
+    url: "https://play.unity.com/en/games/c3de7b53-6f49-477d-9fb7-83be095f2386/motion-capture-ik",
+    linkLabel: "Play simulation",
+  },
   {
     id: "fides-corvi",
     title: "Fides Corvi",
@@ -12,7 +50,7 @@ export const projects = [
       "Handled the game's programming and overall technical architecture, integrating third-party systems and team-created assets, refining gameplay and UI interactions, and resolving technical issues while collaborating on game design.",
     video: "projects/fides-corvi/preview.mp4",
     image: "projects/fides-corvi/cover.png",
-    itchUrl: "https://amethyscent.itch.io/fides-corvi",
+    url: "https://amethyscent.itch.io/fides-corvi",
   },
   {
     id: "choco-milk-scramble",
@@ -26,7 +64,7 @@ export const projects = [
       "As lead developer and sole programmer, built gameplay systems, combat mechanics, and randomized boss attack patterns, while also handling animation.",
     video: "projects/choco-milk-scramble/preview.mp4",
     image: "projects/choco-milk-scramble/cover.png",
-    itchUrl: "https://minmakesgames.itch.io/choco-milk-scramble",
+    url: "https://minmakesgames.itch.io/choco-milk-scramble",
   },
   {
     id: "hssrr",
@@ -40,7 +78,7 @@ export const projects = [
       "From its original game-jam version through the expanded release, led development of the project, implementing gameplay systems and boss AI while also contributing to game design, technical art, visual effects, and 2D animation.",
     video: "projects/hssrr/preview.mp4",
     image: "projects/hssrr/cover.jpg",
-    itchUrl: "https://minmakesgames.itch.io/hollys-splendid-sugar-rush-rally",
+    url: "https://minmakesgames.itch.io/hollys-splendid-sugar-rush-rally",
   },
   {
     id: "errori",
@@ -53,7 +91,7 @@ export const projects = [
       "Designed and developed the game independently, including varied platforming levels, combat and movement mechanics.",
     video: "projects/errori/preview.mp4",
     image: "projects/errori/cover.jpg",
-    itchUrl: "https://minmakesgames.itch.io/error",
+    url: "https://minmakesgames.itch.io/error",
   },
   {
     id: "blaze",
@@ -66,7 +104,7 @@ export const projects = [
       "Assisted with the later stages of development and quality assurance on a collaborative Unreal Engine project.",
     video: "projects/blaze/preview.mp4",
     image: "projects/blaze/cover.jpg",
-    itchUrl: "https://anoymous1.itch.io/ffblaze",
+    url: "https://anoymous1.itch.io/ffblaze",
   },
   {
     id: "ash",
@@ -80,7 +118,7 @@ export const projects = [
       "Contributed C# programming, enemy NPC behavior, creature rigging and animation, and level design for two levels.",
     video: "projects/ash/preview.mp4",
     image: "projects/ash/cover.jpg",
-    itchUrl: "https://minmakesgames.itch.io/ash-protector-of-ignicity",
+    url: "https://minmakesgames.itch.io/ash-protector-of-ignicity",
   },
   {
     id: "iota",
@@ -94,6 +132,6 @@ export const projects = [
       "Programmed player controls, interactions, minigames, health and stamina systems, and enemy NPC AI; also created 3D assets.",
     video: "projects/iota/preview.mp4",
     image: "projects/iota/cover.jpg",
-    itchUrl: "https://minmakesgames.itch.io/project-iota",
+    url: "https://minmakesgames.itch.io/project-iota",
   },
 ];

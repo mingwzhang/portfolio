@@ -13,7 +13,7 @@ function SkillsEducation({ skills }) {
               <div key={index} className="col-12">
                 <div className="card m-1 p-2 text-center">
                   <h6 className="pixel-text">{skill.category}</h6>
-                  <div className="d-flex justify-content-center flex-wrap" style={{ width: "100%" }}>
+                  <div className="skill-icon-row">
                     {skill.icons.map((icon, idx) => (
                       <div key={idx} className="icon-wrapper m-1 hover-scale">
                         {icon.src ? (

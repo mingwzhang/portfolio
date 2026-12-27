@@ -7,7 +7,7 @@ export const education = [
     degree: "Master of Arts:",
     field: "Computer Science",
     dateLabel: "Expected graduation:",
-    date: "Dec 2026",
+    date: "Jan 2027",
   },
   {
     school: "Stony Brook University",
