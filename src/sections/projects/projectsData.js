@@ -24,6 +24,7 @@ export const projects = [
     role: "Solo developer",
     contribution:
       "Programmed tower placement and targeting, enemy paths and waves, special enemy abilities, destructible terrain, camera controls and menus, using third-party art assets.",
+    url: "https://minmakesgames.itch.io/clumsy-defense",
   },
   {
     id: "motion-capture-ik",
