@@ -27,19 +27,6 @@ export const projects = [
     url: "https://minmakesgames.itch.io/clumsy-defense",
   },
   {
-    id: "motion-capture-ik",
-    title: "Motion Capture and IK",
-    label: "Solo project · 2026",
-    stack: ["Unity", "C#", "Animation", "Inverse Kinematics"],
-    summary:
-      "A playable simulation that compares motion capture animation with procedural IK adjustments on slopes, stairs and climbable ledges.",
-    role: "Solo developer",
-    contribution:
-      "Built the movement and camera controller, ledge climbing and hand and foot IK, adapting parts from Unity's Character Controller Samples and OpenKCC.",
-    url: "https://play.unity.com/en/games/c3de7b53-6f49-477d-9fb7-83be095f2386/motion-capture-ik",
-    linkLabel: "Play simulation",
-  },
-  {
     id: "fides-corvi",
     title: "Fides Corvi",
     label: "Collaborative game jam · 2026",

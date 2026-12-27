@@ -233,7 +233,7 @@ function VideoCarousel() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                {current.linkLabel || "View game"} ↗
+                View game ↗
               </a>
             )}
           </div>
