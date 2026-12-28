@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { projects } from "./projectsData";
 
 const PlayIcon = () => (
@@ -8,6 +8,16 @@ const PlayIcon = () => (
     </svg>
   </span>
 );
+
+const prefersReducedMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+// Slides the project buttons between their row and grid heights.
+const slideHeight = (element, from, to, options) =>
+  element.animate([{ height: `${from}px` }, { height: `${to}px` }], {
+    duration: 380,
+    easing: "cubic-bezier(.22, 1, .36, 1)",
+    ...options,
+  });
 
 function VideoCarousel() {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -21,6 +31,11 @@ function VideoCarousel() {
   const pickerRef = useRef(null);
   // The project buttons start as one scrolling row and can be opened into a grid.
   const [showAll, setShowAll] = useState(false);
+  const [rowEnds, setRowEnds] = useState({ start: true, end: false });
+  const slideFrom = useRef(null);
+  const sliding = useRef(false);
+  const drag = useRef(null);
+  const justDragged = useRef(false);
   const pointerStart = useRef(null);
   const justSwiped = useRef(false);
   const resumeAfterSeek = useRef(false);
@@ -32,12 +47,113 @@ function VideoCarousel() {
     const picker = pickerRef.current;
     const tab = tabRefs.current[currentIndex];
     if (!picker?.scrollTo || !tab) return;
-    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     picker.scrollTo({
       left: tab.offsetLeft - (picker.clientWidth - tab.offsetWidth) / 2,
-      behavior: reduceMotion ? "auto" : "smooth",
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
     });
   }, [currentIndex, showAll]);
+
+  // Grey out a side arrow when the row cannot scroll further that way.
+  const updateRowEnds = () => {
+    const picker = pickerRef.current;
+    if (!picker) return;
+    const start = picker.scrollLeft <= 2;
+    const end = picker.scrollLeft + picker.clientWidth >= picker.scrollWidth - 2;
+    setRowEnds((previous) => (previous.start === start && previous.end === end ? previous : { start, end }));
+  };
+
+  useEffect(() => {
+    updateRowEnds();
+    window.addEventListener("resize", updateRowEnds);
+    return () => window.removeEventListener("resize", updateRowEnds);
+  }, [showAll]);
+
+  const scrollRow = (direction) => {
+    const picker = pickerRef.current;
+    picker?.scrollBy?.({
+      left: direction * picker.clientWidth * 0.8,
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+    });
+  };
+
+  // Slide open after the grid has been laid out.
+  useLayoutEffect(() => {
+    const picker = pickerRef.current;
+    const from = slideFrom.current;
+    slideFrom.current = null;
+    if (!showAll || from === null || !picker?.animate || prefersReducedMotion()) return;
+    sliding.current = true;
+    picker.style.overflow = "hidden";
+    const finish = () => {
+      picker.style.overflow = "";
+      sliding.current = false;
+    };
+    slideHeight(picker, from, picker.offsetHeight).onfinish = finish;
+  }, [showAll]);
+
+  const toggleShowAll = () => {
+    const picker = pickerRef.current;
+    if (!picker || sliding.current) return;
+    if (!showAll) {
+      slideFrom.current = picker.offsetHeight;
+      setShowAll(true);
+      return;
+    }
+    if (!picker.animate || prefersReducedMotion()) {
+      setShowAll(false);
+      return;
+    }
+    // Measure the row height, then slide the grid up to it before switching layouts.
+    const row = picker.parentElement;
+    const setExpanded = (expanded) => {
+      picker.classList.toggle("expanded", expanded);
+      row.classList.toggle("expanded", expanded);
+    };
+    const from = picker.offsetHeight;
+    setExpanded(false);
+    const to = picker.offsetHeight;
+    setExpanded(true);
+    sliding.current = true;
+    picker.style.overflow = "hidden";
+    const animation = slideHeight(picker, from, to, { fill: "forwards" });
+    animation.onfinish = () => {
+      setExpanded(false);
+      picker.style.overflow = "";
+      animation.cancel();
+      sliding.current = false;
+      setShowAll(false);
+    };
+  };
+
+  // Touch screens scroll the row natively; this adds dragging with a mouse.
+  const startDrag = (event) => {
+    if (showAll || event.pointerType !== "mouse" || event.button !== 0) return;
+    drag.current = { x: event.clientX, left: event.currentTarget.scrollLeft, moved: false };
+  };
+
+  const moveDrag = (event) => {
+    if (!drag.current) return;
+    const distance = event.clientX - drag.current.x;
+    if (!drag.current.moved) {
+      if (Math.abs(distance) < 6) return;
+      drag.current.moved = true;
+      event.currentTarget.setPointerCapture?.(event.pointerId);
+      event.currentTarget.classList.add("dragging");
+    }
+    event.currentTarget.scrollLeft = drag.current.left - distance;
+  };
+
+  const endDrag = (event) => {
+    if (drag.current?.moved) {
+      // The click that follows a drag must not select a project.
+      justDragged.current = true;
+      window.setTimeout(() => {
+        justDragged.current = false;
+      }, 0);
+    }
+    drag.current = null;
+    event.currentTarget.classList.remove("dragging");
+  };
 
   const selectIndex = (index) => {
     videoRef.current?.pause();
@@ -112,38 +228,68 @@ function VideoCarousel() {
 
   return (
     <div className="featured-project-browser">
-      <div
-        ref={pickerRef}
-        id="featured-project-picker"
-        className={`featured-project-picker ${showAll ? "expanded" : ""}`}
-        role="tablist"
-        aria-label="Choose a featured project"
-      >
-        {projects.map((project, index) => (
-          <button
-            type="button"
-            key={project.id}
-            role="tab"
-            ref={(element) => {
-              tabRefs.current[index] = element;
-            }}
-            id={`project-tab-${project.id}`}
-            aria-controls="featured-project-panel"
-            aria-selected={currentIndex === index}
-            tabIndex={currentIndex === index ? 0 : -1}
-            className={`featured-project-tab ${currentIndex === index ? "selected" : ""}`}
-            onClick={() => selectIndex(index)}
-            onKeyDown={(event) => handleTabKeyDown(event, index)}
-          >
-            <img
-              src={getPreviewImage(project)}
-              alt=""
-              loading="lazy"
-              style={{ objectPosition: project.thumbnailPosition }}
-            />
-            <span>{project.title}</span>
-          </button>
-        ))}
+      <div className={`featured-picker-row ${showAll ? "expanded" : ""}`}>
+        <button
+          type="button"
+          className="featured-picker-arrow"
+          onClick={() => scrollRow(-1)}
+          disabled={rowEnds.start}
+          aria-label="Scroll projects left"
+        >
+          ‹
+        </button>
+        <div
+          ref={pickerRef}
+          id="featured-project-picker"
+          className={`featured-project-picker ${showAll ? "expanded" : ""}`}
+          role="tablist"
+          aria-label="Choose a featured project"
+          onScroll={updateRowEnds}
+          onPointerDown={startDrag}
+          onPointerMove={moveDrag}
+          onPointerUp={endDrag}
+          onPointerCancel={endDrag}
+          onPointerLeave={endDrag}
+          onClickCapture={(event) => {
+            if (justDragged.current) event.stopPropagation();
+          }}
+        >
+          {projects.map((project, index) => (
+            <button
+              type="button"
+              key={project.id}
+              role="tab"
+              ref={(element) => {
+                tabRefs.current[index] = element;
+              }}
+              id={`project-tab-${project.id}`}
+              aria-controls="featured-project-panel"
+              aria-selected={currentIndex === index}
+              tabIndex={currentIndex === index ? 0 : -1}
+              className={`featured-project-tab ${currentIndex === index ? "selected" : ""}`}
+              onClick={() => selectIndex(index)}
+              onKeyDown={(event) => handleTabKeyDown(event, index)}
+            >
+              <img
+                src={getPreviewImage(project)}
+                alt=""
+                loading="lazy"
+                draggable="false"
+                style={{ objectPosition: project.thumbnailPosition }}
+              />
+              <span>{project.title}</span>
+            </button>
+          ))}
+        </div>
+        <button
+          type="button"
+          className="featured-picker-arrow"
+          onClick={() => scrollRow(1)}
+          disabled={rowEnds.end}
+          aria-label="Scroll projects right"
+        >
+          ›
+        </button>
       </div>
 
       <button
@@ -151,7 +297,7 @@ function VideoCarousel() {
         className="portfolio-action featured-picker-toggle"
         aria-expanded={showAll}
         aria-controls="featured-project-picker"
-        onClick={() => setShowAll((previous) => !previous)}
+        onClick={toggleShowAll}
       >
         {showAll ? "Show one row −" : `Show all ${projects.length} projects +`}
       </button>

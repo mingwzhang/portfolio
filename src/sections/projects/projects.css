@@ -4,11 +4,44 @@
 }
 
 /* Featured project selector, video presentation, and project details. */
+.featured-picker-row {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.portfolio-app .featured-picker-arrow {
+  flex: 0 0 36px;
+  margin: 6px 0 10px;
+  padding: 0;
+  border-radius: 5px;
+  border: 1px solid rgba(64,242,236,.47);
+  background: rgba(11,52,60,.8);
+  color: white;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.portfolio-app .featured-picker-arrow:hover:not(:disabled) {
+  background: #176675;
+}
+
+.portfolio-app .featured-picker-arrow:disabled {
+  opacity: .3;
+}
+
+.portfolio-app .featured-picker-row.expanded .featured-picker-arrow {
+  display: none;
+}
+
 .featured-project-picker {
+  flex: 1 1 auto;
+  min-width: 0;
+  user-select: none;
   position: relative;
   display: flex;
   gap: 10px;
-  margin-bottom: 6px;
   padding: 6px 6px 10px;
   overflow-x: auto;
   overflow-y: hidden;
@@ -61,6 +94,11 @@
   overflow-wrap: anywhere;
   font-size: 15px;
   line-height: 1.5;
+}
+
+/* Snapping would fight a mouse drag. */
+.featured-project-picker.dragging {
+  scroll-snap-type: none;
 }
 
 /* "Show all" lays the same buttons out as a grid. */
@@ -547,7 +585,11 @@
   }
 
   .featured-project-tab {
-    flex-basis: 42%;
+    flex-basis: 47%;
+  }
+
+  .portfolio-app .featured-picker-arrow {
+    flex-basis: 30px;
   }
 
   .featured-project-picker.expanded {
@@ -574,6 +616,12 @@
 
   .portfolio-app #projects .featured-project-media .featured-project-metadata .featured-project-tags span {
     font-size: 15px;
+  }
+}
+
+@media (max-width: 380px) {
+  .featured-project-tab {
+    flex-basis: 70%;
   }
 }
 
