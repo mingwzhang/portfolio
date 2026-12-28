@@ -533,9 +533,7 @@
   }
 
   .portfolio-app #projects {
-    width: 90vw !important;
     margin: 0 auto;
-    padding: 0 !important;
     flex-direction: column;
     overflow-x: hidden;
     position: relative;
