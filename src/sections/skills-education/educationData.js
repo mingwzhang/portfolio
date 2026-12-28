@@ -6,7 +6,7 @@ export const education = [
     logoClass: "queens-college-logo",
     degree: "Master of Arts:",
     field: "Computer Science",
-    dateLabel: "Expected graduation:",
+    dateLabel: "Graduated:",
     date: "Jan 2027",
   },
   {
