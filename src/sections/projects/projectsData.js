@@ -1,7 +1,4 @@
 // Featured project metadata, preview assets, and outbound links.
-// The three 2026 team jam games placed between the top 5.5% and 8.6% overall.
-const JAM_RESULT = "Jam result: top 8.6% or better overall";
-
 export const projects = [
   {
     id: "dead-end-orbit",
@@ -37,7 +34,7 @@ export const projects = [
     id: "fides-corvi",
     title: "Fides Corvi",
     label: "Collaborative game jam · 2026",
-    jamResult: JAM_RESULT,
+    jamResult: "Jam result: top 8.6% overall",
     stack: ["Godot", "Interactive Fiction", "Turn-Based Combat"],
     summary:
       "A story-driven escape adventure about trust, dialogue and battles, made by a three-person team in seven days for Brackeys Game Jam 2026.2.",
@@ -52,7 +49,7 @@ export const projects = [
     id: "choco-milk-scramble",
     title: "Choco Milk Scramble",
     label: "Collaborative game jam · 2026",
-    jamResult: JAM_RESULT,
+    jamResult: "Jam result: top 5.5% overall",
     stack: ["Godot", "2D Fighting"],
     summary:
       "A hand-drawn 2D boss fight over the last bottle of chocolate milk, built around dodging attack patterns, counterattacking, and a two-phase showdown.",
@@ -67,7 +64,7 @@ export const projects = [
     id: "hssrr",
     title: "Holly’s Splendid Sugar Rush Rally",
     label: "Collaborative game jam · 2026",
-    jamResult: JAM_RESULT,
+    jamResult: "Jam result: top 5.8% overall",
     stack: ["Godot", "Action Platformer"],
     summary:
       "A candy-themed 2D action platformer created for Brackeys Game Jam 2026.1 and later expanded with more levels, boss fights, and gameplay systems.",
