@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { projects } from "./projectsData";
 
 const PlayIcon = () => (
@@ -18,11 +18,26 @@ function VideoCarousel() {
   const [isTouchingVideoControls, setIsTouchingVideoControls] = useState(false);
   const videoRef = useRef(null);
   const tabRefs = useRef([]);
+  const pickerRef = useRef(null);
+  // The project buttons start as one scrolling row and can be opened into a grid.
+  const [showAll, setShowAll] = useState(false);
   const pointerStart = useRef(null);
   const justSwiped = useRef(false);
   const resumeAfterSeek = useRef(false);
   const current = projects[currentIndex];
   const getPreviewImage = (project) => `${process.env.PUBLIC_URL}/${project.image}`;
+
+  // Keep the selected project visible in the row. Scrolls only the row, never the page.
+  useEffect(() => {
+    const picker = pickerRef.current;
+    const tab = tabRefs.current[currentIndex];
+    if (!picker?.scrollTo || !tab) return;
+    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    picker.scrollTo({
+      left: tab.offsetLeft - (picker.clientWidth - tab.offsetWidth) / 2,
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+  }, [currentIndex, showAll]);
 
   const selectIndex = (index) => {
     videoRef.current?.pause();
@@ -97,7 +112,13 @@ function VideoCarousel() {
 
   return (
     <div className="featured-project-browser">
-      <div className="featured-project-picker" role="tablist" aria-label="Choose a featured project">
+      <div
+        ref={pickerRef}
+        id="featured-project-picker"
+        className={`featured-project-picker ${showAll ? "expanded" : ""}`}
+        role="tablist"
+        aria-label="Choose a featured project"
+      >
         {projects.map((project, index) => (
           <button
             type="button"
@@ -124,6 +145,16 @@ function VideoCarousel() {
           </button>
         ))}
       </div>
+
+      <button
+        type="button"
+        className="portfolio-action featured-picker-toggle"
+        aria-expanded={showAll}
+        aria-controls="featured-project-picker"
+        onClick={() => setShowAll((previous) => !previous)}
+      >
+        {showAll ? "Show one row −" : `Show all ${projects.length} projects +`}
+      </button>
 
       <div
         id="featured-project-panel"

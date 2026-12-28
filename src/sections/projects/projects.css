@@ -5,13 +5,23 @@
 
 /* Featured project selector, video presentation, and project details. */
 .featured-project-picker {
-  display: grid;
+  position: relative;
+  display: flex;
   gap: 10px;
-  margin-bottom: 22px;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 6px;
+  padding: 6px 6px 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(92, 209, 217, .65) transparent;
 }
 
 .featured-project-tab {
+  /* Part of the next button stays in view, to show that the row scrolls. */
+  flex: 0 0 calc((100% - 40px) / 4.5);
+  scroll-snap-align: center;
   overflow: hidden;
   text-align: left;
   display: flex;
@@ -51,6 +61,19 @@
   overflow-wrap: anywhere;
   font-size: 15px;
   line-height: 1.5;
+}
+
+/* "Show all" lays the same buttons out as a grid. */
+.featured-project-picker.expanded {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  overflow: visible;
+}
+
+.portfolio-app .featured-picker-toggle {
+  display: flex;
+  width: fit-content;
+  margin: 0 auto 22px;
 }
 
 .featured-project-detail {
@@ -432,7 +455,11 @@
 }
 
 @media (max-width: 1000px) {
-  .portfolio-app #projects .featured-project-picker {
+  .featured-project-tab {
+    flex-basis: calc((100% - 30px) / 3.4);
+  }
+
+  .featured-project-picker.expanded {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
@@ -515,9 +542,16 @@
     padding: 10px 11px;
   }
 
-  .portfolio-app #projects .featured-project-picker {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .featured-project-picker {
     gap: 7px;
+  }
+
+  .featured-project-tab {
+    flex-basis: 42%;
+  }
+
+  .featured-project-picker.expanded {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .portfolio-app #projects .featured-project-overview .featured-project-summary {
