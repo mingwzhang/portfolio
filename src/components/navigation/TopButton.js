@@ -1,3 +1,6 @@
+import React from "react";
+import { FaChevronUp } from "react-icons/fa";
+
 export default function TopButton() {
   const scrollToTop = () => {
     const home = document.getElementById("home");
@@ -9,8 +12,8 @@ export default function TopButton() {
   };
 
   return (
-    <button className="scroll-top-btn show" onClick={scrollToTop}>
-      ^
+    <button type="button" className="scroll-top-btn show" onClick={scrollToTop} aria-label="Back to top">
+      <FaChevronUp aria-hidden="true" />
     </button>
   );
 }

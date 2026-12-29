@@ -1,8 +1,13 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState } from "react";
+
+// The page fonts. If they arrive after the page is shown, the menu and text jump.
+const FONTS = ['400 16px "Silkscreen"', '700 16px "Silkscreen"', '16px "VT323"', '16px "Press Start 2P"'];
+// Show the page anyway if the fonts take longer than this.
+const FONT_WAIT_MS = 4000;
 
 const LoadingScreen = ({ onFinish }) => {
   const [progress, setProgress] = useState(0);
-  const delayTimeoutRef = useRef(null);
+  const [fontsReady, setFontsReady] = useState(false);
 
   useEffect(() => {
     // Simulated progress increases by 1% every 10 ms; it does not measure asset downloads.
@@ -21,18 +26,19 @@ const LoadingScreen = ({ onFinish }) => {
   }, []);
 
   useEffect(() => {
-    if (progress === 100 && !delayTimeoutRef.current) {
-      // Leave the completed state visible for one second before entering the app.
-      delayTimeoutRef.current = setTimeout(() => {
-        onFinish();
-      }, 1000);
-    }
-    return () => {
-      if (delayTimeoutRef.current) {
-        clearTimeout(delayTimeoutRef.current);
-      }
-    };
-  }, [progress, onFinish]);
+    const ready = () => setFontsReady(true);
+    const limit = setTimeout(ready, FONT_WAIT_MS);
+    if (document.fonts?.load) Promise.all(FONTS.map((font) => document.fonts.load(font))).then(ready, ready);
+    else ready();
+    return () => clearTimeout(limit);
+  }, []);
+
+  useEffect(() => {
+    if (progress < 100 || !fontsReady) return undefined;
+    // Leave the completed state visible for one second before entering the app.
+    const timeout = setTimeout(onFinish, 1000);
+    return () => clearTimeout(timeout);
+  }, [progress, fontsReady, onFinish]);
 
   return (
     <div className="loading-screen">

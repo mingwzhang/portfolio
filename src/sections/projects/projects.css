@@ -640,8 +640,9 @@
   }
 }
 
-/* Small screens: keep the floating buttons off the project controls. */
-@media (max-width: 900px) {
+/* Keep the floating buttons off the project controls. Screens 1680px and wider
+   have enough space beside the page for both. */
+@media (max-width: 1679px) {
   body.project-controls-visible .portfolio-app :is(.effects-toggle, .scroll-top-btn) {
     visibility: hidden;
     pointer-events: none;

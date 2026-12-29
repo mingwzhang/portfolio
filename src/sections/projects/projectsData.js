@@ -42,7 +42,7 @@ export const projects = [
     contribution:
       "Handled the game's programming and overall technical architecture, integrating third-party systems and team-created assets, refining gameplay and UI interactions, and resolving technical issues while collaborating on game design.",
     video: "projects/fides-corvi/preview.mp4",
-    image: "projects/fides-corvi/cover.png",
+    image: "projects/fides-corvi/cover.webp",
     url: "https://amethyscent.itch.io/fides-corvi",
   },
   {
@@ -57,7 +57,7 @@ export const projects = [
     contribution:
       "As lead developer and sole programmer, built gameplay systems, combat mechanics, and randomized boss attack patterns, while also handling animation.",
     video: "projects/choco-milk-scramble/preview.mp4",
-    image: "projects/choco-milk-scramble/cover.png",
+    image: "projects/choco-milk-scramble/cover.webp",
     url: "https://minmakesgames.itch.io/choco-milk-scramble",
   },
   {
@@ -98,7 +98,7 @@ export const projects = [
     contribution:
       "Assisted with the later stages of development and quality assurance on a collaborative Unreal Engine project.",
     video: "projects/blaze/preview.mp4",
-    image: "projects/blaze/cover.jpg",
+    image: "projects/blaze/cover.webp",
     url: "https://anoymous1.itch.io/ffblaze",
   },
   {
@@ -126,7 +126,7 @@ export const projects = [
     contribution:
       "Programmed player controls, interactions, minigames, health and stamina systems, and enemy NPC AI; also created 3D assets.",
     video: "projects/iota/preview.mp4",
-    image: "projects/iota/cover.jpg",
+    image: "projects/iota/cover.webp",
     url: "https://minmakesgames.itch.io/project-iota",
   },
 ];

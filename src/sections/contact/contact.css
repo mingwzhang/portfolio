@@ -125,10 +125,12 @@
   flex-wrap: wrap;
 }
 
+/* The paragraph font has lowercase letters, so visitors see exactly what they type. */
 .portfolio-app #contact :is(input, textarea) {
-  line-height: 1.65;
+  font-family: var(--body-font) !important;
+  line-height: 1.4;
   letter-spacing: .1px;
-  font-size: 16px;
+  font-size: 21px;
 }
 
 .portfolio-app #contact :is(.contact-button, .portfolio-contact-actions .portfolio-action) {

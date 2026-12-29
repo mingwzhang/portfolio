@@ -52,7 +52,7 @@
   min-width: 76px;
   min-height: 89px;
   margin: 2px !important;
-  padding: 9px 3px 7px;
+  padding: 9px 1px 7px; /* narrow sides leave room for long names */
   cursor: default !important;
   transform: scale(1);
   position: relative;
