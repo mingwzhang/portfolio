@@ -2,10 +2,11 @@ import React, { useEffect, useRef, useState } from "react";
 import Typewriter from "typewriter-effect";
 
 const paragraphs = [
-  "Hi, I’m Mingwei, a software and game developer. I turn ideas into working features, and I enjoy both kinds of work for the same reason: someone on the other end gets to use what I built.",
-  "In games, I program gameplay, including character controls, enemy behavior and scoring. I’ve released my own games and worked on small teams under game jam deadlines.",
-  "In software, I build web and cloud applications, from the pages people use to the programs and servers behind them. I’ve built applications on contract and worked on team projects.",
-  "I have a master’s degree in computer science and a bachelor’s in information systems and applied mathematics.",
+  "Hi, I’m Mingwei, a software and game developer who enjoys turning ideas into working features.",
+  "I studied information systems and applied mathematics as an undergraduate and went on to earn a master’s degree in computer science.",
+  "In software, I build web and cloud applications, from the pages people use to the programs and servers behind them. My experience includes both contract work and team projects.",
+  "I also make games, where I develop gameplay systems such as character controls, enemy behavior, and combat mechanics. I’ve released my own games and worked on small teams under game jam deadlines.",
+  "Whether it’s an app or a game, the best part for me is knowing that someone on the other end gets to use what I built.",
 ];
 // The typed and the skipped version show the same text.
 const aboutText = paragraphs.join("<br/><br/>");
