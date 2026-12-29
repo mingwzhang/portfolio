@@ -3,7 +3,7 @@
 .portfolio-app #about .portfolio-about-content,
 .portfolio-app #about .portfolio-about-content .Typewriter__wrapper {
   font-family: var(--body-font) !important;
-  font-size: 23px;
+  font-size: var(--about-size);
   font-weight: 400;
   line-height: 1.45;
   letter-spacing: 0;
@@ -14,7 +14,7 @@
 /* applying it to the About Me heading. */
 .portfolio-app #about .portfolio-about-content .Typewriter__cursor {
   font-family: var(--body-font) !important;
-  font-size: 23px;
+  font-size: var(--about-size);
   line-height: 1.45;
 }
 

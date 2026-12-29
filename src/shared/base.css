@@ -33,6 +33,8 @@
   --pixel-ui: "Silkscreen", "Press Start 2P", monospace;
   --pixel-display: "Press Start 2P", "Silkscreen", monospace;
   --body-font: "VT323", monospace;
+  --body-size: 24px;
+  --about-size: 28px;
   font-family: var(--pixel-ui);
 }
 
@@ -160,10 +162,17 @@
   .portfolio-asset-caption
 ) {
   font-family: var(--body-font) !important;
-  font-size: 20px !important;
+  font-size: var(--body-size) !important;
   line-height: 1.45 !important;
   letter-spacing: 0 !important;
   text-transform: none !important;
+}
+
+@media (max-width: 640px) {
+  .portfolio-app {
+    --body-size: 21px;
+    --about-size: 24px;
+  }
 }
 
 .portfolio-app :is(.effects-toggle, .nav-toggle-btn) {
