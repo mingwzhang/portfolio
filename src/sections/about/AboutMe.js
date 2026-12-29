@@ -1,5 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
-import Typewriter from "typewriter-effect";
+import React, { useEffect, useState } from "react";
 
 const paragraphs = [
   "Hi, I’m Mingwei, a software and game developer who enjoys turning ideas into working features.",
@@ -8,22 +7,29 @@ const paragraphs = [
   "I also make games, where I develop gameplay systems such as character controls, enemy behavior, and combat mechanics. I’ve released my own games and worked on small teams under game jam deadlines.",
   "Whether it’s an app or a game, the best part for me is knowing that someone on the other end gets to use what I built.",
 ];
-// The typed and the skipped version show the same text.
-const aboutText = paragraphs.join("<br/><br/>");
+const totalLength = paragraphs.reduce((total, text) => total + text.length, 0);
 
 function AboutMe() {
-  const [skipTyping, setSkipTyping] = useState(
-    () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches || false,
+  // How many characters are showing. There is one block of text: typing only
+  // reveals it, so the typed and skipped views always look the same.
+  const [typed, setTyped] = useState(() =>
+    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? totalLength : 0,
   );
-  const typingFinished = useRef(false);
+  const finished = typed >= totalLength;
 
   useEffect(() => {
-    const revealOnClick = () => {
-      if (!typingFinished.current) setSkipTyping(true);
+    if (finished) return undefined;
+    const timer = setInterval(() => setTyped((count) => count + 1), 16);
+    // A click anywhere shows the rest at once.
+    const showAll = () => setTyped(totalLength);
+    document.addEventListener("click", showAll);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("click", showAll);
     };
-    document.addEventListener("click", revealOnClick);
-    return () => document.removeEventListener("click", revealOnClick);
-  }, []);
+  }, [finished]);
+
+  let start = 0;
 
   return (
     <section id="about" className="container" aria-labelledby="portfolio-about-heading">
@@ -31,25 +37,21 @@ function AboutMe() {
         About Me
       </h2>
       <div className="pixel-text portfolio-about-content">
-        {skipTyping ? (
-          paragraphs.map((text) => (
-            <span key={text} className="d-block mb-3">
-              {text}
-            </span>
-          ))
-        ) : (
-          <Typewriter
-            options={{ autoStart: true, loop: false, delay: 3 }}
-            onInit={(typewriter) => {
-              typewriter
-                .typeString(aboutText)
-                .callFunction(() => {
-                  typingFinished.current = true;
-                })
-                .start();
-            }}
-          />
-        )}
+        {paragraphs.map((text) => {
+          const shown = typed - start;
+          start += text.length;
+          if (shown < 0) return null;
+          return (
+            <p key={text}>
+              {text.slice(0, shown)}
+              {shown < text.length && (
+                <span className="about-cursor" aria-hidden="true">
+                  |
+                </span>
+              )}
+            </p>
+          );
+        })}
       </div>
     </section>
   );

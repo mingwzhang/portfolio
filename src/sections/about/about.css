@@ -1,7 +1,6 @@
 /* About me */
-/* Match text size and family between animated typing and the skipped version. */
-.portfolio-app #about .portfolio-about-content,
-.portfolio-app #about .portfolio-about-content .Typewriter__wrapper {
+/* One style for the whole text. Everything inside inherits it. */
+.portfolio-app #about .portfolio-about-content {
   font-family: var(--body-font) !important;
   font-size: var(--about-size);
   font-weight: 400;
@@ -10,12 +9,26 @@
   text-transform: none;
 }
 
-/* Keep the animated cursor proportional to the same text, without */
-/* applying it to the About Me heading. */
-.portfolio-app #about .portfolio-about-content .Typewriter__cursor {
-  font-family: var(--body-font) !important;
-  font-size: var(--about-size);
-  line-height: 1.45;
+.portfolio-app #about .portfolio-about-content * {
+  font-family: inherit !important;
+}
+
+.portfolio-app #about .portfolio-about-content p {
+  margin: 0 0 0.5em;
+}
+
+.portfolio-app #about .portfolio-about-content p:last-child {
+  margin-bottom: 0;
+}
+
+.portfolio-app #about .about-cursor {
+  animation: about-cursor-blink 1s steps(1) infinite;
+}
+
+@keyframes about-cursor-blink {
+  50% {
+    opacity: 0;
+  }
 }
 
 /* The paragraph itself; long words wrap instead of overflowing. */
@@ -45,10 +58,6 @@
 .portfolio-app #about .pixel-text {
   text-shadow: 0 0 2px rgba(89, 238, 238, .39),
                0 0 5px rgba(58, 205, 218, .14);
-}
-
-.portfolio-app #about .portfolio-about-content .Typewriter__wrapper {
-  text-shadow: inherit;
 }
 
 .portfolio-app #about h2.pixel-bold-title {
