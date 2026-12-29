@@ -50,17 +50,20 @@ function AboutMe() {
       </h2>
       <div className="pixel-text portfolio-about-content">
         {paragraphs.map(({ kind, text }) => {
-          const shown = typed - start;
+          const shown = Math.max(0, Math.min(typed - start, text.length));
+          const typingHere = !finished && typed >= start && typed < start + text.length;
           start += text.length;
-          if (shown < 0) return null;
+          // The rest of the text is there but invisible, so the section has its
+          // full height from the start and nothing below it moves while typing.
           return (
             <p key={kind} className={`about-${kind}`}>
               {text.slice(0, shown)}
-              {shown < text.length && (
+              {typingHere && (
                 <span className="about-cursor" aria-hidden="true">
                   |
                 </span>
               )}
+              <span className="about-untyped">{text.slice(shown)}</span>
             </p>
           );
         })}

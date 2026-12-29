@@ -639,3 +639,11 @@
     touch-action: manipulation;
   }
 }
+
+/* Small screens: keep the floating buttons off the project controls. */
+@media (max-width: 900px) {
+  body.project-controls-visible .portfolio-app :is(.effects-toggle, .scroll-top-btn) {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}

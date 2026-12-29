@@ -1,10 +1,15 @@
-import React from "react";
+import React, { useRef } from "react";
 import SectionHeading from "../../shared/SectionHeading";
 import VideoCarousel from "./VideoCarousel";
+import useHideFloatingButtons from "./useHideFloatingButtons";
 
 export default function ProjectsSection() {
+  const section = useRef(null);
+  useHideFloatingButtons(section);
+
   return (
     <section
+      ref={section}
       id="projects"
       className="portfolio-section portfolio-featured-section"
       aria-labelledby="portfolio-projects-heading"
