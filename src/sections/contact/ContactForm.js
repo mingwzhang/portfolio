@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import emailjs from "emailjs-com";
 import Recaptcha from "./Recaptcha";
 import {
@@ -27,6 +27,16 @@ const ContactForm = () => {
   const [captchaToken, setCaptchaToken] = useState("");
   const [captchaRound, setCaptchaRound] = useState(0);
 
+  const [countdown, setCountdown] = useState(0);
+  const counting = countdown > 0;
+
+  // Re-reads the time left several times a second so the number never skips or stalls.
+  useEffect(() => {
+    if (!counting) return undefined;
+    const timer = setInterval(() => setCountdown(secondsToWait()), 200);
+    return () => clearInterval(timer);
+  }, [counting]);
+
   const showStatus = (text, type) => {
     setStatus(text);
     setStatusType(type);
@@ -48,7 +58,8 @@ const ContactForm = () => {
 
     const wait = secondsToWait();
     if (wait) {
-      showStatus(`Please wait ${wait} seconds before sending another message.`, "error");
+      showStatus("", "");
+      setCountdown(wait);
       return;
     }
     // Checked again here, in case messages were sent from another tab.
@@ -148,6 +159,12 @@ const ContactForm = () => {
           {isSending ? "Sending..." : "Send Message"}
         </button>
       </div>
+
+      {counting && (
+        <p className="contact-status error" role="timer">
+          Please wait {countdown} {countdown === 1 ? "second" : "seconds"} before sending another message.
+        </p>
+      )}
 
       {status && (
         <p className={`contact-status ${statusType}`} role="status" aria-live="polite">

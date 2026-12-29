@@ -1,7 +1,7 @@
 // Spam limits for the contact form. They slow down misuse of this page only;
 // a program that calls EmailJS directly is not stopped here (see security/README.md).
 export const LIMITS = { name: 100, email: 254, message: 5000 };
-export const WAIT_SECONDS = 30;
+export const WAIT_SECONDS = 10;
 export const FREE_SENDS_PER_DAY = 2;
 
 // CAPTCHA stays off until both of these are filled in.
