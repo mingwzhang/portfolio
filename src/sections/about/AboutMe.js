@@ -1,10 +1,14 @@
 import React, { useEffect, useRef, useState } from "react";
 import Typewriter from "typewriter-effect";
 
-const introduction =
-  "I’m a Software & Game Developer with an M.A. in Computer Science from Queens College, focused on interactive experiences, gameplay systems, and software development. My experience includes developing gameplay mechanics, character controllers, animation systems, and user interfaces, working with technologies such as C#, Unity, Unreal Engine, Python, and JavaScript.";
-const background =
-  "During my graduate studies, I worked with teams to bring game projects from initial planning to completion under tight deadlines.";
+const paragraphs = [
+  "Hi, I’m Mingwei, a software and game developer. I turn ideas into working features, and I enjoy both kinds of work for the same reason: someone on the other end gets to use what I built.",
+  "In games, I program gameplay, including character controls, enemy behavior and scoring. I’ve released my own games and worked on small teams under game jam deadlines.",
+  "In software, I build web and cloud applications, from the pages people use to the programs and servers behind them. I’ve built applications on contract and worked on team projects.",
+  "I have a master’s degree in computer science and a bachelor’s in information systems and applied mathematics.",
+];
+// The typed and the skipped version show the same text.
+const aboutText = paragraphs.join("<br/><br/>");
 
 function AboutMe() {
   const [skipTyping, setSkipTyping] = useState(
@@ -27,21 +31,17 @@ function AboutMe() {
       </h2>
       <div className="pixel-text portfolio-about-content">
         {skipTyping ? (
-          <>
-            {introduction}
-            <br />
-            <br />
-            {background}
-          </>
+          paragraphs.map((text) => (
+            <span key={text} className="d-block mb-3">
+              {text}
+            </span>
+          ))
         ) : (
           <Typewriter
             options={{ autoStart: true, loop: false, delay: 3 }}
             onInit={(typewriter) => {
               typewriter
-                .typeString(introduction)
-                .pauseFor(150)
-                .typeString("<br/><br/>")
-                .typeString(background)
+                .typeString(aboutText)
                 .callFunction(() => {
                   typingFinished.current = true;
                 })
