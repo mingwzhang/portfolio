@@ -547,17 +547,6 @@
     margin: 0 auto;
     position: relative;
   }
-
-  #projects h4 {
-    transform: scale(0.8);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    text-align: center;
-    padding: 10px 0;
-    flex-wrap: nowrap;
-  }
 }
 
 @media (max-width: 640px) {
