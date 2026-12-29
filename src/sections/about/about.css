@@ -2,7 +2,7 @@
 /* One style for the whole text. Everything inside inherits it. */
 .portfolio-app #about .portfolio-about-content {
   font-family: var(--body-font) !important;
-  font-size: var(--about-size);
+  font-size: var(--body-size);
   font-weight: 400;
   line-height: 1.45;
   letter-spacing: 0;

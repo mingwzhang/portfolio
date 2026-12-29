@@ -2,6 +2,18 @@
 @import url("https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&display=swap");
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 
+/* The one font and size for all paragraph text. Change them here only. */
+:root {
+  --body-font: "VT323", monospace;
+  --body-size: 24px;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --body-size: 21px;
+  }
+}
+
 /* Expand/collapse animation shared by the technology list and asset galleries. */
 /* Grid rows animate between zero and the natural content height. */
 .portfolio-app .slide-reveal {
@@ -32,9 +44,6 @@
   color: #f1fbfc;
   --pixel-ui: "Silkscreen", "Press Start 2P", monospace;
   --pixel-display: "Press Start 2P", "Silkscreen", monospace;
-  --body-font: "VT323", monospace;
-  --body-size: 24px;
-  --about-size: 28px;
   font-family: var(--pixel-ui);
 }
 
@@ -159,7 +168,8 @@
   .arch-system-details p:not(.arch-flow-caption),
   .arch-outro,
   .portfolio-demo-description p,
-  .portfolio-asset-caption
+  .portfolio-asset-caption,
+  .contact-fallback p
 ) {
   font-family: var(--body-font) !important;
   font-size: var(--body-size) !important;
@@ -168,11 +178,9 @@
   text-transform: none !important;
 }
 
-@media (max-width: 640px) {
-  .portfolio-app {
-    --body-size: 21px;
-    --about-size: 24px;
-  }
+
+.portfolio-app .contact-fallback a {
+  font-family: inherit !important;
 }
 
 .portfolio-app :is(.effects-toggle, .nav-toggle-btn) {

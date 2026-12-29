@@ -132,7 +132,7 @@
 
 .portfolio-asset-caption {
   color: #efffff;
-  font: 21px/1.35 VT323, monospace;
+  font: var(--body-size) / 1.35 var(--body-font);
   margin: 12px 20px 16px;
   text-align: center;
 }
@@ -206,7 +206,6 @@
 
   .portfolio-asset-caption {
     margin: 10px 12px;
-    font-size: 19px;
   }
 
   .portfolio-asset-controls {
