@@ -18,9 +18,9 @@ export default function InteractiveDemo() {
         kicker="04 / EXPLORE MORE"
         id="more-work-heading"
         title={"Technical Demos & Assets"}
-        intro="My graduate animation project, a mini-game you can play, and my 2D and 3D artwork."
+        intro="My graduate project, a mini-game you can play, and my 2D and 3D artwork."
       />
-      <DemoGroup kind="tech" title="Technical Demo" note="My graduate project.">
+      <DemoGroup kind="tech" title="Technical Demo">
         <IkShowcase />
       </DemoGroup>
       <DemoGroup kind="game" title="Mini-Game" note="Just for fun. Play it right here on the site.">
@@ -34,7 +34,7 @@ export default function InteractiveDemo() {
           </div>
         </div>
       </DemoGroup>
-      <DemoGroup kind="art" title="My Artwork" note="2D and 3D assets I made.">
+      <DemoGroup kind="art" title="My Artwork">
         <button
           type="button"
           className="portfolio-action portfolio-asset-toggle"
@@ -42,7 +42,7 @@ export default function InteractiveDemo() {
           aria-expanded={showAssets}
           onClick={() => setShowAssets((previous) => !previous)}
         >
-          {showAssets ? "Hide 2D & 3D asset galleries −" : "Explore 2D & 3D asset galleries +"}
+          {showAssets ? "Hide gallery −" : "Show gallery +"}
         </button>
         <SlideReveal id="portfolio-asset-galleries" open={showAssets} className="portfolio-assets-slide">
           <div className="portfolio-assets-grid">

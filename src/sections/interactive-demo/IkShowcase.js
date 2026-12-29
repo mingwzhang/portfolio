@@ -59,7 +59,7 @@ export default function IkShowcase() {
               Try demo ↗
             </a>
             <a className="portfolio-action" href={project.sourceUrl} target="_blank" rel="noopener noreferrer">
-              View source code ↗
+              View code ↗
             </a>
           </div>
           <section className="featured-project-metadata" aria-label="Project technologies">

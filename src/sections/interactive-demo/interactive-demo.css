@@ -247,9 +247,11 @@
   border-bottom: 2px solid rgba(var(--group), .65);
 }
 
-.portfolio-app #more-work .demo-group-header h3 {
-  margin: 0;
+.portfolio-app #more-work .demo-group-title {
+  display: block;
   color: rgb(var(--group));
+  font-family: "Silkscreen", "Press Start 2P", monospace;
+  font-weight: 500;
   font-size: 20px;
   line-height: 1.6;
   text-transform: uppercase;
@@ -282,11 +284,70 @@
     padding: 10px 8px;
   }
 
-  .portfolio-app #more-work .demo-group-header h3 {
+  .portfolio-app #more-work .demo-group-title {
     font-size: 17px;
   }
 
   .portfolio-app #more-work .demo-group-body {
     padding: 14px 8px;
+  }
+}
+
+/* Category buttons: preview, name (wraps when long), number of pictures. */
+.portfolio-app .asset-browser .asset-category-preview {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 4px;
+  background: rgba(8, 18, 22, .6);
+}
+
+.portfolio-app .asset-browser .asset-category-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .portfolio-app #more-work .portfolio-asset-panel {
+    padding: 12px 2px;
+  }
+
+  .portfolio-app #more-work .asset-list li {
+    width: 96%;
+  }
+
+  .portfolio-app .asset-browser .asset-category-button {
+    padding: 6px;
+    gap: 8px;
+  }
+
+  .portfolio-app .asset-browser .asset-category-preview {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* Too narrow for the mini-game text and board side by side inside the frame. */
+@media (max-width: 720px) {
+  .portfolio-app #more-work .portfolio-demo-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .portfolio-app .portfolio-demo-description {
+    text-align: center;
+  }
+}
+
+/* Very narrow phones: the name gets its own line, so words are not split. */
+@media (max-width: 360px) {
+  .portfolio-app .asset-browser .asset-category-button {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+
+  .portfolio-app .asset-browser .asset-category-name {
+    order: 1;
+    flex-basis: 100%;
   }
 }

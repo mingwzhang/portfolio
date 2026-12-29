@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { previews } from "./galleryData";
 
 /**
  * Shared 2D/3D gallery with keyboard navigation and image preloading.
@@ -120,7 +121,8 @@ export default function AssetGalleryViewer({ title, type, categories }) {
               onClick={(event) => openCategory(category, event)}
               aria-label={`View ${category}, ${entries.length} examples`}
             >
-              <span>{category}</span>
+              <img className="asset-category-preview" src={previews[category]} alt="" width="56" height="56" loading="lazy" />
+              <span className="asset-category-name">{category}</span>
               <span className="asset-category-count" aria-hidden="true">
                 {entries.length} →
               </span>

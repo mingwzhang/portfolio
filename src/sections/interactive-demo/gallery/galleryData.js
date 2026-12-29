@@ -44,6 +44,23 @@ export const categories2D = {
   ],
 };
 
+// Small square previews for the category buttons, cut from the artwork above.
+const preview = (name) => `${process.env.PUBLIC_URL}/img/gallery/thumbs/${name}.webp`;
+
+export const previews = {
+  "Character Sprites": preview("character"),
+  "Enemy Sprites": preview("enemy"),
+  "Props & Environment Objects": preview("props"),
+  "Tileset/Tilemap & Example Usage": preview("tileset"),
+  "Complex Animations": preview("animation"),
+  "Marble Race (Modular)": preview("marble"),
+  "Piano (Interaction)": preview("piano"),
+  "Ring Toss (Physics & Interaction)": preview("ringtoss"),
+  "Sea/Slugs (Sensor System & Model)": preview("seaslug"),
+  "Terrain (Gameplay Environment)": preview("terrain"),
+  "Rover (AI Tracker System)": preview("rover"),
+};
+
 const image3D = (path, description) => ({ src: `${process.env.PUBLIC_URL}/img/gallery/3D/${path}`, description });
 
 export const categories3D = {
