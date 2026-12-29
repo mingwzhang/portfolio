@@ -218,3 +218,75 @@
     transition: none;
   }
 }
+
+/* One framed panel for each part of the section, each with its own color. */
+.portfolio-app #more-work .demo-group {
+  --group: 91, 214, 209;
+  margin: 0 0 34px;
+  border: 2px solid rgba(var(--group), .65);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.portfolio-app #more-work .demo-group:last-child {
+  margin-bottom: 0;
+}
+
+.portfolio-app #more-work .demo-group-game {
+  --group: 255, 214, 122;
+}
+
+.portfolio-app #more-work .demo-group-art {
+  --group: 172, 160, 240;
+}
+
+.portfolio-app #more-work .demo-group-header {
+  padding: 12px 16px;
+  text-align: center;
+  background: rgba(var(--group), .16);
+  border-bottom: 2px solid rgba(var(--group), .65);
+}
+
+.portfolio-app #more-work .demo-group-header h3 {
+  margin: 0;
+  color: rgb(var(--group));
+  font-size: 20px;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.portfolio-app #more-work .demo-group-header p {
+  margin: 2px 0 0;
+  color: #dcebec;
+  font-family: var(--body-font) !important;
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.portfolio-app #more-work .demo-group-body {
+  padding: 18px 16px;
+}
+
+.portfolio-app #more-work .demo-group-body .ik-showcase,
+.portfolio-app #more-work .demo-group-body .portfolio-demo-panel {
+  margin: 0;
+}
+
+.portfolio-app #more-work .demo-group-body .portfolio-asset-toggle {
+  display: block;
+  margin: 0 auto;
+}
+
+@media (max-width: 640px) {
+  .portfolio-app #more-work .demo-group-header {
+    padding: 10px 8px;
+  }
+
+  .portfolio-app #more-work .demo-group-header h3 {
+    font-size: 17px;
+  }
+
+  .portfolio-app #more-work .demo-group-body {
+    padding: 14px 8px;
+  }
+}
