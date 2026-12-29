@@ -6,10 +6,10 @@ export const projects = [
     label: "Solo project · 2026",
     stack: ["Unity", "C#", "2D Shooter"],
     summary:
-      "A Space Invaders-inspired 2D shooter in which you defend Earth across five levels and a final boss fight, with an unlimited mode for high scores.",
-    role: "Solo developer",
+      "A 2D arcade shooter where players defend Earth across five levels, face a multi-phase final boss, and unlock Endless Mode.",
+    role: "Solo Developer",
     contribution:
-      "Developed the game in Unity, including alien formations, the two-armed boss, shields and laser, campaign dialogue, achievements and a local leaderboard.",
+      "Programmed enemy formations, boss attack phases, shields, lasers, 12 achievements, and a local leaderboard. Created the game's pixel art, animations, UI, and visual effects.",
     video: "projects/dead-end-orbit/preview.mp4",
     image: "projects/dead-end-orbit/cover.gif",
     url: "https://minmakesgames.itch.io/dead-end-orbit",
@@ -20,10 +20,10 @@ export const projects = [
     label: "Solo project · 2026",
     stack: ["Unity", "C#", "3D Tower Defense"],
     summary:
-      "A 3D tower defense game in which ballistas, catapults, cannons and a magic spell hold back waves of monsters.",
-    role: "Solo developer",
+      "A 3D tower defense game where players defend a crystal across 20 waves while dealing with projectiles that can collide, deflect, and hit obstacles.",
+    role: "Solo Developer",
     contribution:
-      "Programmed tower placement and targeting, enemy paths and waves, special enemy abilities, destructible terrain, camera controls and menus, using third-party art assets.",
+      "Implemented grid-based tower placement, predictive targeting, projectile physics, enemy abilities, and save functionality. Built a custom Unity editor tool for designing enemy waypoint paths. Used third-party art assets.",
     video: "projects/clumsy-defense/preview.mp4",
     image: "projects/clumsy-defense/cover.jpg",
     // Keeps the title banner inside the cropped thumbnail.
@@ -37,10 +37,10 @@ export const projects = [
     jamResult: "Jam result: top 8.6% overall",
     stack: ["Godot", "Interactive Fiction", "Turn-Based Combat"],
     summary:
-      "A story-driven escape adventure about trust, dialogue and battles, made by a three-person team in seven days for Brackeys Game Jam 2026.2.",
-    role: "Programming / Technical Integration / Game Design",
+      "A story-driven escape adventure where dialogue choices, minigames, and turn-based combat shape the player's journey. Developed by a three-person team in seven days for Brackeys Game Jam 2026.2.",
+    role: "Gameplay Programmer / Game Designer",
     contribution:
-      "Handled the game's programming and overall technical architecture, integrating third-party systems and team-created assets, refining gameplay and UI interactions, and resolving technical issues while collaborating on game design.",
+      "Programmed all minigame patterns, implemented a branching dialogue system with choices that influence gameplay, and developed interactions with doors and items. Also contributed to overall game design.",
     video: "projects/fides-corvi/preview.mp4",
     image: "projects/fides-corvi/cover.webp",
     url: "https://amethyscent.itch.io/fides-corvi",
@@ -52,10 +52,10 @@ export const projects = [
     jamResult: "Jam result: top 5.5% overall",
     stack: ["Godot", "2D Fighting"],
     summary:
-      "A hand-drawn 2D boss fight over the last bottle of chocolate milk, built around dodging attack patterns, counterattacking, and a two-phase showdown.",
-    role: "Lead developer / programmer / animator",
+      "A hand-drawn, two-phase boss fight over the last bottle of chocolate milk, where players dodge attack patterns and look for opportunities to counterattack.",
+    role: "Lead Developer / Programmer / Animator",
     contribution:
-      "As lead developer and sole programmer, built gameplay systems, combat mechanics, and randomized boss attack patterns, while also handling animation.",
+      "Led development as the team's sole programmer, implementing combat mechanics, gameplay systems, and randomized boss attack patterns. Also contributed to character animation.",
     video: "projects/choco-milk-scramble/preview.mp4",
     image: "projects/choco-milk-scramble/cover.webp",
     url: "https://minmakesgames.itch.io/choco-milk-scramble",
@@ -67,10 +67,10 @@ export const projects = [
     jamResult: "Jam result: top 5.8% overall",
     stack: ["Godot", "Action Platformer"],
     summary:
-      "A candy-themed 2D action platformer created for Brackeys Game Jam 2026.1 and later expanded with more levels, boss fights, and gameplay systems.",
-    role: "Lead developer / programmer / technical artist / 2D animator",
+      "A candy-themed 2D action platformer originally developed for Brackeys Game Jam 2026.1 and later expanded with additional levels, boss fights, and gameplay systems.",
+    role: "Lead Developer / Programmer / Technical Artist / Animator",
     contribution:
-      "From its original game-jam version through the expanded release, led development of the project, implementing gameplay systems and boss AI while also contributing to game design, technical art, visual effects, and 2D animation.",
+      "Led development from the original game jam through the expanded release. Programmed gameplay systems and boss AI while contributing to game design, technical art, visual effects, and 2D animation.",
     video: "projects/hssrr/preview.mp4",
     image: "projects/hssrr/cover.jpg",
     url: "https://minmakesgames.itch.io/hollys-splendid-sugar-rush-rally",
@@ -80,10 +80,11 @@ export const projects = [
     title: "!ERRORi",
     label: "Solo game jam · 2025",
     stack: ["Godot", "2D Platformer"],
-    summary: "A five-level platformer set inside a digital world that is falling apart, ending in a boss encounter.",
-    role: "Solo developer",
+    summary:
+      "A five-level platformer set inside a collapsing digital world, where players navigate obstacles, fight enemies, and confront a final boss.",
+    role: "Solo Developer",
     contribution:
-      "Designed and developed the game independently, including varied platforming levels, combat and movement mechanics.",
+      "Independently designed and developed the game, programming character movement and combat mechanics, designing all five levels, and implementing the final boss encounter.",
     video: "projects/errori/preview.mp4",
     image: "projects/errori/cover.jpg",
     url: "https://minmakesgames.itch.io/error",
@@ -93,10 +94,10 @@ export const projects = [
     title: "Fire Fighter BLAZE!!",
     label: "Team collaboration · 2023",
     stack: ["Unreal Engine", "3D Action"],
-    summary: "A third-person action game built around high-mobility combat and fighting fire-themed enemies.",
-    role: "Development and QA contributor",
+    summary: "A third-person action game centered on high-mobility combat against fire-themed enemies.",
+    role: "Enemy AI Developer / QA Contributor",
     contribution:
-      "Assisted with the later stages of development and quality assurance on a collaborative Unreal Engine project.",
+      "Developed enemy AI using Unreal Engine's Behavior Trees and Blueprints to control enemy behavior and decision-making. Also assisted with testing and quality assurance during the later stages of development.",
     video: "projects/blaze/preview.mp4",
     image: "projects/blaze/cover.webp",
     url: "https://anoymous1.itch.io/ffblaze",
@@ -106,11 +107,10 @@ export const projects = [
     title: "Ash: Protector of Ignicity",
     label: "Team internship project · 2022",
     stack: ["Unity", "C#", "3D Action Adventure"],
-    summary:
-      "A third-person adventure in which the player explores environments, activates totems and battles enemies.",
-    role: "Gameplay programming, AI and content development",
+    summary: "A third-person action adventure where players explore environments, activate totems, and battle enemies.",
+    role: "Gameplay Programmer / Animator / Level Designer",
     contribution:
-      "Contributed C# programming, enemy NPC behavior, creature rigging and animation, and level design for two levels.",
+      "Programmed enemy NPC behavior in C#, rigged and animated creatures, and contributed to the design of two levels as part of a collaborative internship project.",
     video: "projects/ash/preview.mp4",
     image: "projects/ash/cover.jpg",
     url: "https://minmakesgames.itch.io/ash-protector-of-ignicity",
@@ -121,10 +121,10 @@ export const projects = [
     label: "Team internship project · 2022",
     stack: ["Unity", "C#", "First-Person Puzzle"],
     summary:
-      "A first-person puzzle and exploration game set inside a space base, with interactable systems and enemy encounters.",
-    role: "Gameplay and AI programming",
+      "A first-person puzzle adventure set inside a space base, combining environmental exploration, interactive objects, minigames, and enemy encounters.",
+    role: "Gameplay / AI Programmer",
     contribution:
-      "Programmed player controls, interactions, minigames, health and stamina systems, and enemy NPC AI; also created 3D assets.",
+      "Programmed player controls, object interactions, minigames, health and stamina systems, and enemy AI. Also created 3D assets as part of a collaborative internship project.",
     video: "projects/iota/preview.mp4",
     image: "projects/iota/cover.webp",
     url: "https://minmakesgames.itch.io/project-iota",
