@@ -1,13 +1,25 @@
 import React, { useEffect, useState } from "react";
 
+// "kind" sets where each paragraph sits (see about.css).
 const paragraphs = [
-  "Hi, I’m Mingwei, a software and game developer who enjoys turning ideas into working features.",
-  "I studied information systems and applied mathematics as an undergraduate and went on to earn a master’s degree in computer science.",
-  "In software, I build web and cloud applications, from the pages people use to the programs and servers behind them. My experience includes both contract work and team projects.",
-  "I also make games, where I develop gameplay systems such as character controls, enemy behavior, and combat mechanics. I’ve released my own games and worked on small teams under game jam deadlines.",
-  "Whether it’s an app or a game, the best part for me is knowing that someone on the other end gets to use what I built.",
+  {
+    kind: "lead",
+    text: "Hi, I’m Mingwei, a software and game developer who enjoys turning ideas into working features. I studied information systems and applied mathematics as an undergraduate and went on to earn a master’s degree in computer science.",
+  },
+  {
+    kind: "software",
+    text: "In software, I build web and cloud applications, from the pages people use to the programs and servers behind them. My experience includes both contract work and team projects.",
+  },
+  {
+    kind: "games",
+    text: "I also make games, where I develop gameplay systems such as character controls, enemy behavior, and combat mechanics. I’ve released my own games and worked on small teams under game jam deadlines.",
+  },
+  {
+    kind: "closing",
+    text: "Whether it’s an app or a game, the best part for me is knowing that someone on the other end gets to use what I built.",
+  },
 ];
-const totalLength = paragraphs.reduce((total, text) => total + text.length, 0);
+const totalLength = paragraphs.reduce((total, { text }) => total + text.length, 0);
 
 function AboutMe() {
   // How many characters are showing. There is one block of text: typing only
@@ -37,12 +49,12 @@ function AboutMe() {
         About Me
       </h2>
       <div className="pixel-text portfolio-about-content">
-        {paragraphs.map((text) => {
+        {paragraphs.map(({ kind, text }) => {
           const shown = typed - start;
           start += text.length;
           if (shown < 0) return null;
           return (
-            <p key={text}>
+            <p key={kind} className={`about-${kind}`}>
               {text.slice(0, shown)}
               {shown < text.length && (
                 <span className="about-cursor" aria-hidden="true">

@@ -13,12 +13,38 @@
   font-family: inherit !important;
 }
 
-.portfolio-app #about .portfolio-about-content p {
-  margin: 0 0 0.5em;
+/* Intro across the top, software and games side by side, closing line below. */
+.portfolio-app #about .portfolio-about-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7em;
 }
 
-.portfolio-app #about .portfolio-about-content p:last-child {
-  margin-bottom: 0;
+.portfolio-app #about .portfolio-about-content p {
+  margin: 0;
+}
+
+.portfolio-app #about .about-lead,
+.portfolio-app #about .about-closing {
+  grid-column: 1 / -1;
+}
+
+.portfolio-app #about .about-software,
+.portfolio-app #about .about-games {
+  padding: 0.6em 0.8em;
+  border-left: 3px solid rgba(90, 162, 214, 0.8);
+  background: rgba(27, 65, 100, 0.45);
+}
+
+.portfolio-app #about .about-games {
+  border-left-color: rgba(72, 212, 216, 0.8);
+  background: rgba(23, 72, 76, 0.45);
+}
+
+@media (max-width: 768px) {
+  .portfolio-app #about .portfolio-about-content {
+    grid-template-columns: 1fr;
+  }
 }
 
 .portfolio-app #about .about-cursor {
