@@ -8,7 +8,7 @@ const isCompactScreen = () => window.matchMedia(COMPACT_QUERY).matches;
 // Height of the closed menu: just its "Show Menu" strip.
 const CLOSED_HEIGHT = 30;
 
-const NavBar = ({ items, activeId, onNavigate, onHeightChange, onResumeClick }) => {
+const NavBar = ({ items, activeId, cardOpen, onNavigate, onNameClick, onHeightChange, onResumeClick }) => {
   const [navHidden, setNavHidden] = useState(isCompactScreen);
   const dragStartY = useRef(null);
 
@@ -38,11 +38,10 @@ const NavBar = ({ items, activeId, onNavigate, onHeightChange, onResumeClick }) 
     };
   }, [navHidden, onHeightChange]);
 
+  const closeIfCompact = () => isCompactScreen() && setNavHidden(true);
   const goTo = (id) => {
     onNavigate(id);
-    // The introduction is an ordinary page, so its name button also returns to the top.
-    if (id === "home") window.scrollTo({ top: 0, behavior: "smooth" });
-    if (isCompactScreen()) setNavHidden(true);
+    closeIfCompact();
   };
 
   const beginDrag = (event) => {
@@ -69,7 +68,18 @@ const NavBar = ({ items, activeId, onNavigate, onHeightChange, onResumeClick }) 
         <div className="nav-content" id="portfolio-navigation">
           <div className="nav-upper">
             <div className="nav-left">
-              <button type="button" className="nav-btn nav-name nav-text" onClick={() => goTo("home")}>
+              {/* Opens and closes the Developer ID card. */}
+              <button
+                type="button"
+                className="nav-btn nav-name nav-text"
+                onClick={(event) => {
+                  onNameClick(event);
+                  closeIfCompact();
+                }}
+                aria-haspopup="dialog"
+                aria-expanded={cardOpen}
+                aria-controls="developer-id"
+              >
                 Mingwei Zhang
               </button>
             </div>

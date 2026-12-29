@@ -5,7 +5,7 @@ const FONTS = ['400 16px "Silkscreen"', '700 16px "Silkscreen"', '16px "VT323"',
 // Show the page anyway if the fonts take longer than this.
 const FONT_WAIT_MS = 4000;
 
-const LoadingScreen = ({ onFinish }) => {
+const LoadingScreen = ({ onFinish, leaving }) => {
   const [progress, setProgress] = useState(0);
   const [fontsReady, setFontsReady] = useState(false);
 
@@ -41,7 +41,7 @@ const LoadingScreen = ({ onFinish }) => {
   }, [progress, fontsReady, onFinish]);
 
   return (
-    <div className="loading-screen">
+    <div className={`loading-screen${leaving ? " is-leaving" : ""}`}>
       <div className="loading-wheel"></div>
       {progress === 100 ? (
         <div className="loading-complete">LOADING COMPLETE</div>

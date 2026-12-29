@@ -11,14 +11,15 @@ const PanelContent = memo(function PanelContent({ component: Section }) {
   );
 });
 
-function ControlRoomPanel({ panel, transform, isActive, isShown, onSelect, onScroller }) {
+// "isLive" is false for side panels, and for the front one while the card covers it.
+function ControlRoomPanel({ panel, transform, isActive, isLive, isShown, onSelect, onScroller }) {
   const element = useRef(null);
   const scrollerRef = useCallback((node) => onScroller(panel.id, node), [onScroller, panel.id]);
 
   // Stop videos when their panel is left. They stay paused until the visitor presses play.
   useEffect(() => {
-    if (!isActive) element.current.querySelectorAll("video").forEach((video) => video.pause());
-  }, [isActive]);
+    if (!isLive) element.current.querySelectorAll("video").forEach((video) => video.pause());
+  }, [isLive]);
 
   const { adjacentPanelOpacity, adjacentPanelBrightness, borderWidth, borderColor, glowSize, panelBackground } =
     panel.settings || {};
@@ -47,7 +48,7 @@ function ControlRoomPanel({ panel, transform, isActive, isShown, onSelect, onScr
         inert={!isActive}
         tabIndex={isActive ? 0 : -1}
       >
-        <PanelActiveContext.Provider value={isActive}>
+        <PanelActiveContext.Provider value={isLive}>
           <PanelContent component={panel.component} />
         </PanelActiveContext.Provider>
       </div>

@@ -21,7 +21,13 @@ export const controlRoomSettings = {
   extraStepDuration: 140, // ms added for each further panel in one jump
   maxRotationDuration: 900, // ms
   rotationEasing: "cubic-bezier(0.4, 0, 0.2, 1)",
-  enterDuration: 380, // ms fade between the introduction and the control room
+
+  // Scrolling
+  scrollEase: 40, // ms; how softly a wheel notch or key press settles (0 to 100, smaller = sharper)
+  wheelNotch: 50, // px; wheel steps this large are eased, smaller ones (touchpads) are applied at once
+  lineStep: 40, // px for an arrow key, or for a wheel that reports lines
+  pageShare: 0.875, // of the panel height, for Page Up, Page Down and Space
+  flingFriction: 325, // ms; how long a finger flick outside the panel carries on
 
   // Controls
   arrowSize: 46, // px, side arrows

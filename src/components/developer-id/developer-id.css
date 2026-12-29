@@ -1,0 +1,258 @@
+/* The Developer ID card: the dimmed room behind it, its frame and header. */
+
+/* The room is blurred itself. It holds still behind the card, so this is drawn once;
+   a blur over everything behind would be redrawn with every move of the background. */
+.portfolio-app.developer-id-open .control-room {
+  filter: blur(var(--id-blur));
+}
+
+.portfolio-app .control-room {
+  transition: filter var(--id-fade) ease;
+}
+
+.developer-id-shade {
+  position: fixed;
+  top: var(--nav-height, 30px);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 800;
+  background: var(--id-dim);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--id-fade) ease, visibility 0s linear var(--id-fade);
+}
+
+.developer-id-shade.is-shown {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--id-fade) ease;
+}
+
+/* Covers the whole window so that nothing clips the card on its way. Only the card takes clicks. */
+.developer-id-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 900; /* under the menu */
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: calc(var(--nav-height, 30px) + 14px) 14px 14px;
+  pointer-events: none;
+}
+
+.developer-id-layer[data-phase="closed"] {
+  visibility: hidden;
+}
+
+/* Over the menu, to finish on the name button. */
+.developer-id-layer[data-phase="closing"] {
+  z-index: 1100;
+}
+
+.developer-id {
+  position: relative;
+  flex: 0 0 auto;
+  width: min(var(--id-width), 100%);
+  margin: auto;
+  filter: drop-shadow(0 0 14px rgba(72, 232, 236, 0.32));
+  pointer-events: auto;
+}
+
+.developer-id-layer[data-phase="closing"] .developer-id {
+  pointer-events: none;
+}
+
+.developer-id:focus {
+  outline: none;
+}
+
+.developer-id-glow {
+  position: absolute;
+  inset: 6px;
+  z-index: -1;
+  box-shadow: 0 0 34px 14px rgba(79, 240, 255, 0.85);
+  opacity: 0;
+}
+
+/* Corners cut in pixel steps. The frame is the border; the body sits 2px inside it. */
+.developer-id-frame,
+.developer-id-body {
+  --cut: 7px;
+  clip-path: polygon(
+    0 calc(var(--cut) * 2), var(--cut) calc(var(--cut) * 2), var(--cut) var(--cut), calc(var(--cut) * 2) var(--cut),
+    calc(var(--cut) * 2) 0, calc(100% - var(--cut) * 2) 0, calc(100% - var(--cut) * 2) var(--cut),
+    calc(100% - var(--cut)) var(--cut), calc(100% - var(--cut)) calc(var(--cut) * 2), 100% calc(var(--cut) * 2),
+    100% calc(100% - var(--cut) * 2), calc(100% - var(--cut)) calc(100% - var(--cut) * 2),
+    calc(100% - var(--cut)) calc(100% - var(--cut)), calc(100% - var(--cut) * 2) calc(100% - var(--cut)),
+    calc(100% - var(--cut) * 2) 100%, calc(var(--cut) * 2) 100%, calc(var(--cut) * 2) calc(100% - var(--cut)),
+    var(--cut) calc(100% - var(--cut)), var(--cut) calc(100% - var(--cut) * 2), 0 calc(100% - var(--cut) * 2)
+  );
+}
+
+.developer-id-frame {
+  padding: 2px;
+  background: #48e8ec;
+}
+
+.developer-id-body {
+  position: relative;
+  padding: 10px 26px 12px;
+  background: #0a141c;
+}
+
+/* Corner accents */
+.developer-id-body::before,
+.developer-id-body::after {
+  content: "";
+  position: absolute;
+  bottom: 10px;
+  width: 16px;
+  height: 16px;
+  border: solid #ffda8a;
+  border-width: 0 0 3px 3px;
+}
+
+.developer-id-body::before {
+  left: 10px;
+}
+
+.developer-id-body::after {
+  right: 10px;
+  border-width: 0 3px 3px 0;
+}
+
+.developer-id-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(106, 229, 229, 0.28);
+  color: #70e3f0;
+}
+
+.developer-id-header > svg {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+}
+
+.portfolio-app .developer-id-label {
+  margin: 0;
+  font-size: clamp(14px, 1.2vw, 17px);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.developer-id-barcode {
+  margin-left: auto;
+  width: 112px;
+  height: 22px;
+  opacity: 0.75;
+  background: repeating-linear-gradient(
+    90deg,
+    #9fe9ee 0 2px, transparent 2px 5px, #9fe9ee 5px 6px, transparent 6px 8px,
+    #9fe9ee 8px 12px, transparent 12px 14px, #9fe9ee 14px 15px, transparent 15px 19px
+  );
+}
+
+.portfolio-app .developer-id-close {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 2px solid #4cc9cd;
+  border-radius: 3px;
+  background: rgba(18, 49, 59, 0.9);
+  color: #e8ffff;
+}
+
+.portfolio-app .developer-id-close:hover {
+  background: #185b67;
+  border-color: #82faff;
+}
+
+.developer-id-footer {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+  color: #9fb9bd;
+}
+
+/* Laptops: a little tighter, so the whole card shows. */
+@media (max-height: 820px) and (min-width: 641px) {
+  .developer-id-layer {
+    padding-top: calc(var(--nav-height, 30px) + 8px);
+    padding-bottom: 8px;
+  }
+
+  .developer-id-body {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  .developer-id-header {
+    padding-bottom: 4px;
+  }
+
+  .portfolio-app .developer-id-close {
+    width: 34px;
+    height: 34px;
+  }
+
+  .developer-id-footer {
+    margin-top: 3px;
+  }
+}
+
+/* Small screens: the card uses the whole width, and the pause button gets out of its way. */
+@media (max-width: 768px), (max-height: 500px) {
+  .portfolio-app.developer-id-open .effects-toggle {
+    visibility: hidden;
+  }
+}
+
+@media (max-width: 768px) {
+  .developer-id-layer {
+    padding: calc(var(--nav-height, 30px) + 8px) 8px 8px;
+  }
+
+  .developer-id-body {
+    padding: 8px 14px 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .developer-id-barcode {
+    width: 56px;
+  }
+}
+
+@media (max-height: 500px) {
+  .developer-id-layer {
+    padding-top: calc(var(--nav-height, 30px) + 8px);
+  }
+
+  .developer-id-body {
+    padding-top: 6px;
+  }
+
+  .developer-id-header {
+    padding-bottom: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-app .control-room,
+  .developer-id-shade,
+  .developer-id-shade.is-shown {
+    transition: none;
+  }
+}

@@ -10,12 +10,6 @@
   flex-direction: column;
   overflow: clip;
   overscroll-behavior: none;
-  visibility: hidden;
-}
-
-.portfolio-app .control-room.is-open {
-  visibility: visible;
-  animation: control-room-enter var(--cr-enter) ease-out;
 }
 
 .control-room-stage {
@@ -76,8 +70,14 @@
   overscroll-behavior: contain;
   border-radius: inherit;
   container: control-panel / inline-size;
+  scrollbar-gutter: stable;
   scrollbar-width: thin;
   scrollbar-color: rgba(72, 232, 236, 0.45) transparent;
+}
+
+/* A screen that has turned away stops moving, even under a finger still on it. */
+.control-room-panel:not(.is-active) .control-room-scroller {
+  overflow-y: hidden;
 }
 
 .control-room-scroller:focus {
@@ -228,15 +228,6 @@ body.project-controls-visible .portfolio-app.control-room-mode :is(.effects-togg
   box-shadow: 0 0 12px rgba(53, 243, 247, 0.55);
 }
 
-/* Introduction */
-.portfolio-app .portfolio-main.is-intro {
-  animation: control-room-fade 0.38s ease-out;
-}
-
-.portfolio-app .portfolio-main[hidden] {
-  display: none;
-}
-
 /*
   Section layouts follow the window width, but a panel is narrower than the window.
   These repeat the narrow layouts by panel width. Below 640px the sections' own
@@ -382,25 +373,5 @@ body.project-controls-visible .portfolio-app.control-room-mode :is(.effects-togg
   .control-room-bar {
     min-height: 62px;
     padding-bottom: env(safe-area-inset-bottom, 0px);
-  }
-}
-
-@keyframes control-room-enter {
-  from {
-    opacity: 0;
-    transform: scale(0.96);
-  }
-}
-
-@keyframes control-room-fade {
-  from {
-    opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .portfolio-app .control-room.is-open,
-  .portfolio-app .portfolio-main.is-intro {
-    animation: none;
   }
 }

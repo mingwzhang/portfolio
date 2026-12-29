@@ -7,12 +7,18 @@ export function panelIdFromAddress(panels) {
   return panel ? panel.id : "home";
 }
 
-export default function usePanelHistory(panels, activeId, show) {
+// "view" is a panel id, or "home" while the Developer ID card is open.
+export default function usePanelHistory(panels, view, show) {
+  // Each panel keeps its own scroll position; the browser must not restore one for the page.
   useEffect(() => {
-    if (panelIdFromAddress(panels) === activeId) return;
-    const hash = activeId === "home" ? "" : `#${activeId}`;
+    window.history.scrollRestoration = "manual";
+  }, []);
+
+  useEffect(() => {
+    if (panelIdFromAddress(panels) === view) return;
+    const hash = view === "home" ? "" : `#${view}`;
     window.history.pushState(null, "", `${window.location.pathname}${window.location.search}${hash}`);
-  }, [panels, activeId]);
+  }, [panels, view]);
 
   useEffect(() => {
     const follow = () => show(panelIdFromAddress(panels));

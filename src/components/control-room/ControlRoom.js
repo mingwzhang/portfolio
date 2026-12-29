@@ -12,8 +12,9 @@ import useSwipeNavigation from "./hooks/useSwipeNavigation";
 import { panelTransform, ringTransform } from "./utils/panelGeometry";
 import { panelsInView, shortestSteps, wrapIndex } from "./utils/rotationMath";
 
-export default function ControlRoom({ panels, navigation }) {
-  const { open, position, index, activeId, sweep, duration, step, show, home } = navigation;
+// "covered" is true while the Developer ID card lies over the room; "overlayRef" is its scrolling layer.
+export default function ControlRoom({ panels, navigation, covered, overlayRef }) {
+  const { position, index, activeId, sweep, duration, step, show, openCard } = navigation;
   const count = panels.length;
   const room = useRef(null);
   const stage = useRef(null);
@@ -22,10 +23,13 @@ export default function ControlRoom({ panels, navigation }) {
   const keepScroller = useCallback((id, node) => (scrollers.current[id] = node), []);
   const { settings, geometry } = usePanelGeometry(stage, count);
 
-  useKeyboardNavigation(step, open && settings.enableKeyboardNavigation);
+  useKeyboardNavigation(step, !covered && settings.enableKeyboardNavigation);
   useSwipeNavigation(room, step, settings);
-  const frontScroller = useCallback(() => scrollers.current[activeId], [activeId]);
-  useScrollForwarding(room, frontScroller, open);
+  const front = useCallback(
+    () => (covered ? overlayRef.current : scrollers.current[activeId]),
+    [covered, activeId, overlayRef],
+  );
+  useScrollForwarding(room, front, settings);
 
   // Draw only what can be seen. A panel is created the first time it comes into view
   // and then kept, so that videos, scores and typed text are not lost.
@@ -34,12 +38,12 @@ export default function ControlRoom({ panels, navigation }) {
 
   // Move keyboard focus to the new panel, unless it is on the menu, an arrow or a dot.
   useEffect(() => {
-    if (!open) return;
+    if (covered) return;
     const focused = document.activeElement;
-    if (!focused || focused === document.body || focused.closest(".control-room-scroller")) {
+    if (!focused || focused === document.body || focused.closest(".control-room-scroller, .developer-id")) {
       scrollers.current[activeId]?.focus({ preventScroll: true, focusVisible: false });
     }
-  }, [open, activeId]);
+  }, [covered, activeId]);
 
   const scrollToTop = () => scrollers.current[activeId]?.scrollTo({ top: 0, behavior: "smooth" });
 
@@ -58,7 +62,6 @@ export default function ControlRoom({ panels, navigation }) {
   const variables = {
     "--cr-duration": `${duration}ms`,
     "--cr-easing": settings.rotationEasing,
-    "--cr-enter": `${settings.enterDuration}ms`,
     "--cr-side-opacity": settings.adjacentPanelOpacity,
     "--cr-side-shade": 1 - settings.adjacentPanelBrightness,
     "--cr-border-width": `${settings.borderWidth}px`,
@@ -70,15 +73,10 @@ export default function ControlRoom({ panels, navigation }) {
   };
 
   return (
-    <div
-      ref={room}
-      className={`control-room${open ? " is-open" : ""}${sweep ? " is-turning" : ""}`}
-      style={variables}
-      inert={!open}
-    >
-      <h1 className="visually-hidden">Mingwei Zhang, Software &amp; Game Developer</h1>
+    <div ref={room} className={`control-room${sweep ? " is-turning" : ""}`} style={variables} inert={covered}>
+      {!covered && <h1 className="visually-hidden">Mingwei Zhang, Software &amp; Game Developer</h1>}
       <p className="visually-hidden" aria-live="polite">
-        {open ? `Showing ${panels[index].title}` : ""}
+        {covered ? "" : `Showing ${panels[index].title}`}
       </p>
 
       <div ref={stage} className="control-room-stage" style={{ perspective: `${geometry.perspective}px` }}>
@@ -92,7 +90,7 @@ export default function ControlRoom({ panels, navigation }) {
         >
           {panels.map((panel, i) => {
             if (!visited.current.has(panel.id)) return null;
-            const isActive = open && i === index;
+            const isActive = i === index;
             const isSide = Math.abs(shortestSteps(index, i, count)) > 0;
             return (
               <ControlRoomPanel
@@ -100,6 +98,7 @@ export default function ControlRoom({ panels, navigation }) {
                 panel={panel}
                 transform={panelTransform(i, geometry, isSide ? settings.sidePanelHeightScale : 1)}
                 isActive={isActive}
+                isLive={isActive && !covered}
                 isShown={inView.has(i)}
                 onSelect={settings.clickableSidePanels ? show : undefined}
                 onScroller={keepScroller}
@@ -120,15 +119,16 @@ export default function ControlRoom({ panels, navigation }) {
         <button
           type="button"
           className="control-room-home"
-          onClick={home}
-          aria-label="Back to the introduction"
+          onClick={openCard}
+          aria-label="Home: open the Developer ID"
+          aria-haspopup="dialog"
           title="Home"
         >
           <FiHome aria-hidden="true" size={20} />
         </button>
       </div>
 
-      {open && <TopButton onClick={scrollToTop} label="Back to the top of this section" />}
+      {!covered && <TopButton onClick={scrollToTop} label="Back to the top of this section" />}
     </div>
   );
 }

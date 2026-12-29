@@ -32,7 +32,8 @@ Each part of the page keeps its component, styles and text content in one folder
 - `src/components/`: site-wide pieces: navigation, effects, loading screen, resume viewer
 - `src/shared/`: styles and components used across sections
 - `src/components/control-room/`: the ring of screens that holds the sections (has its own README)
-- `src/App.js`: the introduction and the control room
+- `src/components/developer-id/`: the introduction card over the control room (has its own README)
+- `src/App.js`: the menu, the control room and the card
 - `src/styles.js`: the order the stylesheets load in
 - `public/projects/<project>/`: each featured project's clip and cover image
 - `public/img/`: portrait, logos, mini-game and gallery art

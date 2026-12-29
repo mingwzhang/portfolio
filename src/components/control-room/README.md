@@ -11,13 +11,26 @@ The section components are the same ones the scrolling page used.
 | `config/controlRoomSettings.js` | Size, spacing, look, speed, switches, narrow-screen changes |
 | `utils/panelGeometry.js` | Layout maths |
 | `utils/rotationMath.js` | Short way round, wrap, which panels to draw |
-| `hooks/` | Navigation state, address bar, layout size, swipe, arrow keys, scrolling from outside the panel |
+| `utils/scroller.js` | Moves a scrolling area: eased for a wheel notch, at once for a touchpad, momentum for a flick |
+| `hooks/` | Navigation state, address bar, layout size, swipe, arrow keys, scrolling |
 | `ControlRoom.js` | Puts it together |
 | `ControlRoomPanel.js` | One screen: frame, scrolling, side-panel click cover |
 | `ControlRoomArrows.js`, `ControlRoomIndicators.js` | Arrows and dots |
 | `control-room.css` | Styles, including narrower section layouts inside a panel |
 
 The menu is `components/navigation/NavBar.js`, which reads its buttons from the registry.
+
+## Scrolling
+
+The page never scrolls. `useScrollForwarding.js` sends the wheel, the keyboard and fingers to the panel
+in front, from the moment a turn starts. While the Developer ID card is open they go to the card.
+
+All wheel events are handled by that hook, over the panel too: the browser ties a scroll gesture to the
+area it started on, so after a turn it would keep moving the screen just left.
+Fingers on the panel itself scroll it the ordinary way.
+
+Left to the browser: zoom, sideways scrolling, inner areas that can still scroll, and dialogs.
+Sensitivity and easing are under "Scrolling" in `controlRoomSettings.js`.
 
 ## Geometry
 
@@ -40,9 +53,11 @@ Use at least four panels.
   Allowed: `borderColor`, `borderWidth`, `glowSize`, `panelBackground`, `adjacentPanelOpacity`, `adjacentPanelBrightness`.
 
 Menu buttons, dots, angles, addresses (`#id`) and arrows follow the registry.
-Links in the introduction point to `about`, `projects` and `skills-section`; change `Intro.js` if you remove one.
+Links in the Developer ID card point to `about`, `projects` and `skills-section`; change `sections/intro/Intro.js`
+if you remove one. The card itself is not a panel; see `../developer-id/README.md`.
 
 ## A section with timers or video
 
-`usePanelActive()` (in `src/shared/PanelActiveContext.js`) is `false` while the panel is not in front.
+`usePanelActive()` (in `src/shared/PanelActiveContext.js`) is `false` while the panel is not in front,
+or the card is over it.
 Videos are paused automatically.

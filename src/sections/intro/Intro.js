@@ -1,30 +1,37 @@
-import React, { useState } from "react";
+// The introduction inside the Developer ID card.
+import React, { useEffect, useState } from "react";
 import SlideReveal from "../../shared/SlideReveal";
+import { recall, remember } from "../../shared/sessionMemory";
 import { featuredTechnologies } from "./featuredTechnologies";
+
+const TECH_KEY = "developerID.technologies";
 
 export default function Intro({ onResumeClick, onNavigate }) {
   const goTo = (id) => (event) => {
     event.preventDefault();
     onNavigate(id);
   };
-  // Starts closed on phones, to keep the page shorter.
-  const [showAllTech, setShowAllTech] = useState(() => !window.matchMedia?.("(max-width: 768px)").matches);
+  // Open at first; the visitor's choice is kept for the session.
+  const [showAllTech, setShowAllTech] = useState(() => recall(TECH_KEY) !== "closed");
+  useEffect(() => remember(TECH_KEY, showAllTech ? "open" : "closed"), [showAllTech]);
 
   return (
-    <header className="portfolio-intro portfolio-intro-banner">
+    <div className="portfolio-intro">
       <div className="portfolio-intro-profile">
         <div className="portfolio-intro-portrait">
           <img
             src={`${process.env.PUBLIC_URL}/img/profile-picture.png`}
             alt="Pixel-art portrait of Mingwei Zhang"
-            className="rounded-circle profile-pic portfolio-avatar"
-            width="260"
-            height="260"
+            className="portfolio-avatar"
+            width="389"
+            height="389"
           />
         </div>
         <div className="portfolio-intro-copy">
           <p className="portfolio-eyebrow pixel-text">WELCOME TO MY PORTFOLIO</p>
-          <h1 className="pixel-text pixel-heading">Mingwei Zhang</h1>
+          <h1 id="developer-id-name" className="pixel-text pixel-heading">
+            Mingwei Zhang
+          </h1>
           <p className="pixel-text pixel-subheading software-title">Software &amp; Game Developer</p>
           <p className="portfolio-intro-subtitle">
             Gameplay programming, interactive systems, and software development.
@@ -56,7 +63,7 @@ export default function Intro({ onResumeClick, onNavigate }) {
         </div>
       </div>
 
-      <div className="portfolio-tech-summary portfolio-tech-panel">
+      <div className="portfolio-tech-panel">
         {/* Keep the full technology list and its skills link together inside the slide. */}
         <SlideReveal id="portfolio-tech-details" open={showAllTech} className="portfolio-tech-slide">
           <div className="portfolio-tech-details portfolio-tech-list">
@@ -64,11 +71,7 @@ export default function Intro({ onResumeClick, onNavigate }) {
               {featuredTechnologies.map((name) => (
                 <span key={name}>{name}</span>
               ))}
-              <a
-                className="portfolio-all-skills-link"
-                href="#skills-section"
-                onClick={goTo("skills-section")}
-              >
+              <a className="portfolio-all-skills-link" href="#skills-section" onClick={goTo("skills-section")}>
                 See all skills &amp; tools
               </a>
             </div>
@@ -86,6 +89,6 @@ export default function Intro({ onResumeClick, onNavigate }) {
           <span className="portfolio-tech-toggle-action">{showAllTech ? "Hide tools −" : "Explore tools +"}</span>
         </button>
       </div>
-    </header>
+    </div>
   );
 }
