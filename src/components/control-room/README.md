@@ -11,7 +11,7 @@ The section components are the same ones the scrolling page used.
 | `config/controlRoomSettings.js` | Size, spacing, look, speed, switches, narrow-screen changes |
 | `utils/panelGeometry.js` | Layout maths |
 | `utils/rotationMath.js` | Short way round, wrap, which panels to draw |
-| `hooks/` | Navigation state, address bar, layout size, swipe, arrow keys |
+| `hooks/` | Navigation state, address bar, layout size, swipe, arrow keys, scrolling from outside the panel |
 | `ControlRoom.js` | Puts it together |
 | `ControlRoomPanel.js` | One screen: frame, scrolling, side-panel click cover |
 | `ControlRoomArrows.js`, `ControlRoomIndicators.js` | Arrows and dots |

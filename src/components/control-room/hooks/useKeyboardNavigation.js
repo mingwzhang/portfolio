@@ -5,7 +5,7 @@ const OWN_ARROW_KEYS =
   "input, textarea, select, video, [contenteditable='true'], [role='tab'], [role='slider'], .skill-row";
 const OPEN_DIALOG = "[aria-modal='true']";
 
-const dialogIsOpen = () => [...document.querySelectorAll(OPEN_DIALOG)].some((dialog) => !dialog.closest("[inert]"));
+export const dialogIsOpen = () => [...document.querySelectorAll(OPEN_DIALOG)].some((dialog) => !dialog.closest("[inert]"));
 
 export default function useKeyboardNavigation(step, enabled) {
   useEffect(() => {

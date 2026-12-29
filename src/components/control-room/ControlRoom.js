@@ -7,11 +7,10 @@ import ControlRoomIndicators from "./ControlRoomIndicators";
 import { ControlRoomArrow } from "./ControlRoomArrows";
 import useKeyboardNavigation from "./hooks/useKeyboardNavigation";
 import usePanelGeometry from "./hooks/usePanelGeometry";
+import useScrollForwarding from "./hooks/useScrollForwarding";
 import useSwipeNavigation from "./hooks/useSwipeNavigation";
 import { panelTransform, ringTransform } from "./utils/panelGeometry";
 import { panelsInView, shortestSteps, wrapIndex } from "./utils/rotationMath";
-
-const WHEEL_LINE = 24; // px, for mice that report lines instead of pixels
 
 export default function ControlRoom({ panels, navigation }) {
   const { open, position, index, activeId, sweep, duration, step, show, home } = navigation;
@@ -25,6 +24,8 @@ export default function ControlRoom({ panels, navigation }) {
 
   useKeyboardNavigation(step, open && settings.enableKeyboardNavigation);
   useSwipeNavigation(room, step, settings);
+  const frontScroller = useCallback(() => scrollers.current[activeId], [activeId]);
+  useScrollForwarding(room, frontScroller, open);
 
   // Draw only what can be seen. A panel is created the first time it comes into view
   // and then kept, so that videos, scores and typed text are not lost.
@@ -39,13 +40,6 @@ export default function ControlRoom({ panels, navigation }) {
       scrollers.current[activeId]?.focus({ preventScroll: true, focusVisible: false });
     }
   }, [open, activeId]);
-
-  // The wheel scrolls the middle panel, also when the pointer is beside it.
-  const handleWheel = (event) => {
-    const scroller = scrollers.current[activeId];
-    if (!scroller || event.ctrlKey || scroller.contains(event.target)) return;
-    scroller.scrollTop += event.deltaY * (event.deltaMode === 1 ? WHEEL_LINE : 1);
-  };
 
   const scrollToTop = () => scrollers.current[activeId]?.scrollTo({ top: 0, behavior: "smooth" });
 
@@ -81,7 +75,6 @@ export default function ControlRoom({ panels, navigation }) {
       className={`control-room${open ? " is-open" : ""}${sweep ? " is-turning" : ""}`}
       style={variables}
       inert={!open}
-      onWheel={handleWheel}
     >
       <h1 className="visually-hidden">Mingwei Zhang, Software &amp; Game Developer</h1>
       <p className="visually-hidden" aria-live="polite">
