@@ -109,8 +109,10 @@ function VideoCarousel() {
     const button = event.currentTarget;
     const from = picker.offsetHeight;
     const buttonTop = button.getBoundingClientRect().top;
+    // The grid may sit in a scrolling panel rather than the page itself.
+    const scroller = picker.closest(".control-room-scroller");
     // If the top of the grid is off screen, the row would end up off screen too.
-    const keepButtonStill = row.getBoundingClientRect().top < 0;
+    const keepButtonStill = row.getBoundingClientRect().top < (scroller?.getBoundingClientRect().top ?? 0);
 
     // Switch to the row first, then close the space, so nothing changes at the end.
     picker.classList.remove("expanded");
@@ -134,7 +136,7 @@ function VideoCarousel() {
     if (keepButtonStill) {
       // Move the page with the closing space, so the pressed button stays put.
       const follow = () => {
-        window.scrollBy({ top: button.getBoundingClientRect().top - buttonTop, behavior: "instant" });
+        (scroller || window).scrollBy({ top: button.getBoundingClientRect().top - buttonTop, behavior: "instant" });
         if (sliding.current) requestAnimationFrame(follow);
       };
       follow();

@@ -1,24 +1,47 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { FaLinkedin, FaChevronUp, FaChevronDown } from "react-icons/fa";
 
-const navigation = [
-  { label: "About Me", section: "about" },
-  { label: "Featured Projects", section: "projects" },
-  { label: "Architecture", section: "architecture" },
-  { label: "Skills & Education", section: "skills-section" },
-  { label: "Technical Demos & Assets", section: "more-work" },
-  { label: "Contact", section: "contact" },
-];
-
 // Narrow screens and sideways phones have little room, so the menu starts closed and closes after use.
-const isCompactScreen = () => window.matchMedia("(max-width: 768px), (max-height: 500px)").matches;
+const COMPACT_QUERY = "(max-width: 768px), (max-height: 500px)";
+const isCompactScreen = () => window.matchMedia(COMPACT_QUERY).matches;
 
-const NavBar = ({ onResumeClick }) => {
+// Height of the closed menu: just its "Show Menu" strip.
+const CLOSED_HEIGHT = 30;
+
+const NavBar = ({ items, activeId, onNavigate, onHeightChange, onResumeClick }) => {
   const [navHidden, setNavHidden] = useState(isCompactScreen);
   const dragStartY = useRef(null);
 
-  const scrollToSection = (id) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  const navRef = useRef(null);
+
+  // A menu left open while the window becomes small (a tablet being turned) would
+  // cover the whole page, so it closes.
+  useEffect(() => {
+    const query = window.matchMedia(COMPACT_QUERY);
+    const close = () => query.matches && setNavHidden(true);
+    query.addEventListener?.("change", close);
+    return () => query.removeEventListener?.("change", close);
+  }, []);
+
+  // Tells the page how much room the menu takes. On small screens the open menu
+  // lies over the page, so only the closed height counts there.
+  useLayoutEffect(() => {
+    const report = () =>
+      onHeightChange(navHidden || isCompactScreen() ? CLOSED_HEIGHT : navRef.current.offsetHeight);
+    report();
+    window.addEventListener("resize", report);
+    const observer = window.ResizeObserver ? new ResizeObserver(report) : null;
+    observer?.observe(navRef.current);
+    return () => {
+      window.removeEventListener("resize", report);
+      observer?.disconnect();
+    };
+  }, [navHidden, onHeightChange]);
+
+  const goTo = (id) => {
+    onNavigate(id);
+    // The introduction is an ordinary page, so its name button also returns to the top.
+    if (id === "home") window.scrollTo({ top: 0, behavior: "smooth" });
     if (isCompactScreen()) setNavHidden(true);
   };
 
@@ -41,12 +64,12 @@ const NavBar = ({ onResumeClick }) => {
   };
 
   return (
-    <nav className={`nav-bar ${navHidden ? "hidden" : ""}`} aria-label="Main navigation">
+    <nav ref={navRef} className={`nav-bar ${navHidden ? "hidden" : ""}`} aria-label="Main navigation">
       <div className="nav-container nav-layout">
         <div className="nav-content" id="portfolio-navigation">
           <div className="nav-upper">
             <div className="nav-left">
-              <button type="button" className="nav-btn nav-name nav-text" onClick={() => scrollToSection("home")}>
+              <button type="button" className="nav-btn nav-name nav-text" onClick={() => goTo("home")}>
                 Mingwei Zhang
               </button>
             </div>
@@ -74,14 +97,15 @@ const NavBar = ({ onResumeClick }) => {
             </div>
           </div>
           <div className="nav-section-row" aria-label="Portfolio sections">
-            {navigation.map(({ label, section }) => (
+            {items.map(({ id, title }) => (
               <button
                 type="button"
-                key={section}
-                onClick={() => scrollToSection(section)}
+                key={id}
+                onClick={() => goTo(id)}
                 className="nav-btn nav-item nav-text"
+                aria-current={activeId === id ? "page" : undefined}
               >
-                {label}
+                {title}
               </button>
             ))}
           </div>

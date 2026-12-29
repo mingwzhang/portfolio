@@ -16,3 +16,4 @@ import "./sections/interactive-demo/ik-showcase.css";
 import "./sections/interactive-demo/gallery/gallery.css";
 import "./sections/contact/contact.css";
 import "./components/resume-modal/resume-modal.css";
+import "./components/control-room/control-room.css";

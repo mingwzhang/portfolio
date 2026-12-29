@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
+import { usePanelActive } from "../../shared/PanelActiveContext";
 
 // "kind" sets where each paragraph sits (see about.css).
 const paragraphs = [
@@ -29,9 +30,11 @@ function AboutMe() {
     window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? totalLength : 0,
   );
   const finished = typed >= totalLength;
+  // Typing waits while this section is off to the side.
+  const active = usePanelActive();
 
   useEffect(() => {
-    if (finished) return undefined;
+    if (finished || !active) return undefined;
     const timer = setInterval(() => setTyped((count) => count + 1), 16);
     // A click anywhere shows the rest at once. It runs before the clicked link
     // or button, and updates the page immediately, so a menu link measures the
@@ -42,7 +45,7 @@ function AboutMe() {
       clearInterval(timer);
       document.removeEventListener("click", showAll, true);
     };
-  }, [finished]);
+  }, [finished, active]);
 
   let start = 0;
 

@@ -1,5 +1,6 @@
 // Keep the moving target inside the measured game area on every screen size.
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { usePanelActive } from "../../shared/PanelActiveContext";
 
 const FRAME_SIZE = 50;
 const TARGET_SCALE = 1.5;
@@ -16,6 +17,8 @@ const MiniGameBox = () => {
   const [isBreaking, setIsBreaking] = useState(false);
   const [breakFrame, setBreakFrame] = useState(0);
 
+  // The target rests while this section is not being viewed. The score is kept.
+  const active = usePanelActive();
   const containerRef = useRef(null);
   const movementTimerRef = useRef(null);
   const breakIntervalRef = useRef(null);
@@ -65,6 +68,10 @@ const MiniGameBox = () => {
   }, [moveTarget]);
 
   useEffect(() => {
+    if (!active) return undefined;
+    // A hit may have been interrupted by leaving, so start with a whole target.
+    setIsBreaking(false);
+    setIsVisible(true);
     moveTarget();
     scheduleNextMove();
 
@@ -80,7 +87,7 @@ const MiniGameBox = () => {
       observer?.disconnect();
       window.removeEventListener("resize", moveTarget);
     };
-  }, [moveTarget, scheduleNextMove]);
+  }, [active, moveTarget, scheduleNextMove]);
 
   const handleTargetClick = (event) => {
     event.stopPropagation();

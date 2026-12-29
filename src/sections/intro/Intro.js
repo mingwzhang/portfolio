@@ -2,16 +2,11 @@ import React, { useState } from "react";
 import SlideReveal from "../../shared/SlideReveal";
 import { featuredTechnologies } from "./featuredTechnologies";
 
-const scrollToSection = (id) => (event) => {
-  event.preventDefault();
-  document.getElementById(id)?.scrollIntoView({
-    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-    block: "start",
-  });
-  window.history.replaceState(null, "", `#${id}`);
-};
-
-export default function Intro({ onResumeClick }) {
+export default function Intro({ onResumeClick, onNavigate }) {
+  const goTo = (id) => (event) => {
+    event.preventDefault();
+    onNavigate(id);
+  };
   // Starts closed on phones, to keep the page shorter.
   const [showAllTech, setShowAllTech] = useState(() => !window.matchMedia?.("(max-width: 768px)").matches);
 
@@ -35,11 +30,10 @@ export default function Intro({ onResumeClick }) {
             Gameplay programming, interactive systems, and software development.
           </p>
           <div className="portfolio-intro-actions">
-            <a
-              className="portfolio-action portfolio-action-primary"
-              href="#projects"
-              onClick={scrollToSection("projects")}
-            >
+            <a className="portfolio-action portfolio-action-primary" href="#about" onClick={goTo("about")}>
+              Enter portfolio
+            </a>
+            <a className="portfolio-action" href="#projects" onClick={goTo("projects")}>
               Explore projects
             </a>
             <button
@@ -73,7 +67,7 @@ export default function Intro({ onResumeClick }) {
               <a
                 className="portfolio-all-skills-link"
                 href="#skills-section"
-                onClick={scrollToSection("skills-section")}
+                onClick={goTo("skills-section")}
               >
                 See all skills &amp; tools
               </a>

@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { previews } from "./galleryData";
+import { usePanelActive } from "../../../shared/PanelActiveContext";
 
 /**
  * Shared 2D/3D gallery with keyboard navigation and image preloading.
@@ -33,6 +34,12 @@ export default function AssetGalleryViewer({ title, type, categories }) {
     setActiveCategory(null);
     setActiveIndex(0);
   }, []);
+
+  // Close the viewer if the visitor leaves the section, for example with the back button.
+  const active = usePanelActive();
+  useEffect(() => {
+    if (!active) closeCategory();
+  }, [active, closeCategory]);
 
   // Decode the requested image before switching to avoid a blank frame.
   const showImage = useCallback(
