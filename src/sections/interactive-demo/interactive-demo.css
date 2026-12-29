@@ -308,7 +308,8 @@
   overflow-wrap: anywhere;
 }
 
-@media (max-width: 640px) {
+/* Phones and tablets: smaller previews and tighter spacing, so words stay whole. */
+@media (max-width: 900px) {
   .portfolio-app #more-work .portfolio-asset-panel {
     padding: 12px 2px;
   }
@@ -341,6 +342,31 @@
 
 /* Very narrow phones: the name gets its own line, so words are not split. */
 @media (max-width: 360px) {
+  .portfolio-app .asset-browser .asset-category-button {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+
+  .portfolio-app .asset-browser .asset-category-name {
+    order: 1;
+    flex-basis: 100%;
+  }
+}
+
+/* Small tablets still show two columns, so give the names a little more room. */
+@media (min-width: 641px) and (max-width: 760px) {
+  .portfolio-app #more-work .demo-group-art .demo-group-body {
+    padding: 14px 6px;
+  }
+
+  .portfolio-app .portfolio-assets-grid {
+    gap: 8px;
+  }
+
+  .portfolio-app #more-work .asset-list li {
+    width: 100%;
+  }
+
   .portfolio-app .asset-browser .asset-category-button {
     flex-wrap: wrap;
     row-gap: 4px;

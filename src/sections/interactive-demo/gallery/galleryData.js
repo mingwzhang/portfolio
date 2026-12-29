@@ -16,10 +16,10 @@ export const categories2D = {
     image2D("Enemy/enemy_pig.gif", "Charging boar"),
     image2D("Enemy/enemy_slime.gif", "Idle slime"),
   ],
-  "Props & Environment Objects": [
+  "Props & Environments": [
     image2D("Props/Props.png", "Various props I drew for level decoration and hazards, each made as separate assets"),
   ],
-  "Tileset/Tilemap & Example Usage": [
+  "Tilesets & Tilemaps": [
     image2D(
       "TerrainTilemap/Terrain_Tilesheet.png",
       "Tile sheet I drew containing a clean grass terrain style and an alternate corrupted style for visual contrast",
@@ -50,15 +50,15 @@ const preview = (name) => `${process.env.PUBLIC_URL}/img/gallery/thumbs/${name}.
 export const previews = {
   "Character Sprites": preview("character"),
   "Enemy Sprites": preview("enemy"),
-  "Props & Environment Objects": preview("props"),
-  "Tileset/Tilemap & Example Usage": preview("tileset"),
+  "Props & Environments": preview("props"),
+  "Tilesets & Tilemaps": preview("tileset"),
   "Complex Animations": preview("animation"),
   "Marble Race (Modular)": preview("marble"),
   "Piano (Interaction)": preview("piano"),
   "Ring Toss (Physics & Interaction)": preview("ringtoss"),
-  "Sea/Slugs (Sensor System & Model)": preview("seaslug"),
-  "Terrain (Gameplay Environment)": preview("terrain"),
-  "Rover (AI Tracker System)": preview("rover"),
+  "Sea Slugs (Model & Sensors)": preview("seaslug"),
+  Terrain: preview("terrain"),
+  "Rover (AI Tracking)": preview("rover"),
 };
 
 const image3D = (path, description) => ({ src: `${process.env.PUBLIC_URL}/img/gallery/3D/${path}`, description });
@@ -77,17 +77,17 @@ export const categories3D = {
   "Ring Toss (Physics & Interaction)": [
     image3D("RingToss/VR_RingToss.webp", "Ring toss interaction using real-time physics and collision."),
   ],
-  "Sea/Slugs (Sensor System & Model)": [
+  "Sea Slugs (Model & Sensors)": [
     image3D("SeaSnail/3D_SeaSnail_Model.png", "Finished sea slug model with texture and materials."),
     image3D("SeaSnail/3D_SeaSnail_Outline.png", "Bone and symmetry layout used for rigging."),
     image3D("SeaSnail/3D_SeaSnail_Animation.webp", "Idle and motion animation tests of the slug rig."),
     image3D("SeaSnail/VR_Sea1.png", "Sensor UI showing sunlight and health values in the environment."),
     image3D("SeaSnail/VR_Sea2.webp", "Slug reacting dynamically to environmental lighting changes."),
   ],
-  "Terrain (Gameplay Environment)": [
+  Terrain: [
     image3D("Terrain/3D_Terrain.png", "Low-poly natural environment used for gameplay scenes."),
   ],
-  "Rover (AI Tracker System)": [
+  "Rover (AI Tracking)": [
     image3D("AI/VR_MarsRoverAI1.webp", "Rover AI tracking logic following the player or target."),
     image3D("AI/VR_MarsRoverAI2.webp", "Waypoint-based navigation system for rover movement."),
   ],
