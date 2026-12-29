@@ -2,9 +2,9 @@ import React, { useEffect, useRef, useState } from "react";
 import Typewriter from "typewriter-effect";
 
 const introduction =
-  "I’m a Software & Game Developer with a focus on interactive experiences, gameplay systems, and software development. My experience includes developing gameplay mechanics, character controllers, animation systems, and user interfaces, working with technologies such as C#, Unity, Unreal Engine, Python, and JavaScript.";
+  "I’m a Software & Game Developer with an M.A. in Computer Science from Queens College, focused on interactive experiences, gameplay systems, and software development. My experience includes developing gameplay mechanics, character controllers, animation systems, and user interfaces, working with technologies such as C#, Unity, Unreal Engine, Python, and JavaScript.";
 const background =
-  "During my graduate studies in Computer Science at Queens College, I worked with teams to bring game projects from initial planning to completion under tight deadlines. I have since graduated with my M.A.";
+  "During my graduate studies, I worked with teams to bring game projects from initial planning to completion under tight deadlines.";
 
 function AboutMe() {
   const [skipTyping, setSkipTyping] = useState(

@@ -7,7 +7,8 @@ import SlideReveal from "../../shared/SlideReveal";
 import SectionHeading from "../../shared/SectionHeading";
 
 export default function InteractiveDemo() {
-  const [showAssets, setShowAssets] = useState(true);
+  // Starts closed on phones, to keep the page shorter.
+  const [showAssets, setShowAssets] = useState(() => !window.matchMedia?.("(max-width: 768px)").matches);
 
   return (
     <section id="more-work" className="portfolio-section portfolio-more-work" aria-labelledby="more-work-heading">

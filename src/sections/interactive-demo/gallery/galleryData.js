@@ -50,28 +50,28 @@ export const categories3D = {
   "Marble Race (Modular)": [
     image3D("MarbleRace/3D_MarbleRace_Model.png", "Modular VR marble race model built with detachable components."),
     image3D("MarbleRace/3D_MarbleRace_Parts.png", "Individual marble race segments for flexible assembly."),
-    image3D("MarbleRace/VR_MarbleRace_Display1.gif", "Runtime physics test of marbles moving through the track."),
-    image3D("MarbleRace/VR_MarbleRace_Display2.gif", "Alternate marble path demonstration using the modular pieces."),
+    image3D("MarbleRace/VR_MarbleRace_Display1.webp", "Runtime physics test of marbles moving through the track."),
+    image3D("MarbleRace/VR_MarbleRace_Display2.webp", "Alternate marble path demonstration using the modular pieces."),
   ],
   "Piano (Interaction)": [
-    image3D("Piano/VR_Piano.gif", "Interactive VR piano system detecting hand proximity."),
+    image3D("Piano/VR_Piano.webp", "Interactive VR piano system detecting hand proximity."),
     image3D("Piano/VR_Piano_Hand.png", "Hand collider and finger joint spheres for key detection."),
   ],
   "Ring Toss (Physics & Interaction)": [
-    image3D("RingToss/VR_RingToss.gif", "Ring toss interaction using real-time physics and collision."),
+    image3D("RingToss/VR_RingToss.webp", "Ring toss interaction using real-time physics and collision."),
   ],
   "Sea/Slugs (Sensor System & Model)": [
     image3D("SeaSnail/3D_SeaSnail_Model.png", "Finished sea slug model with texture and materials."),
     image3D("SeaSnail/3D_SeaSnail_Outline.png", "Bone and symmetry layout used for rigging."),
-    image3D("SeaSnail/3D_SeaSnail_Animation.gif", "Idle and motion animation tests of the slug rig."),
+    image3D("SeaSnail/3D_SeaSnail_Animation.webp", "Idle and motion animation tests of the slug rig."),
     image3D("SeaSnail/VR_Sea1.png", "Sensor UI showing sunlight and health values in the environment."),
-    image3D("SeaSnail/VR_Sea2.gif", "Slug reacting dynamically to environmental lighting changes."),
+    image3D("SeaSnail/VR_Sea2.webp", "Slug reacting dynamically to environmental lighting changes."),
   ],
   "Terrain (Gameplay Environment)": [
     image3D("Terrain/3D_Terrain.png", "Low-poly natural environment used for gameplay scenes."),
   ],
   "Rover (AI Tracker System)": [
-    image3D("AI/VR_MarsRoverAI1.gif", "Rover AI tracking logic following the player or target."),
-    image3D("AI/VR_MarsRoverAI2.gif", "Waypoint-based navigation system for rover movement."),
+    image3D("AI/VR_MarsRoverAI1.webp", "Rover AI tracking logic following the player or target."),
+    image3D("AI/VR_MarsRoverAI2.webp", "Waypoint-based navigation system for rover movement."),
   ],
 };

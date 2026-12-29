@@ -32,6 +32,7 @@
   color: #f1fbfc;
   --pixel-ui: "Silkscreen", "Press Start 2P", monospace;
   --pixel-display: "Press Start 2P", "Silkscreen", monospace;
+  --body-font: "VT323", monospace;
   font-family: var(--pixel-ui);
 }
 
@@ -144,6 +145,25 @@
 
 .portfolio-app :where( .portfolio-intro-copy h1.pixel-heading, .portfolio-intro-copy .software-title, .portfolio-section-heading h2, #about h2.pixel-bold-title, #skills-education h4, #skills-education h6, .portfolio-demo-description h3, .portfolio-asset-panel h5, .featured-project-copy h3 ) {
   font-family: var(--pixel-display) !important;
+}
+
+/* Paragraphs use VT323: still a pixel font, but with lowercase letters, */
+/* so long text is easier to read. Headings and buttons keep the fonts above. */
+.portfolio-app :is(
+  .portfolio-intro-subtitle,
+  .portfolio-section-heading p,
+  .featured-project-copy p,
+  .arch-introduction-text,
+  .arch-system-details p:not(.arch-flow-caption),
+  .arch-outro,
+  .portfolio-demo-description p,
+  .portfolio-asset-caption
+) {
+  font-family: var(--body-font) !important;
+  font-size: 20px !important;
+  line-height: 1.45 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
 }
 
 .portfolio-app :is(.effects-toggle, .nav-toggle-btn) {

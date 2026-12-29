@@ -12,7 +12,8 @@ const scrollToSection = (id) => (event) => {
 };
 
 export default function Intro({ onResumeClick }) {
-  const [showAllTech, setShowAllTech] = useState(true);
+  // Starts closed on phones, to keep the page shorter.
+  const [showAllTech, setShowAllTech] = useState(() => !window.matchMedia?.("(max-width: 768px)").matches);
 
   return (
     <header className="portfolio-intro portfolio-intro-banner">

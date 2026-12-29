@@ -2,10 +2,10 @@
 /* Match text size and family between animated typing and the skipped version. */
 .portfolio-app #about .portfolio-about-content,
 .portfolio-app #about .portfolio-about-content .Typewriter__wrapper {
-  font-family: "Silkscreen", "Press Start 2P", monospace !important;
-  font-size: 20px;
+  font-family: var(--body-font) !important;
+  font-size: 23px;
   font-weight: 400;
-  line-height: 1.8;
+  line-height: 1.45;
   letter-spacing: 0;
   text-transform: none;
 }
@@ -13,9 +13,9 @@
 /* Keep the animated cursor proportional to the same text, without */
 /* applying it to the About Me heading. */
 .portfolio-app #about .portfolio-about-content .Typewriter__cursor {
-  font-family: "Silkscreen", "Press Start 2P", monospace !important;
-  font-size: 20px;
-  line-height: 1.8;
+  font-family: var(--body-font) !important;
+  font-size: 23px;
+  line-height: 1.45;
 }
 
 /* The paragraph itself; long words wrap instead of overflowing. */
