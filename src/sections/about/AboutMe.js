@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 
 // "kind" sets where each paragraph sits (see about.css).
 const paragraphs = [
@@ -32,12 +33,14 @@ function AboutMe() {
   useEffect(() => {
     if (finished) return undefined;
     const timer = setInterval(() => setTyped((count) => count + 1), 16);
-    // A click anywhere shows the rest at once.
-    const showAll = () => setTyped(totalLength);
-    document.addEventListener("click", showAll);
+    // A click anywhere shows the rest at once. It runs before the clicked link
+    // or button, and updates the page immediately, so a menu link measures the
+    // page at its final height and lands in the right place.
+    const showAll = () => flushSync(() => setTyped(totalLength));
+    document.addEventListener("click", showAll, true);
     return () => {
       clearInterval(timer);
-      document.removeEventListener("click", showAll);
+      document.removeEventListener("click", showAll, true);
     };
   }, [finished]);
 
@@ -50,20 +53,17 @@ function AboutMe() {
       </h2>
       <div className="pixel-text portfolio-about-content">
         {paragraphs.map(({ kind, text }) => {
-          const shown = Math.max(0, Math.min(typed - start, text.length));
-          const typingHere = !finished && typed >= start && typed < start + text.length;
+          const shown = typed - start;
           start += text.length;
-          // The rest of the text is there but invisible, so the section has its
-          // full height from the start and nothing below it moves while typing.
+          if (shown < 0) return null;
           return (
             <p key={kind} className={`about-${kind}`}>
               {text.slice(0, shown)}
-              {typingHere && (
+              {shown < text.length && (
                 <span className="about-cursor" aria-hidden="true">
                   |
                 </span>
               )}
-              <span className="about-untyped">{text.slice(shown)}</span>
             </p>
           );
         })}

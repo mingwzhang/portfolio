@@ -47,15 +47,8 @@
   }
 }
 
-/* No width of its own, so it does not change where lines wrap. */
 .portfolio-app #about .about-cursor {
-  display: inline-block;
-  width: 0;
   animation: about-cursor-blink 1s steps(1) infinite;
-}
-
-.portfolio-app #about .about-untyped {
-  visibility: hidden;
 }
 
 @keyframes about-cursor-blink {
