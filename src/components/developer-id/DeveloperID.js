@@ -11,8 +11,7 @@ import useDeveloperIDAnimation from "./hooks/useDeveloperIDAnimation";
 // onClose(byKeyboard) closes without choosing a section.
 function DeveloperID({ open, layerRef, onClose, onNavigate, onResumeClick }) {
   const card = useRef(null);
-  const glow = useRef(null);
-  useDeveloperIDAnimation({ open, layerRef, cardRef: card, glowRef: glow, settings });
+  useDeveloperIDAnimation({ open, layerRef, cardRef: card, settings });
 
   useLayoutEffect(() => {
     if (open) card.current.focus({ preventScroll: true, focusVisible: false });
@@ -47,7 +46,6 @@ function DeveloperID({ open, layerRef, onClose, onNavigate, onResumeClick }) {
           aria-labelledby="developer-id-name"
           tabIndex={-1}
         >
-          <span ref={glow} className="developer-id-glow" aria-hidden="true" />
           <div className="developer-id-frame">
             <div className="developer-id-body">
               <header className="developer-id-header">

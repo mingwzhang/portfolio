@@ -69,14 +69,6 @@
   outline: none;
 }
 
-.developer-id-glow {
-  position: absolute;
-  inset: 6px;
-  z-index: -1;
-  box-shadow: 0 0 34px 14px rgba(79, 240, 255, 0.85);
-  opacity: 0;
-}
-
 /* Corners cut in pixel steps. The frame is the border; the body sits 2px inside it. */
 .developer-id-frame,
 .developer-id-body {

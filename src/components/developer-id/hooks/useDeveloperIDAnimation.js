@@ -14,14 +14,7 @@ const into = (target, card) => {
   return `translate(${x}px, ${y}px) scale(${Math.min(to.width / card.width, to.height / card.height)})`;
 };
 
-const BUTTON_FLASH = [
-  { boxShadow: "0 0 0 0 rgba(79, 240, 255, 0)" },
-  { boxShadow: "0 0 22px 6px rgba(79, 240, 255, 0.95)", offset: 0.3 },
-  { boxShadow: "0 0 0 0 rgba(79, 240, 255, 0)" },
-];
-const BORDER_FLASH = [{ opacity: 0 }, { opacity: 1, offset: 0.3 }, { opacity: 0 }];
-
-export default function useDeveloperIDAnimation({ open, layerRef, cardRef, glowRef, settings }) {
+export default function useDeveloperIDAnimation({ open, layerRef, cardRef, settings }) {
   const running = useRef(null);
   const wasOpen = useRef(false);
 
@@ -71,10 +64,8 @@ export default function useDeveloperIDAnimation({ open, layerRef, cardRef, glowR
       running.current = null;
       finished();
       animation.cancel();
-      if (open) glowRef.current.animate(BORDER_FLASH, settings.glowDuration);
-      else target.animate(BUTTON_FLASH, settings.buttonFlashDuration);
     };
-  }, [open, layerRef, cardRef, glowRef, settings]);
+  }, [open, layerRef, cardRef, settings]);
 
   // A new window size moves both ends of the movement, so go straight to the end.
   useEffect(() => {

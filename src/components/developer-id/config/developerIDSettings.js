@@ -10,14 +10,12 @@ export const developerIDSettings = {
   openDuration: 420,
   openEasing: "cubic-bezier(0.16, 1, 0.3, 1)", // slows gently, no overshoot
   slideExtra: 24, // px above the screen that it starts
-  glowDuration: 220, // border light on arrival
 
   // Shrinking into the name button
   closeDuration: 420,
   closeEasing: "cubic-bezier(0.6, 0, 0.3, 1)",
   closeFadeAt: 0.55, // point of the movement (0 to 1) ...
   closeFadeOpacity: 0.8, // ... where the card still has this much of its opacity
-  buttonFlashDuration: 450,
 
   // Look
   cardWidth: 880, // px, widest

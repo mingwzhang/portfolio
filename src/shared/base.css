@@ -28,7 +28,8 @@
 
 .portfolio-app .slide-reveal.slide-reveal-open {
   grid-template-rows: 1fr;
-  visibility: visible;
+  /* Not "visible": that would show through a hidden parent, such as the closed card. */
+  visibility: inherit;
   opacity: 1;
   transition: grid-template-rows 380ms cubic-bezier(.22, 1, .36, 1),
     opacity 260ms ease,
