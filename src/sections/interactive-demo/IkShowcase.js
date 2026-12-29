@@ -54,15 +54,6 @@ export default function IkShowcase() {
               </button>
             ))}
           </div>
-          <p className="ik-credits">Asset credits: {project.credits}</p>
-          <section className="featured-project-metadata" aria-label="Project technologies">
-            <h4 className="featured-detail-label">Technology</h4>
-            <div className="featured-project-tags">
-              {project.stack.map((tag) => (
-                <span key={tag}>{tag}</span>
-              ))}
-            </div>
-          </section>
           <div className="featured-project-links">
             <a className="portfolio-action portfolio-action-primary" href={project.demoUrl} target="_blank" rel="noopener noreferrer">
               Try demo ↗
@@ -71,6 +62,14 @@ export default function IkShowcase() {
               View source code ↗
             </a>
           </div>
+          <section className="featured-project-metadata" aria-label="Project technologies">
+            <h4 className="featured-detail-label">Technology</h4>
+            <div className="featured-project-tags">
+              {project.stack.map((tag) => (
+                <span key={tag}>{tag}</span>
+              ))}
+            </div>
+          </section>
         </div>
 
         <article className="featured-project-copy">
@@ -83,25 +82,14 @@ export default function IkShowcase() {
             <p className="featured-project-summary">{project.summary}</p>
           </section>
           <div className="featured-project-facts">
-            <div className="featured-project-role">
-              <span className="featured-fact-label">My role</span>
-              <p>{project.role}</p>
-            </div>
             <div className="featured-project-contribution">
               <span className="featured-fact-label">My contribution</span>
               <p>{project.contribution}</p>
             </div>
-            <div className="ik-highlights">
-              <span className="featured-fact-label">Technical highlights</span>
-              <ul>
-                {project.highlights.map((highlight) => (
-                  <li key={highlight}>{highlight}</li>
-                ))}
-              </ul>
-            </div>
           </div>
         </article>
       </div>
+      <p className="ik-credits">Asset credits: {project.credits}</p>
     </div>
   );
 }

@@ -21,8 +21,9 @@
 }
 
 .portfolio-app #ik-showcase .ik-credits {
-  margin: 12px 0 0;
+  margin: 14px 0 0;
   padding: 0 5px;
+  text-align: center;
   color: #b7cfd2;
   font-family: var(--body-font) !important;
   font-size: 17px;
@@ -34,28 +35,7 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 11px;
-  margin: 17px 0 0;
-}
-
-.portfolio-app #ik-showcase .ik-highlights {
-  background: rgba(27, 65, 100, .45);
-  border-left: 3px solid rgba(90, 162, 214, .8);
-}
-
-.portfolio-app #ik-showcase .ik-highlights .featured-fact-label {
-  color: #9fd8f8;
-}
-
-.portfolio-app #ik-showcase .ik-highlights ul {
-  margin: 8px 0 0;
-  padding-left: 20px;
-}
-
-.portfolio-app #ik-showcase .ik-highlights li {
-  color: #e7f0f0;
-  font-family: var(--body-font) !important;
-  font-size: var(--body-size);
-  line-height: 1.45;
+  margin: 12px 0 0;
 }
 
 /* One column: show the project's name above its video. */

@@ -3,11 +3,10 @@ export const projects = [
   {
     id: "dead-end-orbit",
     title: "Dead End Orbit",
-    label: "Solo project · 2026",
+    label: "Solo developer · 2026",
     stack: ["Unity", "C#", "2D Shooter"],
     summary:
       "A 2D arcade shooter where players defend Earth across five levels, face a multi-phase final boss, and unlock Endless Mode.",
-    role: "Solo Developer",
     contribution:
       "Programmed enemy formations, boss attack phases, shields, lasers, 12 achievements, and a local leaderboard. Created the game's pixel art, animations, UI, and visual effects.",
     video: "projects/dead-end-orbit/preview.mp4",
@@ -17,11 +16,10 @@ export const projects = [
   {
     id: "clumsy-defense",
     title: "Clumsy Defense",
-    label: "Solo project · 2026",
+    label: "Solo developer · 2026",
     stack: ["Unity", "C#", "3D Tower Defense"],
     summary:
       "A 3D tower defense game where players defend a crystal across 20 waves while dealing with projectiles that can collide, deflect, and hit obstacles.",
-    role: "Solo Developer",
     contribution:
       "Implemented grid-based tower placement, predictive targeting, projectile physics, enemy abilities, and save functionality. Built a custom Unity editor tool for designing enemy waypoint paths. Used third-party art assets.",
     video: "projects/clumsy-defense/preview.mp4",
@@ -78,11 +76,10 @@ export const projects = [
   {
     id: "errori",
     title: "!ERRORi",
-    label: "Solo game jam · 2025",
+    label: "Solo developer · Game jam · 2025",
     stack: ["Godot", "2D Platformer"],
     summary:
       "A five-level platformer set inside a collapsing digital world, where players navigate obstacles, fight enemies, and confront a final boss.",
-    role: "Solo Developer",
     contribution:
       "Independently designed and developed the game, programming character movement and combat mechanics, designing all five levels, and implementing the final boss encounter.",
     video: "projects/errori/preview.mp4",

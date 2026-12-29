@@ -195,19 +195,19 @@
 }
 
 .stony-brook-logo {
-  width: 400px;
+  width: 300px;
   height: auto;
-  max-width: 100%;
+  max-width: 85%;
   display: block;
-  margin-bottom: 1.5rem;
+  margin-bottom: 0.5rem;
 }
 
 .queens-college-logo {
-  width: 300px;
+  width: 220px;
   height: auto;
-  max-width: 75%;
+  max-width: 65%;
   display: block;
-  margin-bottom: 1.5rem;
+  margin-bottom: 0.5rem;
 }
 
 .card h6 {
@@ -341,4 +341,28 @@
   right: 0;
   text-align: right;
   background: linear-gradient(to right, rgba(12, 22, 30, 0), rgba(12, 22, 30, 0.96) 65%);
+}
+
+/* Tighter panels, to keep the page shorter. Text and icon sizes are unchanged. */
+.portfolio-app #skills-section #skills-education .card {
+  padding: 7px 7px 5px !important;
+}
+
+.portfolio-app #skills-section #skills-education h4 {
+  padding: 4px 0;
+}
+
+.portfolio-app #skills-section #skills-education h6 {
+  margin-bottom: 0;
+  line-height: 1.45;
+}
+
+.portfolio-app #skills-section #skills-education .skill-icon-row {
+  padding: 3px 2px 4px;
+}
+
+.portfolio-app #skills-section #skills-education .skill-icon-row > .icon-wrapper {
+  min-height: 0;
+  padding-top: 6px;
+  padding-bottom: 4px;
 }

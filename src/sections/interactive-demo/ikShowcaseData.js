@@ -3,20 +3,11 @@ const folder = "demos/motion-capture-ik";
 
 export const ikShowcase = {
   title: "Motion Capture & IK Simulation",
-  label: "Graduate Robotics Project · 2026",
+  label: "Graduate Robotics · Solo · 2026",
   stack: ["Unity", "C#", "Inverse Kinematics", "Motion Capture"],
-  summary:
-    "A third-person character simulation exploring how motion capture and inverse kinematics can adapt character movement to environmental conditions.",
-  role: "Solo Developer / Graduate Research Project",
+  summary: "Switch IK on and off to compare foot placement on slopes and hand placement on ledges.",
   contribution:
-    "Developed a third-person character controller with motion capture blend trees, procedural foot placement, and hand IK for ledge climbing. Integrated movement, animation, and collision handling using third-party character and animation assets.",
-  highlights: [
-    "Motion capture animation blending",
-    "Terrain-adaptive foot placement",
-    "Two-Bone IK for hand positioning",
-    "Automatic ledge detection and climbing",
-    "Animation and movement synchronization",
-  ],
+    "I built the character controller and motion capture blend trees, adapted foot IK and ledge detection, and used Two-Bone IK to keep the hands on the ledge during a climb.",
   credits:
     "Character model: Human Character Dummy by Kevin Iglesias. Motion capture animations: Adobe Mixamo. Foot IK is partly adapted from OpenKCC, and ledge detection from Unity’s Character Controller Samples.",
   videos: [

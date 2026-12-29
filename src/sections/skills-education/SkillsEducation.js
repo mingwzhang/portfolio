@@ -50,7 +50,7 @@ function SkillsEducation({ skills }) {
                 <p className="pixel-text" style={{ margin: 0 }}>
                   {entry.field}
                 </p>
-                <p className="pixel-text" style={{ margin: "2rem 0 0 0" }}>
+                <p className="pixel-text" style={{ margin: "0.5rem 0 0 0" }}>
                   {entry.dateLabel}
                 </p>
                 <p className="pixel-text" style={{ margin: 0 }}>

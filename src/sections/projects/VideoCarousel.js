@@ -425,10 +425,13 @@ function VideoCarousel() {
             <p className="featured-project-summary">{current.summary}</p>
           </section>
           <div className="featured-project-facts">
-            <div className="featured-project-role">
-              <span className="featured-fact-label">My role</span>
-              <p>{current.role}</p>
-            </div>
+            {/* Solo projects say so in their label, so they have no role panel. */}
+            {current.role && (
+              <div className="featured-project-role">
+                <span className="featured-fact-label">My role</span>
+                <p>{current.role}</p>
+              </div>
+            )}
             <div className="featured-project-contribution">
               <span className="featured-fact-label">My contribution</span>
               <p>{current.contribution}</p>

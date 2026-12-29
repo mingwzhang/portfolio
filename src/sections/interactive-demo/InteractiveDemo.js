@@ -22,10 +22,9 @@ export default function InteractiveDemo() {
       <IkShowcase />
       <div className="portfolio-demo-panel">
         <div className="portfolio-demo-description">
-          <span className="portfolio-kicker">BUILT INTO THIS WEBSITE</span>
+          <span className="portfolio-kicker">BUILT WITH REACT</span>
           <h3 className="pixel-text">Hit the Target!</h3>
-          <p>Try the interactive mini-game. Click or tap the moving target to increase your score.</p>
-          <p className="portfolio-muted">An interactive component of this React portfolio.</p>
+          <p>Click or tap the moving target to increase your score.</p>
         </div>
         <div className="portfolio-demo-game">
           <MiniGameBox />
