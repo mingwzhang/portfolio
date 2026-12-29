@@ -1,5 +1,6 @@
 import React from "react";
 import { education } from "./educationData";
+import SkillRow from "./SkillRow";
 
 function SkillsEducation({ skills }) {
   return (
@@ -13,7 +14,7 @@ function SkillsEducation({ skills }) {
               <div key={index} className="col-12">
                 <div className="card m-1 p-2 text-center">
                   <h6 className="pixel-text">{skill.category}</h6>
-                  <div className="skill-icon-row">
+                  <SkillRow label={skill.category}>
                     {skill.icons.map((icon, idx) => (
                       <div key={idx} className="icon-wrapper m-1 hover-scale">
                         {icon.src ? (
@@ -24,7 +25,7 @@ function SkillsEducation({ skills }) {
                         <span className="icon-label">{icon.name}</span>
                       </div>
                     ))}
-                  </div>
+                  </SkillRow>
                 </div>
               </div>
             ))}

@@ -8,8 +8,7 @@ const policy = {
   "script-src": ["'self'", "https://www.google.com/recaptcha/", "https://www.gstatic.com/recaptcha/"],
   "style-src": ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
   "font-src": ["'self'", "data:", "https://fonts.gstatic.com"],
-  // The last two hosts serve the DaVinci Resolve and Spine2D skill icons.
-  "img-src": ["'self'", "data:", "https://upload.wikimedia.org", "https://styles.redditmedia.com"],
+  "img-src": ["'self'", "data:"],
   "media-src": ["'self'"],
   "connect-src": ["'self'", "https://api.emailjs.com", "https://www.google.com/recaptcha/"],
   "frame-src": ["'self'", "https://www.google.com/recaptcha/", "https://recaptcha.google.com/recaptcha/"],
