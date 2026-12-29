@@ -6,7 +6,7 @@ const navigation = [
   { label: "Featured Projects", section: "projects" },
   { label: "Architecture", section: "architecture" },
   { label: "Skills & Education", section: "skills-section" },
-  { label: "Interactive Demo & Assets", section: "more-work" },
+  { label: "Technical Demos & Assets", section: "more-work" },
   { label: "Contact", section: "contact" },
 ];
 

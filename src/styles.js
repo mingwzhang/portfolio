@@ -12,6 +12,7 @@ import "./sections/projects/projects.css";
 import "./sections/architecture/architecture.css";
 import "./sections/skills-education/skills-education.css";
 import "./sections/interactive-demo/interactive-demo.css";
+import "./sections/interactive-demo/ik-showcase.css";
 import "./sections/interactive-demo/gallery/gallery.css";
 import "./sections/contact/contact.css";
 import "./components/resume-modal/resume-modal.css";

@@ -1,7 +1,7 @@
 import React, { useRef } from "react";
 import SectionHeading from "../../shared/SectionHeading";
 import VideoCarousel from "./VideoCarousel";
-import useHideFloatingButtons from "./useHideFloatingButtons";
+import useHideFloatingButtons from "../../shared/useHideFloatingButtons";
 
 export default function ProjectsSection() {
   const section = useRef(null);

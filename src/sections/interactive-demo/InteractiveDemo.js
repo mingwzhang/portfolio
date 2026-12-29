@@ -1,5 +1,6 @@
-// Interactive Demo section: the target mini-game and 2D/3D asset galleries.
+// Technical Demos section: the IK showcase, the target mini-game and 2D/3D asset galleries.
 import React, { useState } from "react";
+import IkShowcase from "./IkShowcase";
 import MiniGameBox from "./MiniGameBox";
 import AssetGallery2D from "./gallery/AssetGallery2D";
 import AssetGallery3D from "./gallery/AssetGallery3D";
@@ -15,9 +16,10 @@ export default function InteractiveDemo() {
       <SectionHeading
         kicker="04 / EXPLORE MORE"
         id="more-work-heading"
-        title={"Interactive Demo & Assets"}
-        intro="A playable React mini-game and examples of 2D and 3D development work."
+        title={"Technical Demos & Assets"}
+        intro="A motion capture and IK simulation, a playable React mini-game, and examples of 2D and 3D development work."
       />
+      <IkShowcase />
       <div className="portfolio-demo-panel">
         <div className="portfolio-demo-description">
           <span className="portfolio-kicker">BUILT INTO THIS WEBSITE</span>
