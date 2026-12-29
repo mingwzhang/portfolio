@@ -25,7 +25,7 @@
   text-align: left;
   color: #e2f0f2;
   text-shadow: 0 0 2px rgba(93, 223, 228, .12);
-  max-width: 1120px;
+  max-width: none;
 }
 
 .portfolio-app #about.container {
