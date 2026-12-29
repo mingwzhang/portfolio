@@ -40,7 +40,7 @@ It cannot read text inside pictures or videos. Look at those yourself.
 
 ## Contact form limits
 
-Set in `src/sections/contact/spamGuard.js`: length limits, a 10-second wait, and a
+Set in `src/sections/contact/spamGuard.js`: length limits, a 15-second wait, and a
 CAPTCHA after 2 messages in a day. These only slow down use of the website itself.
 They do not stop a program that calls EmailJS directly.
 
