@@ -84,14 +84,16 @@ function VideoCarousel() {
     if (!showAll || from === null || !picker?.animate || prefersReducedMotion()) return;
     sliding.current = true;
     picker.style.overflow = "hidden";
+    picker.style.gridAutoRows = "max-content"; // Rows are revealed, not squeezed.
     const finish = () => {
       picker.style.overflow = "";
+      picker.style.gridAutoRows = "";
       sliding.current = false;
     };
     slideHeight(picker, from, picker.offsetHeight).onfinish = finish;
   }, [showAll]);
 
-  const toggleShowAll = () => {
+  const toggleShowAll = (event) => {
     const picker = pickerRef.current;
     if (!picker || sliding.current) return;
     if (!showAll) {
@@ -103,26 +105,40 @@ function VideoCarousel() {
       setShowAll(false);
       return;
     }
-    // Measure the row height, then slide the grid up to it before switching layouts.
     const row = picker.parentElement;
-    const setExpanded = (expanded) => {
-      picker.classList.toggle("expanded", expanded);
-      row.classList.toggle("expanded", expanded);
-    };
+    const button = event.currentTarget;
     const from = picker.offsetHeight;
-    setExpanded(false);
+    const buttonTop = button.getBoundingClientRect().top;
+    // If the top of the grid is off screen, the row would end up off screen too.
+    const keepButtonStill = row.getBoundingClientRect().top < 0;
+
+    // Switch to the row first, then close the space, so nothing changes at the end.
+    picker.classList.remove("expanded");
+    row.classList.remove("expanded");
     const to = picker.offsetHeight;
-    setExpanded(true);
+    const tab = tabRefs.current[currentIndex];
+    picker.scrollLeft = tab.offsetLeft - (picker.clientWidth - tab.offsetWidth) / 2;
+    setShowAll(false);
+
     sliding.current = true;
     picker.style.overflow = "hidden";
-    const animation = slideHeight(picker, from, to, { fill: "forwards" });
-    animation.onfinish = () => {
-      setExpanded(false);
+    // Hold the buttons at their final height, so they do not stretch with the space.
+    const buttons = tabRefs.current.filter(Boolean);
+    const buttonHeight = `${tab.offsetHeight}px`;
+    buttons.forEach((element) => (element.style.height = buttonHeight));
+    slideHeight(picker, from, to).onfinish = () => {
       picker.style.overflow = "";
-      animation.cancel();
+      buttons.forEach((element) => (element.style.height = ""));
       sliding.current = false;
-      setShowAll(false);
     };
+    if (keepButtonStill) {
+      // Move the page with the closing space, so the pressed button stays put.
+      const follow = () => {
+        window.scrollBy({ top: button.getBoundingClientRect().top - buttonTop, behavior: "instant" });
+        if (sliding.current) requestAnimationFrame(follow);
+      };
+      follow();
+    }
   };
 
   // Touch screens scroll the row natively; this adds dragging with a mouse.
