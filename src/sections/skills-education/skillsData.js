@@ -3,8 +3,8 @@ export const skills = [
   {
     category: "Programming Languages",
     icons: [
-      { name: "Python", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" },
-      { name: "Java", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" },
+      { name: "Python", src: `${process.env.PUBLIC_URL}/img/skills/python.svg` },
+      { name: "Java", src: `${process.env.PUBLIC_URL}/img/skills/java.svg` },
       { name: "C#", class: "devicon-csharp-plain colored" },
       { name: "C++", class: "devicon-cplusplus-plain colored" },
       { name: "HTML5", class: "devicon-html5-plain colored" },
@@ -15,10 +15,10 @@ export const skills = [
   {
     category: "Game Engines",
     icons: [
-      { name: "Unity", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/unity/unity-original.svg" },
+      { name: "Unity", src: `${process.env.PUBLIC_URL}/img/skills/unity.svg` },
       { name: "Unreal Engine", class: "devicon-unrealengine-original colored" },
       { name: "Godot", class: "devicon-godot-plain colored" },
-      { name: "Ren'Py", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/renpy/renpy-original.svg" },
+      { name: "Ren'Py", src: `${process.env.PUBLIC_URL}/img/skills/renpy.svg` },
     ],
   },
   {
@@ -26,7 +26,7 @@ export const skills = [
     icons: [
       {
         name: "Blender",
-        src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/blender/blender-original.svg",
+        src: `${process.env.PUBLIC_URL}/img/skills/blender.svg`,
       },
       { name: "Photoshop", class: "devicon-photoshop-plain colored" },
       { name: "GIMP", class: "devicon-gimp-plain colored" },

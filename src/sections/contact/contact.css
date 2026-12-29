@@ -207,3 +207,9 @@ button[type="submit"]:hover {
     scroll-margin-top: 55px;
   }
 }
+
+.portfolio-app .contact-captcha {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+}

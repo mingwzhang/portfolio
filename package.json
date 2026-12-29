@@ -14,10 +14,12 @@
     "typewriter-effect": "~2.22.0"
   },
   "scripts": {
-    "predeploy": "npm run build",
+    "prepare": "node security/install-hooks.mjs",
+    "predeploy": "npm run build && node security/check.mjs",
     "deploy": "gh-pages -d build",
     "start": "react-scripts start",
-    "build": "react-scripts build",
+    "build": "react-scripts build && node security/add-csp.mjs",
+    "check-links": "node security/check-links.mjs",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
@@ -40,6 +42,8 @@
     ]
   },
   "devDependencies": {
-    "gh-pages": "^6.3.0"
+    "exifr": "^7.1.3",
+    "gh-pages": "^6.3.0",
+    "pdf-parse": "^1.1.4"
   }
 }
