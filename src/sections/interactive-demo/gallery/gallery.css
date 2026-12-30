@@ -115,6 +115,8 @@
 
 .portfolio-asset-feature {
   display: grid;
+  /* One cell the size of the frame, so large pictures shrink to fit inside it. */
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
   margin: 15px 18px 8px;
   padding: 8px;
@@ -253,7 +255,6 @@
 
 .portfolio-asset-dialog-named > .portfolio-asset-feature {
   flex: 1 0 0;
-  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   height: auto;
   min-height: 210px;
 }
