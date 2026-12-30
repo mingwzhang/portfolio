@@ -9,9 +9,10 @@ import { developerIDSettings as settings } from "./config/developerIDSettings";
 import useDeveloperIDAnimation from "./hooks/useDeveloperIDAnimation";
 
 // onClose(byKeyboard) closes without choosing a section.
-function DeveloperID({ open, layerRef, onClose, onNavigate, onResumeClick }) {
+function DeveloperID({ open, scrollRef, onClose, onNavigate, onResumeClick }) {
+  const layer = useRef(null);
   const card = useRef(null);
-  useDeveloperIDAnimation({ open, layerRef, cardRef: card, settings });
+  useDeveloperIDAnimation({ open, layerRef: layer, cardRef: card, scrollRef, settings });
 
   useLayoutEffect(() => {
     if (open) card.current.focus({ preventScroll: true, focusVisible: false });
@@ -37,7 +38,7 @@ function DeveloperID({ open, layerRef, onClose, onNavigate, onResumeClick }) {
         onClick={() => onClose(false)}
         aria-hidden="true"
       />
-      <div ref={layerRef} className="developer-id-layer" data-phase="closed" inert={!open}>
+      <div ref={layer} className="developer-id-layer" data-phase="closed" inert={!open}>
         <div
           ref={card}
           id="developer-id"
@@ -61,10 +62,12 @@ function DeveloperID({ open, layerRef, onClose, onNavigate, onResumeClick }) {
                   <FiX aria-hidden="true" size={20} />
                 </button>
               </header>
-              <Intro onNavigate={onNavigate} onResumeClick={onResumeClick} />
-              <footer className="developer-id-footer">
-                © {new Date().getFullYear()} Mingwei Zhang — Built with React.
-              </footer>
+              <div ref={scrollRef} className="developer-id-scroll">
+                <Intro onNavigate={onNavigate} onResumeClick={onResumeClick} />
+                <footer className="developer-id-footer">
+                  © {new Date().getFullYear()} Mingwei Zhang — Built with React.
+                </footer>
+              </div>
             </div>
           </div>
         </div>

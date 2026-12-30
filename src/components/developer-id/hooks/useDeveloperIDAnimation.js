@@ -14,7 +14,7 @@ const into = (target, card) => {
   return `translate(${x}px, ${y}px) scale(${Math.min(to.width / card.width, to.height / card.height)})`;
 };
 
-export default function useDeveloperIDAnimation({ open, layerRef, cardRef, settings }) {
+export default function useDeveloperIDAnimation({ open, layerRef, cardRef, scrollRef, settings }) {
   const running = useRef(null);
   const wasOpen = useRef(false);
 
@@ -33,7 +33,7 @@ export default function useDeveloperIDAnimation({ open, layerRef, cardRef, setti
       running.current.cancel();
       running.current = null;
     } else if (open) {
-      layer.scrollTop = 0;
+      scrollRef.current.scrollTop = 0;
     }
 
     if (!card.animate || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
@@ -65,7 +65,7 @@ export default function useDeveloperIDAnimation({ open, layerRef, cardRef, setti
       finished();
       animation.cancel();
     };
-  }, [open, layerRef, cardRef, settings]);
+  }, [open, layerRef, cardRef, scrollRef, settings]);
 
   // A new window size moves both ends of the movement, so go straight to the end.
   useEffect(() => {

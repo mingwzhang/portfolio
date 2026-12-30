@@ -99,12 +99,19 @@
   max-width: 615px;
 }
 
-.portfolio-app .portfolio-intro-copy .portfolio-intro-actions {
+.portfolio-app .portfolio-intro-actions {
   display: flex;
-  justify-content: flex-start;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.portfolio-app .portfolio-intro-buttons,
+.portfolio-app .portfolio-intro-links {
+  display: flex;
   align-items: center;
-  gap: 12px 20px;
   flex-wrap: wrap;
+  gap: 12px 20px;
 }
 
 .portfolio-app .portfolio-tech-panel {
@@ -275,8 +282,8 @@
     margin: 6px 0 10px;
   }
 
-  .portfolio-app .portfolio-intro-copy .portfolio-intro-actions {
-    row-gap: 6px;
+  .portfolio-app .portfolio-intro-actions {
+    gap: 6px;
   }
 
   .portfolio-app .portfolio-intro-actions .portfolio-action {
@@ -319,14 +326,25 @@
     font-size: clamp(17px, 5.6vw, 28px);
   }
 
-  .portfolio-app .portfolio-intro-copy .portfolio-intro-actions {
-    justify-content: center;
-    gap: 6px 10px;
+  .portfolio-app .portfolio-intro-actions {
+    align-self: stretch;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Side by side and the same height. Columns follow the text, so neither wraps alone. */
+  .portfolio-app .portfolio-intro-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    align-items: stretch;
+    width: 100%;
+    max-width: 420px;
+    gap: 8px;
   }
 
   .portfolio-app .portfolio-intro-actions .portfolio-action {
     min-height: 40px;
-    padding: 7px 10px;
+    padding: 7px 4px;
     font-size: 13px;
   }
 

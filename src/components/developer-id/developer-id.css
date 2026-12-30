@@ -36,9 +36,7 @@
   z-index: 900; /* under the menu */
   display: flex;
   flex-direction: column;
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  overflow: clip;
   padding: calc(var(--nav-height, 30px) + 14px) 14px 14px;
   pointer-events: none;
 }
@@ -54,8 +52,9 @@
 
 .developer-id {
   position: relative;
-  flex: 0 0 auto;
+  flex: 0 1 auto;
   width: min(var(--id-width), 100%);
+  min-height: 0;
   margin: auto;
   filter: drop-shadow(0 0 14px rgba(72, 232, 236, 0.32));
   pointer-events: auto;
@@ -63,6 +62,31 @@
 
 .developer-id-layer[data-phase="closing"] .developer-id {
   pointer-events: none;
+}
+
+/* On short screens the card stops at the window and scrolls inside, under its header. */
+.developer-id,
+.developer-id-frame,
+.developer-id-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.developer-id-frame,
+.developer-id-body {
+  min-height: 0;
+}
+
+.developer-id-scroll {
+  min-height: 0;
+  /* The margin and padding leave room for the portrait corners and focus outlines. */
+  margin: 0 -8px;
+  padding: 0 8px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(72, 232, 236, 0.45) transparent;
 }
 
 .developer-id:focus {
@@ -117,6 +141,7 @@
 }
 
 .developer-id-header {
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -204,9 +229,11 @@
   }
 }
 
-/* Small screens: the card uses the whole width, and the pause button gets out of its way. */
-@media (max-width: 768px), (max-height: 500px) {
-  .portfolio-app.developer-id-open .effects-toggle {
+/* Where the card reaches the pause button's corner (under 1280px wide, for the card's
+   880px), the button gets out of the way. "body" lets this outrank the control room's
+   rule that keeps the button visible next to project controls. */
+@media (max-width: 1279px) {
+  body .portfolio-app.control-room-mode.developer-id-open .effects-toggle {
     visibility: hidden;
   }
 }
@@ -216,8 +243,15 @@
     padding: calc(var(--nav-height, 30px) + 8px) 8px 8px;
   }
 
+  /* The scrolling content ends above the corner accents. */
   .developer-id-body {
-    padding: 8px 14px 10px;
+    padding: 8px 14px 20px;
+  }
+
+  .developer-id-body::before,
+  .developer-id-body::after {
+    width: 10px;
+    height: 10px;
   }
 }
 

@@ -36,29 +36,34 @@ export default function Intro({ onResumeClick, onNavigate }) {
           <p className="portfolio-intro-subtitle">
             Gameplay programming, interactive systems, and software development.
           </p>
+          {/* Two rows at every width: the buttons, then the links. */}
           <div className="portfolio-intro-actions">
-            <a className="portfolio-action portfolio-action-primary" href="#about" onClick={goTo("about")}>
-              Enter portfolio
-            </a>
-            <a className="portfolio-action" href="#projects" onClick={goTo("projects")}>
-              Explore projects
-            </a>
-            <button
-              type="button"
-              className="portfolio-intro-secondary-link portfolio-intro-resume-button"
-              onClick={onResumeClick}
-              aria-haspopup="dialog"
-            >
-              View Resume
-            </button>
-            <a
-              className="portfolio-intro-secondary-link"
-              href="https://github.com/mingwzhang"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              GitHub
-            </a>
+            <div className="portfolio-intro-buttons">
+              <a className="portfolio-action portfolio-action-primary" href="#about" onClick={goTo("about")}>
+                Enter portfolio
+              </a>
+              <a className="portfolio-action" href="#projects" onClick={goTo("projects")}>
+                Explore projects
+              </a>
+            </div>
+            <div className="portfolio-intro-links">
+              <button
+                type="button"
+                className="portfolio-intro-secondary-link portfolio-intro-resume-button"
+                onClick={onResumeClick}
+                aria-haspopup="dialog"
+              >
+                View Resume
+              </button>
+              <a
+                className="portfolio-intro-secondary-link"
+                href="https://github.com/mingwzhang"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub
+              </a>
+            </div>
           </div>
         </div>
       </div>

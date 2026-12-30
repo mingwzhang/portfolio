@@ -40,7 +40,7 @@ function App() {
   const { card, view, show, arrive, openCard, closeCard } = navigation;
   const introPlaying = useIntroSequence(playIntro, homeIndex, arrive, developerIDSettings);
   const cardOpen = card && !introPlaying;
-  const cardLayer = useRef(null);
+  const cardScroll = useRef(null);
   const [navHeight, setNavHeight] = useState(0);
   usePanelHistory(panels, view, show);
 
@@ -80,11 +80,11 @@ function App() {
       />
 
       <main>
-        <ControlRoom panels={panels} navigation={navigation} covered={card} overlayRef={cardLayer} />
+        <ControlRoom panels={panels} navigation={navigation} covered={card} overlayRef={cardScroll} />
       </main>
       <DeveloperID
         open={cardOpen}
-        layerRef={cardLayer}
+        scrollRef={cardScroll}
         onClose={dismissCard}
         onNavigate={show}
         onResumeClick={openResume}

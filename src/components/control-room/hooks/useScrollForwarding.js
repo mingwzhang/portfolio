@@ -10,7 +10,7 @@ import { dialogIsOpen } from "./useKeyboardNavigation";
 
 const OWN_KEYS = "input, textarea, select, video, [contenteditable='true'], [role='slider']";
 // Where looking for an inner scrolling area ends: the screens and the card are handled here.
-const OUTER = ".control-room-scroller, .developer-id-layer, body";
+const OUTER = ".control-room-scroller, .developer-id-scroll, body";
 
 // An area between the target and the screen that can still scroll that way by itself.
 const scrollsItself = (target, direction) => {

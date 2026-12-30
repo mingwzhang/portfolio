@@ -12,7 +12,7 @@ import useSwipeNavigation from "./hooks/useSwipeNavigation";
 import { panelTransform, ringTransform } from "./utils/panelGeometry";
 import { panelsInView, shortestSteps, wrapIndex } from "./utils/rotationMath";
 
-// "covered" is true while the Developer ID card lies over the room; "overlayRef" is its scrolling layer.
+// "covered" is true while the Developer ID card lies over the room; "overlayRef" is what scrolls in it.
 export default function ControlRoom({ panels, navigation, covered, overlayRef }) {
   const { position, index, activeId, sweep, duration, step, show, openCard } = navigation;
   const count = panels.length;
