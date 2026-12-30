@@ -3,15 +3,19 @@
 // A section that already fits, or is too long to fit, stays at full size.
 import { useLayoutEffect } from "react";
 
+// The height the section has, or will have once any typing has finished.
+function finalHeight(content) {
+  let height = content.offsetHeight;
+  content.querySelectorAll("[data-fit-full]").forEach((full) => {
+    height += full.firstElementChild.offsetHeight - full.previousElementSibling.offsetHeight;
+  });
+  return height;
+}
+
 function fittingScale(scroller, content, minimum) {
   const fits = (scale) => {
     content.style.zoom = scale;
-    let height = content.offsetHeight;
-    // Text still being typed: count the height it will end up with.
-    content.querySelectorAll("[data-fit-full]").forEach((full) => {
-      height += full.firstElementChild.offsetHeight - full.previousElementSibling.offsetHeight;
-    });
-    return height * scale <= scroller.clientHeight;
+    return finalHeight(content) * scale <= scroller.clientHeight;
   };
   if (fits(1) || !fits(minimum)) return 1;
   let low = minimum;
@@ -42,8 +46,12 @@ export default function useFitToPanel(contentRef, minimum) {
       const focused = document.activeElement;
       if (content.contains(focused) && focused.matches("input, textarea")) return;
       fittedSize = size;
+      content.style.removeProperty("--fit-spare");
       const scale = fittingScale(scroller, content, minimum);
       content.style.zoom = scale === 1 ? "" : scale;
+      // Half of the room left over, for a section that wants to sit in the middle.
+      const spare = Math.floor((scroller.clientHeight / scale - finalHeight(content)) / 2);
+      if (spare > 0) content.style.setProperty("--fit-spare", `${spare}px`);
     };
     const later = () => {
       cancelAnimationFrame(frame);
@@ -66,6 +74,7 @@ export default function useFitToPanel(contentRef, minimum) {
       content.removeEventListener("pointerdown", markUsed);
       content.removeEventListener("keydown", markUsed);
       content.style.zoom = "";
+      content.style.removeProperty("--fit-spare");
     };
   }, [contentRef, minimum]);
 }

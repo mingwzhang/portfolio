@@ -12,15 +12,20 @@ import ContactSection from "../../../sections/contact/ContactSection";
 // enabled:  false leaves the panel out
 // anchors:  other addresses that should open this panel (optional)
 // settings: visual settings for this panel only (optional, see controlRoomSettings.js)
+
+// Sections with a lot in them are shrunk only slightly; past that they scroll.
+const busy = { fitMinimum: 0.85 };
+
 const registry = [
   { id: "about", title: "About Me", component: AboutMe, enabled: true },
-  { id: "projects", title: "Featured Projects", component: ProjectsSection, enabled: true },
-  { id: "architecture", title: "Architecture", component: ArchitectureSection, enabled: true },
+  { id: "projects", title: "Featured Projects", component: ProjectsSection, enabled: true, settings: busy },
+  { id: "architecture", title: "Architecture", component: ArchitectureSection, enabled: true, settings: busy },
   {
     id: "skills-section",
     title: "Skills & Education",
     component: SkillsSection,
     enabled: true,
+    settings: busy,
     anchors: ["skills-education"],
   },
   {
@@ -28,6 +33,7 @@ const registry = [
     title: "Technical Demos & Assets",
     component: InteractiveDemo,
     enabled: true,
+    settings: busy,
     anchors: ["ik-showcase"],
   },
   { id: "contact", title: "Contact", component: ContactSection, enabled: true },

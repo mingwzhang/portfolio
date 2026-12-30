@@ -96,7 +96,7 @@ export default function ControlRoom({ panels, navigation, covered, overlayRef })
               <ControlRoomPanel
                 key={panel.id}
                 panel={panel}
-                fitMinimum={settings.fitMinimum}
+                fitMinimum={Math.max(settings.fitMinimum, panel.settings?.fitMinimum ?? 0)}
                 transform={panelTransform(i, geometry, isSide ? settings.sidePanelHeightScale : 1)}
                 isActive={isActive}
                 isLive={isActive && !covered}

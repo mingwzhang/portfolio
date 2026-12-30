@@ -61,6 +61,8 @@ if you remove one. The card itself is not a panel; see `../developer-id/README.m
 `hooks/useFitToPanel.js` draws a section smaller when that is enough to show all of it without
 scrolling. Nothing is rearranged. A section that already fits is left alone, and one that would need
 to be smaller than `fitMinimum` (in `controlRoomSettings.js`) stays at full size and scrolls.
+A panel can set a higher `fitMinimum` in `panelRegistry.js`; the busier sections use 0.85.
+On large monitors About Me uses `--fit-spare`, set by the same hook, to sit in the middle.
 
 The size is chosen from how the section first looks. Opening a card or switching a tab does not change
 it; a new window size does. Text that is still being typed can be counted in advance with

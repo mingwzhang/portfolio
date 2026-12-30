@@ -482,3 +482,20 @@ body.project-controls-visible .portfolio-app.control-room-mode :is(.effects-togg
     font-size: 17px;
   }
 }
+
+/*
+  Large monitors: About Me sits in the middle of its panel. It is placed by its
+  finished height, so it stays put and grows downward as the text types.
+  Its number stays in the panel's top left corner with the others.
+*/
+@media (min-width: 1600px) and (min-height: 900px) {
+  .portfolio-app .control-room .control-room-content > #about.container {
+    margin-top: calc(4px + var(--fit-spare, 0px));
+    padding-top: 18px !important;
+    padding-bottom: 18px !important;
+  }
+
+  .portfolio-app .control-room #about > .portfolio-kicker {
+    top: calc(12px - var(--fit-spare, 0px));
+  }
+}
