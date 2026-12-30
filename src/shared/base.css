@@ -174,7 +174,7 @@
 ) {
   font-family: var(--body-font) !important;
   font-size: var(--body-size) !important;
-  line-height: var(--body-leading, 1.45) !important;
+  line-height: 1.45 !important;
   letter-spacing: 0 !important;
   text-transform: none !important;
 }

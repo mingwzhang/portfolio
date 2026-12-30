@@ -1,18 +1,21 @@
 // One screen of the ring: its frame, its own scrolling area and the section inside.
 import React, { memo, useCallback, useEffect, useRef } from "react";
 import PanelActiveContext from "../../shared/PanelActiveContext";
+import useFitToPanel from "./hooks/useFitToPanel";
 
 // Sections are not re-rendered just because the ring turns.
-const PanelContent = memo(function PanelContent({ component: Section }) {
+const PanelContent = memo(function PanelContent({ component: Section, fitMinimum }) {
+  const content = useRef(null);
+  useFitToPanel(content, fitMinimum);
   return (
-    <div className="portfolio-main control-room-content">
+    <div ref={content} className="portfolio-main control-room-content">
       <Section />
     </div>
   );
 });
 
 // "isLive" is false for side panels, and for the front one while the card covers it.
-function ControlRoomPanel({ panel, transform, isActive, isLive, isShown, onSelect, onScroller }) {
+function ControlRoomPanel({ panel, fitMinimum, transform, isActive, isLive, isShown, onSelect, onScroller }) {
   const element = useRef(null);
   const scrollerRef = useCallback((node) => onScroller(panel.id, node), [onScroller, panel.id]);
 
@@ -49,7 +52,7 @@ function ControlRoomPanel({ panel, transform, isActive, isLive, isShown, onSelec
         tabIndex={isActive ? 0 : -1}
       >
         <PanelActiveContext.Provider value={isLive}>
-          <PanelContent component={panel.component} />
+          <PanelContent component={panel.component} fitMinimum={fitMinimum} />
         </PanelActiveContext.Provider>
       </div>
       {/* Covers a side panel, so clicking it turns to it without pressing anything inside. */}

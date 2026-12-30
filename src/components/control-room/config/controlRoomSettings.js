@@ -8,6 +8,10 @@ export const controlRoomSettings = {
   perspectivePercent: 75, // viewing distance, % of the window width; smaller = stronger 3D
   sidePanelHeightScale: 0.9, // height of the side panels compared with the middle one (0 to 1)
 
+  // Smallest a section may be drawn so that it fits its panel without scrolling.
+  // Sections that would need to be smaller scroll as usual. 1 = never shrink.
+  fitMinimum: 0.7,
+
   // Look (these may also be set per panel in panelRegistry.js)
   adjacentPanelOpacity: 0.8, // side panels, 0 to 1
   adjacentPanelBrightness: 0.72, // side panels, 0 to 1
@@ -48,7 +52,14 @@ export const controlRoomSettings = {
 
   // Changes for narrower windows. The first entry whose maxWidth (px) fits is used.
   breakpoints: [
-    { maxWidth: 640, panelWidthPercent: 94, panelGap: 8, sidePanelHeightScale: 0.95, panelHeightPercent: 100 },
+    {
+      maxWidth: 640,
+      panelWidthPercent: 94,
+      panelGap: 8,
+      sidePanelHeightScale: 0.95,
+      panelHeightPercent: 100,
+      fitMinimum: 0.77, // keeps form text at least 16px
+    },
     { maxWidth: 1100, panelWidthPercent: 82, panelGap: 36, panelHeightPercent: 96 },
   ],
 };

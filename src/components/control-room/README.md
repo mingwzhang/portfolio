@@ -58,15 +58,13 @@ if you remove one. The card itself is not a panel; see `../developer-id/README.m
 
 ## Fitting a section into a panel
 
-Each screen's scrolling area is a size container named `control-panel`, so a section can respond to the
-panel's real width and height instead of the window's:
+`hooks/useFitToPanel.js` draws a section smaller when that is enough to show all of it without
+scrolling. Nothing is rearranged. A section that already fits is left alone, and one that would need
+to be smaller than `fitMinimum` (in `controlRoomSettings.js`) stays at full size and scrolls.
 
-    @container control-panel (min-width: 660px) and (max-height: 850px) { ... }
-
-`100cqh` is the panel's height. These rules sit at the end of each section's own CSS file;
-the shared heading and spacing rules are under "Fitting the panel" in `control-room.css`.
-`--body-leading` sets paragraph line height and `--body-size` paragraph size, for all screens alike.
-Anything that does not fit still scrolls. Do not hide overflow to make it fit.
+The size is chosen from how the section first looks. Opening a card or switching a tab does not change
+it; a new window size does. Text that is still being typed can be counted in advance with
+`data-fit-full` (see `AboutMe.js`).
 
 Technical Demos & Assets shows one part at a time (`DemoTabs.js`). All three stay loaded, so the
 score, video choice and gallery are kept; the hidden ones are paused.

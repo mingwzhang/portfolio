@@ -395,89 +395,13 @@
   }
 }
 
-/* In a control room panel: each part sized to the panel's height. */
-@container control-panel (min-width: 660px) and (max-height: 850px) {
-  .portfolio-app .control-room #more-work .demo-tab {
-    min-height: 36px;
-    padding: 4px 8px;
-    font-size: 15px;
-  }
-
-  .portfolio-app .control-room #more-work .demo-group-body {
-    padding: 8px 10px;
-  }
-
-  .portfolio-app .control-room #more-work .portfolio-demo-panel {
-    gap: 18px;
-  }
-
-  .portfolio-app .control-room #more-work .portfolio-demo-game .mini-game-container {
-    height: clamp(200px, 100cqh - 190px, 350px);
-  }
-
-  .portfolio-app .control-room #more-work .portfolio-demo-description h3 {
-    margin: 4px 0 8px;
-  }
-
-  .portfolio-app .control-room #more-work .portfolio-asset-toggle {
-    min-height: 30px;
-    padding-top: 2px;
-    padding-bottom: 2px;
-  }
-
-  .portfolio-app .control-room #more-work .demo-group-art .demo-group-body {
-    padding-top: 4px;
-    padding-bottom: 4px;
-  }
-
-  .portfolio-app .control-room #more-work .portfolio-assets-grid {
-    gap: 12px;
-    margin-top: 4px;
-  }
-
-  .portfolio-app .control-room #more-work .portfolio-asset-panel {
-    padding: 6px;
-  }
-
-  .portfolio-app .control-room #more-work .portfolio-asset-panel h5 {
-    margin-bottom: 0;
-    padding-top: 0;
-    padding-bottom: 0;
-    font-size: 16px;
-  }
-
-  .portfolio-app .control-room #more-work .asset-list li {
-    width: 100%;
-    margin: 2px auto;
-    font-size: 14px;
-    line-height: 1.3;
-  }
-
-  .portfolio-app .control-room #more-work .asset-browser .asset-category-button {
-    min-height: 0;
-    padding: 1px 6px;
-  }
-
-  .portfolio-app .control-room #more-work .asset-browser .asset-category-preview {
-    width: 32px;
-    height: 32px;
-  }
+/* In the control room: a little more room for each gallery name, so no word is split. */
+.portfolio-app .control-room #more-work .asset-browser .asset-category-button {
+  gap: 8px;
+  padding-right: 8px;
+  padding-left: 8px;
 }
 
-@container control-panel (max-width: 659px) {
-  .portfolio-app .control-room #more-work .demo-group-body {
-    padding: 8px 6px;
-  }
-
-  .portfolio-app .control-room #more-work .portfolio-demo-panel {
-    gap: 8px;
-  }
-
-  .portfolio-app .control-room #more-work .portfolio-demo-description h3 {
-    margin: 2px 0 6px;
-  }
-
-  .portfolio-app .control-room #more-work .portfolio-demo-game .mini-game-container {
-    height: clamp(190px, 100cqh - 460px, 300px);
-  }
+.portfolio-app .control-room #more-work .asset-browser .asset-category-name {
+  letter-spacing: 0;
 }

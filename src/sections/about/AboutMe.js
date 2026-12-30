@@ -71,6 +71,18 @@ function AboutMe() {
           );
         })}
       </div>
+      {!finished && (
+        // The finished text, unseen and taking no room, so the panel can be sized for it from the start.
+        <div data-fit-full aria-hidden="true" style={{ height: 0, overflow: "hidden", visibility: "hidden" }}>
+          <div className="pixel-text portfolio-about-content">
+            {paragraphs.map(({ kind, text }) => (
+              <p key={kind} className={`about-${kind}`}>
+                {text}
+              </p>
+            ))}
+          </div>
+        </div>
+      )}
     </section>
   );
 }

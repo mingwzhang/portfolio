@@ -372,192 +372,32 @@
   padding-bottom: 4px;
 }
 
-/*
-  In a wide control room panel the categories flow side by side, each as wide as its
-  icons, and Education takes the space left after them.
-*/
-@container control-panel (min-width: 560px) {
-  .portfolio-app .control-room #skills-section .portfolio-section-heading {
-    margin-bottom: clamp(4px, 1.6cqh, 16px);
-  }
-
-  .portfolio-app .control-room #skills-section #skills-education.container {
-    margin: 0 !important;
-    padding: 0 6px !important;
-  }
-
-  .portfolio-app .control-room #skills-section #skills-education > .row {
-    align-items: stretch;
-  }
-
-  .portfolio-app .control-room #skills-section #skills-education > .row > .col-md-6:first-child,
-  .portfolio-app .control-room #skills-section #skills-education > .row > .col-md-6:first-child > .row {
-    display: contents;
-  }
-
-  .portfolio-app .control-room #skills-section #skills-education > .row > .col-md-6:first-child > h4 {
-    flex: 0 0 100%;
-  }
-
-  .portfolio-app .control-room #skills-section #skills-education .col-12 {
-    display: flex;
-    flex: 1 0 auto;
-    width: auto;
-    max-width: 100%;
-    padding: 0 2px;
-  }
-
-  .portfolio-app .control-room #skills-section #skills-education .col-12 > .card {
-    flex: 1;
-    min-width: 0;
-    margin: 2px 0 !important;
-    padding: 2px 3px !important;
-  }
-
-  /* A long title wraps inside the card instead of making the card wider. */
-  .portfolio-app .control-room #skills-section #skills-education h6 {
-    width: 0;
-    min-width: 100%;
-    font-size: 13px;
-    letter-spacing: 0;
-    line-height: 1.35;
-  }
-
-  .portfolio-app .control-room #skills-section #skills-education .skill-icon-row {
-    padding: 2px 1px 3px;
-  }
-
-  .portfolio-app .control-room #skills-section #skills-education .skill-icon-row > .icon-wrapper {
-    flex: 0 0 auto;
-    width: auto;
-    min-width: 54px;
-    gap: 2px;
-    margin: 1px !important;
-    padding: 4px 1px 2px;
-  }
-
-  .portfolio-app .control-room #skills-section #skills-education .icon-wrapper .icon-label {
-    font-size: 14px;
-    white-space: nowrap;
-  }
-
-  .portfolio-app .control-room #skills-section #skills-education .icon-wrapper :is(img, i) {
-    width: 28px;
-    height: 28px;
-    font-size: 28px;
-    line-height: 28px;
-  }
-
-  .portfolio-app .control-room #skills-section #skills-education .icon-wrapper .icon-label {
-    line-height: 1.1;
-  }
-
-  .portfolio-app .control-room #skills-section #skills-education h4 {
-    margin: 0;
-    padding: 0;
-    font-size: clamp(16px, 3.4cqh, 24px);
-    line-height: 1.5;
-  }
-
-  /* Education: logo beside the degree. */
-  .portfolio-app .control-room #skills-section #skills-education > .row > .col-md-6:last-child {
-    display: flex;
-    flex: 100 1 300px;
-    flex-flow: row wrap;
-    align-content: flex-start;
-    column-gap: 6px;
-    width: auto;
-    padding: 0 2px;
-  }
-
-  .portfolio-app .control-room #skills-section #skills-education > .row > .col-md-6:last-child > h4 {
-    flex: 0 0 100%;
-  }
-
-  .portfolio-app .control-room #skills-section #skills-education .col-md-6:last-child > .card {
-    flex: 1 1 340px;
-    justify-content: center;
-    margin: 2px 0 !important;
-    padding: 3px 6px !important;
-  }
-
-  .portfolio-app .control-room #skills-section #skills-education .col-md-6:last-child .card > div {
-    display: block !important;
-    text-align: left;
-    /* The box's own line height would otherwise space the short lines apart. */
-    font-size: 13px;
-    line-height: 1.4;
-  }
-
-  .portfolio-app .control-room #skills-section #skills-education .col-md-6:last-child .card img {
-    float: left;
-    width: 60px;
-    max-width: 22%;
-    margin: 2px 7px 0 0;
-  }
-
-  .portfolio-app .control-room #skills-section #skills-education .col-md-6:last-child .card p.pixel-text {
-    display: inline;
-    font-size: 13px;
-    letter-spacing: 0;
-    line-height: 1.4;
-  }
-
-  /* "Degree: subject" on one line of text, the graduation date on the next. */
-  .portfolio-app .control-room #skills-section #skills-education .col-md-6:last-child .card p.pixel-text:nth-of-type(2)::after {
-    content: "\A";
-    white-space: pre;
-  }
-
-  .portfolio-app .control-room #skills-section #skills-education .col-md-6:last-child .card p.pixel-text:nth-of-type(1)::after,
-  .portfolio-app .control-room #skills-section #skills-education .col-md-6:last-child .card p.pixel-text:nth-of-type(3)::after {
-    content: " ";
-    white-space: pre-wrap;
-  }
+/* In the control room: less space around the cards, so they fit a panel. */
+.portfolio-app .control-room #skills-section .portfolio-section-heading {
+  margin-bottom: 10px;
 }
 
-@container control-panel (max-width: 559px) {
-  .portfolio-app .control-room #skills-section #skills-education {
-    margin: 0 !important;
-    padding: 6px 4px !important;
-  }
+.portfolio-app .control-room #skills-section #skills-education {
+  margin-top: 0 !important;
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+}
 
-  .portfolio-app .control-room #skills-section #skills-education h4 {
-    margin: 0;
-    padding: 2px 0;
-  }
+.portfolio-app .control-room #skills-section #skills-education h4 {
+  margin-top: 0;
+  margin-bottom: 2px;
+}
 
-  .portfolio-app .control-room #skills-section #skills-education .card {
-    margin: 3px 0 !important;
-  }
+.portfolio-app .control-room #skills-section #skills-education .col-md-6 .card {
+  margin-top: 2px !important;
+  margin-bottom: 2px !important;
+  padding-top: 3px !important;
+  padding-bottom: 2px !important;
+}
 
-  .portfolio-app .control-room #skills-section #skills-education .skill-icon-row > .icon-wrapper {
-    flex-basis: 74px;
-    width: 74px;
-    min-width: 74px;
-    padding: 5px 1px 2px;
-  }
-
-  .portfolio-app .control-room #skills-section #skills-education .icon-wrapper .icon-label {
-    font-size: 14px;
-    letter-spacing: 0;
-  }
-
-  .portfolio-app .control-room #skills-section #skills-education .icon-wrapper :is(img, i) {
-    width: 30px;
-    height: 30px;
-    font-size: 30px;
-    line-height: 30px;
-  }
-
-  .portfolio-app .control-room #skills-section #skills-education .icon-wrapper-education {
-    max-width: 55%;
-    max-height: 56px;
-    object-fit: contain;
-    margin-bottom: 2px;
-  }
-
-  .portfolio-app .control-room #skills-section #skills-education .col-md-6:last-child .card p.pixel-text {
-    line-height: 1.5;
-  }
+.portfolio-app .control-room #skills-section #skills-education .skill-icon-row > .icon-wrapper {
+  margin-top: 1px !important;
+  margin-bottom: 1px !important;
+  padding-top: 3px;
+  padding-bottom: 2px;
 }
