@@ -443,14 +443,6 @@
 }
 
 /* In the control room: less space between the parts, so all four patterns fit a panel. */
-.portfolio-app .control-room #architecture .portfolio-section-heading {
-  margin-bottom: 12px;
-}
-
-.portfolio-app .control-room #architecture .portfolio-section-heading h2 {
-  margin: 4px 0 6px;
-}
-
 .portfolio-app .control-room #architecture .arch-introduction {
   margin-bottom: 10px;
   padding-top: 10px;

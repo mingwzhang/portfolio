@@ -51,6 +51,7 @@ function AboutMe() {
 
   return (
     <section id="about" className="container" aria-labelledby="portfolio-about-heading">
+      <span className="portfolio-kicker">00 / INTRODUCTION</span>
       <h2 id="portfolio-about-heading" className="mt-1 text-center pixel-text pixel-bold-title">
         About Me
       </h2>

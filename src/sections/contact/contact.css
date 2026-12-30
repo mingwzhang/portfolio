@@ -218,16 +218,7 @@ button[type="submit"]:hover {
 
 /* In the control room: the same form with less empty space, so it fits a panel. */
 .portfolio-app .control-room .control-room-content > #contact.portfolio-section {
-  padding-top: 4px;
   padding-bottom: 6px;
-}
-
-.portfolio-app .control-room #contact .portfolio-section-heading {
-  margin-bottom: 6px;
-}
-
-.portfolio-app .control-room #contact .portfolio-section-heading h2 {
-  margin: 0 0 4px;
 }
 
 .portfolio-app .control-room #contact .portfolio-contact-actions {

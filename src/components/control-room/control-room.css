@@ -375,3 +375,110 @@ body.project-controls-visible .portfolio-app.control-room-mode :is(.effects-togg
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 }
+
+/* Panel headings: the number in the top left corner, the title and its line close together. */
+.portfolio-app .control-room .control-room-content > :is(#about, .portfolio-section) {
+  position: relative;
+  padding-top: 6px;
+}
+
+.portfolio-app .control-room .control-room-content > #about.container {
+  padding-top: 6px !important;
+}
+
+.portfolio-app .control-room :is(#about, .portfolio-section-heading) > .portfolio-kicker {
+  position: absolute;
+  top: 6px;
+  left: 12px;
+  font-size: 13px !important;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.portfolio-app .control-room :is(#about, .portfolio-section) .portfolio-section-heading {
+  margin-bottom: 12px;
+  padding-top: 24px;
+}
+
+.portfolio-app .control-room #about > h2.pixel-bold-title {
+  margin: 24px 0 0 !important;
+}
+
+.portfolio-app .control-room #about > h2.pixel-bold-title,
+.portfolio-app .control-room :is(#about, .portfolio-section) .portfolio-section-heading h2 {
+  padding: 0;
+  font-size: clamp(20px, 1.45vw, 25px);
+  line-height: 1.45;
+  transform: none;
+}
+
+.portfolio-app .control-room :is(#about, .portfolio-section) .portfolio-section-heading h2 {
+  margin: 0 0 2px;
+}
+
+.portfolio-app .control-room :is(#about, .portfolio-section) .portfolio-section-heading p {
+  margin-top: 0;
+  line-height: 1.35 !important;
+}
+
+/*
+  Where the panel is wide enough, the title shares the top row with the number.
+  The width each one needs depends on how long its title is. The architecture
+  title is too long at any size, so it always sits below.
+*/
+@container control-panel (min-width: 600px) {
+  .portfolio-app .control-room #about > h2.pixel-bold-title {
+    margin-top: 0 !important;
+  }
+
+  .portfolio-app .control-room #about > .portfolio-kicker {
+    top: 12px;
+  }
+}
+
+@container control-panel (min-width: 570px) {
+  .portfolio-app .control-room #contact .portfolio-section-heading {
+    padding-top: 0;
+  }
+
+  .portfolio-app .control-room #contact .portfolio-section-heading > .portfolio-kicker {
+    top: 12px;
+  }
+}
+
+@container control-panel (min-width: 800px) {
+  .portfolio-app .control-room #projects .portfolio-section-heading {
+    padding-top: 0;
+  }
+
+  .portfolio-app .control-room #projects .portfolio-section-heading > .portfolio-kicker {
+    top: 12px;
+  }
+}
+
+@container control-panel (min-width: 905px) {
+  .portfolio-app .control-room #more-work .portfolio-section-heading {
+    padding-top: 0;
+  }
+
+  .portfolio-app .control-room #more-work .portfolio-section-heading > .portfolio-kicker {
+    top: 12px;
+  }
+}
+
+@container control-panel (min-width: 1000px) {
+  .portfolio-app .control-room #skills-section .portfolio-section-heading {
+    padding-top: 0;
+  }
+
+  .portfolio-app .control-room #skills-section .portfolio-section-heading > .portfolio-kicker {
+    top: 12px;
+  }
+}
+
+@container control-panel (max-width: 660px) {
+  .portfolio-app .control-room #about > h2.pixel-bold-title,
+  .portfolio-app .control-room :is(#about, .portfolio-section) .portfolio-section-heading h2 {
+    font-size: 17px;
+  }
+}

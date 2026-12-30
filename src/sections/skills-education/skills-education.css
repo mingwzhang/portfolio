@@ -373,10 +373,6 @@
 }
 
 /* In the control room: less space around the cards, so they fit a panel. */
-.portfolio-app .control-room #skills-section .portfolio-section-heading {
-  margin-bottom: 10px;
-}
-
 .portfolio-app .control-room #skills-section #skills-education {
   margin-top: 0 !important;
   padding-top: 8px !important;
