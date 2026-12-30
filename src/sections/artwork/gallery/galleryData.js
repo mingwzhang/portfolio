@@ -148,7 +148,7 @@ export const categories3D = {
     image3D("RingToss/VR_RingToss.webp", "Ring toss interaction using real-time physics and collision."),
   ],
   "Sea Slugs": [
-    image3D("SeaSnail/3D_SeaSnail_Model.png", "Finished sea slug model with texture and materials."),
+    image3D("SeaSnail/3D_SeaSnail_Model.png", "Modelling from a reference photo, with the UV layout."),
     image3D("SeaSnail/3D_SeaSnail_Outline.png", "Bone and symmetry layout used for rigging."),
     image3D("SeaSnail/3D_SeaSnail_Animation.webp", "Idle and motion animation tests of the slug rig."),
     image3D("SeaSnail/VR_Sea1.png", "Sensor UI showing sunlight and health values in the environment."),
