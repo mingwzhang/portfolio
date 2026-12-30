@@ -10,10 +10,10 @@ const LoadingScreen = ({ onFinish, leaving }) => {
   const [fontsReady, setFontsReady] = useState(false);
 
   useEffect(() => {
-    // Simulated progress fills the bar in about 0.4 s; it does not measure asset downloads.
+    // Simulated progress fills the bar in about 0.8 s; it does not measure asset downloads.
     const interval = setInterval(() => {
       setProgress((prev) => {
-        const next = prev + 4;
+        const next = prev + 2;
         if (next >= 100) {
           clearInterval(interval);
           return 100;
@@ -36,7 +36,7 @@ const LoadingScreen = ({ onFinish, leaving }) => {
   useEffect(() => {
     if (progress < 100 || !fontsReady) return undefined;
     // Show the completed state for a moment before entering the app.
-    const timeout = setTimeout(onFinish, 200);
+    const timeout = setTimeout(onFinish, 300);
     return () => clearTimeout(timeout);
   }, [progress, fontsReady, onFinish]);
 
