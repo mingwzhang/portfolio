@@ -1,11 +1,11 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { previews } from "./galleryData";
+import { categoryNotes, groupNotes, previews } from "./galleryData";
 import { usePanelActive } from "../../../shared/PanelActiveContext";
 
 /**
  * Shared 2D/3D gallery with keyboard navigation and image preloading.
- * Categories map names to arrays of { src, description } entries.
+ * Categories map names to arrays of { src, description, name?, group?, pixels? } entries.
  */
 export default function AssetGalleryViewer({ title, type, categories }) {
   const [activeCategory, setActiveCategory] = useState(null);
@@ -19,6 +19,8 @@ export default function AssetGalleryViewer({ title, type, categories }) {
   const dialogTitleId = `asset-viewer-${type}-title`;
   const images = useMemo(() => (activeCategory ? categories[activeCategory] || [] : []), [activeCategory, categories]);
   const selected = images[activeIndex];
+  const named = images.some((entry) => entry.name);
+  const groups = [...new Set(images.map((entry) => entry.group).filter(Boolean))];
 
   const openCategory = (category, event) => {
     imageRequestRef.current += 1;
@@ -95,7 +97,9 @@ export default function AssetGalleryViewer({ title, type, categories }) {
       }
       if (event.key !== "Tab") return;
 
-      const buttons = [...dialogRef.current.querySelectorAll("button:not([disabled])")];
+      const buttons = [...dialogRef.current.querySelectorAll("button:not([disabled])")].filter(
+        (button) => getComputedStyle(button).visibility !== "hidden",
+      );
       if (!buttons.length) return;
       const first = buttons[0];
       const last = buttons[buttons.length - 1];
@@ -154,7 +158,7 @@ export default function AssetGalleryViewer({ title, type, categories }) {
               aria-modal="true"
               aria-labelledby={dialogTitleId}
               aria-describedby={`asset-viewer-${type}-hint`}
-              className={`${type === "2d" ? "modal-2d" : "modal-3d"} portfolio-asset-dialog`}
+              className={`${type === "2d" ? "modal-2d" : "modal-3d"} portfolio-asset-dialog${named ? " portfolio-asset-dialog-named" : ""}`}
             >
               <header className="portfolio-asset-header">
                 <div>
@@ -176,11 +180,28 @@ export default function AssetGalleryViewer({ title, type, categories }) {
                 </button>
               </header>
 
-              <div className="portfolio-asset-feature">
+              {groups.length > 0 && (
+                <div className="portfolio-asset-groups" role="group" aria-label="Choose a boss">
+                  {groups.map((group) => (
+                    <button
+                      key={group}
+                      type="button"
+                      className={group === selected.group ? "selected" : ""}
+                      aria-pressed={group === selected.group}
+                      onClick={() => showImage(images.findIndex((entry) => entry.group === group))}
+                    >
+                      {group}
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              <div className={`portfolio-asset-feature${selected.pixels ? " portfolio-asset-feature-exact" : ""}`}>
                 <img
                   src={selected.src}
                   alt={selected.description}
-                  className={type === "2d" ? "portfolio-asset-illustration pixel-art" : "portfolio-asset-illustration"}
+                  className={`portfolio-asset-illustration${type === "2d" ? " pixel-art" : ""}${selected.pixels ? " portfolio-asset-exact" : ""}`}
+                  style={selected.pixels ? { "--art": `${selected.pixels}px` } : undefined}
                 />
               </div>
               <p className="portfolio-asset-caption">{selected.description}</p>
@@ -195,23 +216,43 @@ export default function AssetGalleryViewer({ title, type, categories }) {
                   ← Previous
                 </button>
                 <div className="portfolio-asset-pagination" aria-label="Select an image">
-                  {images.map((entry, index) => (
-                    <button
-                      key={`${entry.src}-${index}`}
-                      type="button"
-                      className={index === activeIndex ? "selected" : ""}
-                      aria-current={index === activeIndex ? "true" : undefined}
-                      aria-label={`Show example ${index + 1}: ${entry.description}`}
-                      onClick={() => showImage(index)}
-                    >
-                      {index + 1}
-                    </button>
+                  {/* One row of buttons per group, stacked so the height never changes. */}
+                  {(groups.length ? groups : [undefined]).map((group) => (
+                    <div key={group || "all"} className={group === selected.group ? "" : "inactive"}>
+                      {images.map(
+                        (entry, index) =>
+                          entry.group === group && (
+                            <button
+                              key={`${entry.src}-${index}`}
+                              type="button"
+                              className={index === activeIndex ? "selected" : ""}
+                              aria-current={index === activeIndex ? "true" : undefined}
+                              aria-label={`Show ${entry.name || `example ${index + 1}`}: ${entry.description}`}
+                              onClick={() => showImage(index)}
+                            >
+                              {entry.name || index + 1}
+                            </button>
+                          ),
+                      )}
+                    </div>
                   ))}
                 </div>
                 <button type="button" onClick={() => step(1)} disabled={images.length <= 1} aria-label="Next image">
                   Next →
                 </button>
               </div>
+              {categoryNotes[activeCategory] && (
+                <div className="portfolio-asset-notes">
+                  <div className="portfolio-asset-group-notes">
+                    {groups.map((group) => (
+                      <p key={group} className={group === selected.group ? "" : "inactive"}>
+                        <strong>{group}:</strong> {groupNotes[group]}
+                      </p>
+                    ))}
+                  </div>
+                  <p>{categoryNotes[activeCategory]}</p>
+                </div>
+              )}
               <p id={`asset-viewer-${type}-hint`} className="portfolio-asset-hint">
                 Use ← → to browse and Esc to close. You can also click outside this panel.
               </p>

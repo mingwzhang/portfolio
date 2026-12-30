@@ -405,3 +405,10 @@
 .portfolio-app .control-room #more-work .asset-browser .asset-category-name {
   letter-spacing: 0;
 }
+
+/* Phones and tablets: keep the gallery rows close to limit scrolling. */
+@media (max-width: 900px) {
+  .portfolio-app .control-room #more-work .asset-list li {
+    margin: 4px auto;
+  }
+}

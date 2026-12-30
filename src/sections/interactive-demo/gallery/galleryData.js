@@ -2,6 +2,18 @@
 
 const image2D = (path, description) => ({ src: `${process.env.PUBLIC_URL}/img/gallery/2D/${path}`, description });
 
+// An entry with a name shows it on its button; entries with a group are listed
+// under that group. "pixels" is the width of the art in its own pixels, so it
+// can be enlarged by whole steps and stay sharp.
+const animation = (name, path, description) => ({ ...image2D(path, description), name });
+const boss = (group, pixels) => (name, file, description) => ({
+  ...animation(name, `Boss/${group}/${group.toLowerCase()}_${file}.gif`, description),
+  group,
+  pixels,
+});
+const yeti = boss("Yeti", 80);
+const wyvern = boss("Wyvern", 200);
+
 export const categories2D = {
   "Character Sprites": [
     image2D(
@@ -15,6 +27,38 @@ export const categories2D = {
     image2D("Enemy/enemy_dark2.gif", "Gazer-type eyeball"),
     image2D("Enemy/enemy_pig.gif", "Charging boar"),
     image2D("Enemy/enemy_slime.gif", "Idle slime"),
+  ],
+  "Boss Animations": [
+    yeti("Idle", "idle", "Breathing idle stance"),
+    yeti("Walk", "walk", "Heavy walk cycle"),
+    yeti("Roar windup", "roar_windup", "Rise and forward lean into a roar"),
+    yeti("Roar", "roar", "Looping roar while leaning in"),
+    yeti("Slam windup", "slam_windup", "Crouch into raised arms as a warning before the slam"),
+    yeti("Slam hold", "slam_hold", "Arms held overhead while roaring, extending the warning"),
+    yeti("Ground slam", "ground_slam", "Overhead windup, two-arm slam and recovery"),
+    yeti("Claw swipe", "claw_swipe", "One-claw windup, sweeping strike and recovery"),
+    yeti("Double swipe", "double_swipe", "Two-claw windup, sweeping strike and recovery"),
+    wyvern("Side flight", "side_flight", "Wing flap cycle seen from the side"),
+    wyvern("Top flight", "top_flight", "Wing flap cycle seen from above"),
+    wyvern("Top roar", "top_roar", "Flight seen from above with the jaws opening"),
+    wyvern("View change", "view_change", "Flight turning from side view to top view and back"),
+    wyvern("Front roar", "front_roar", "Turn to face forward, followed by a shaking roar"),
+    wyvern("Tornado", "tornado", "Looping tornado form"),
+    wyvern("Tornado burst", "tornado_burst", "Tornado breaking into wind rings to reveal the wyvern"),
+  ],
+  "Character Animations": [
+    animation("Idle", "Animation/komachi_pose.gif", "Idle stance with subtle aura animation"),
+    animation("Run", "Animation/komachi_run.gif", "Running animation for movement or chasing"),
+    animation(
+      "Ground combo",
+      "Animation/komachi_attacklist_melee.gif",
+      "Ground melee combo animations with multiple possible transition paths",
+    ),
+    animation(
+      "Air combo",
+      "Animation/komachi_attacklist_aerial.gif",
+      "Mid-air combo animations with multiple possible transition orders",
+    ),
   ],
   "Props & Environments": [
     image2D("Props/Props.png", "Various props I drew for level decoration and hazards, each made as separate assets"),
@@ -30,18 +74,17 @@ export const categories2D = {
       "Example of the corrupted tile style in use, showing a more chaotic look",
     ),
   ],
-  "Complex Animations": [
-    image2D("Animation/komachi_pose.gif", "Idle stance with subtle aura animation"),
-    image2D("Animation/komachi_run.gif", "Running animation for movement or chasing"),
-    image2D(
-      "Animation/komachi_attacklist_melee.gif",
-      "Ground melee combo animations with multiple possible transition paths",
-    ),
-    image2D(
-      "Animation/komachi_attacklist_aerial.gif",
-      "Mid-air combo animations with multiple possible transition orders",
-    ),
-  ],
+};
+
+// Text shown in the viewer for a category, and for each group inside one.
+export const categoryNotes = {
+  "Boss Animations":
+    "I designed and animated two pixel-art bosses for a team game project, focusing on distinct movement patterns, attack anticipation, and visual feedback to help players recognize incoming attacks.",
+};
+export const groupNotes = {
+  Yeti: "A heavy melee boss featuring exaggerated windups, sweeping attacks, ground slams, and recovery animations.",
+  Wyvern:
+    "A flying boss featuring directional flight, changing perspectives, wing movement, and tornado transformation effects.",
 };
 
 // Small square previews for the category buttons, cut from the artwork above.
@@ -52,7 +95,8 @@ export const previews = {
   "Enemy Sprites": preview("enemy"),
   "Props & Environments": preview("props"),
   "Tilesets & Tilemaps": preview("tileset"),
-  "Complex Animations": preview("animation"),
+  "Boss Animations": preview("boss"),
+  "Character Animations": preview("animation"),
   "Marble Race (Modular)": preview("marble"),
   "Piano (Interaction)": preview("piano"),
   "Ring Toss (Physics & Interaction)": preview("ringtoss"),
