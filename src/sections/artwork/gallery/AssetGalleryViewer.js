@@ -6,7 +6,7 @@ import ArtworkCard from "./ArtworkCard";
 
 /**
  * Shared 2D/3D gallery: preview cards that open a viewer, with keyboard navigation and preloading.
- * Categories map names to arrays of { src, description, name?, group?, pixels? } entries.
+ * Categories map names to arrays of { src, description, name?, group?, pixels?, view? } entries.
  */
 export default function AssetGalleryViewer({ title, type, categories }) {
   const [activeCategory, setActiveCategory] = useState(null);
@@ -176,91 +176,113 @@ export default function AssetGalleryViewer({ title, type, categories }) {
                 </button>
               </header>
 
-              {groups.length > 0 && (
-                <div className="portfolio-asset-groups" role="group" aria-label="Choose a boss">
-                  {groups.map((group) => (
-                    <button
-                      key={group}
-                      type="button"
-                      className={group === selected.group ? "selected" : ""}
-                      aria-pressed={group === selected.group}
-                      onClick={() => showImage(images.findIndex((entry) => entry.group === group))}
-                    >
-                      {group}
-                    </button>
-                  ))}
-                </div>
-              )}
+              <div className="portfolio-asset-body">
+                <div className="portfolio-asset-main">
+                  {groups.length > 0 && (
+                    <div className="portfolio-asset-groups" role="group" aria-label="Choose a boss">
+                      {groups.map((group) => (
+                        <button
+                          key={group}
+                          type="button"
+                          className={group === selected.group ? "selected" : ""}
+                          aria-pressed={group === selected.group}
+                          onClick={() => showImage(images.findIndex((entry) => entry.group === group))}
+                        >
+                          {group}
+                        </button>
+                      ))}
+                    </div>
+                  )}
 
-              <div className={`portfolio-asset-feature${selected.pixels ? " portfolio-asset-feature-exact" : ""}`}>
-                <img
-                  src={selected.src}
-                  alt={selected.description}
-                  className={`portfolio-asset-illustration${type === "2d" ? " pixel-art" : ""}${selected.pixels ? " portfolio-asset-exact" : ""}`}
-                  style={selected.pixels ? { "--art": `${selected.pixels}px` } : undefined}
-                />
-              </div>
-              <p className="portfolio-asset-caption">{selected.description}</p>
-
-              <div className="portfolio-asset-controls" aria-label="Gallery navigation">
-                <button
-                  type="button"
-                  onClick={() => step(-1)}
-                  disabled={images.length <= 1}
-                  aria-label="Previous image"
-                >
-                  ← Previous
-                </button>
-                <div className="portfolio-asset-pagination" aria-label="Select an image">
-                  {/* One row of buttons per group, stacked so the height never changes. */}
-                  {(groups.length ? groups : [undefined]).map((group) => (
-                    <div key={group || "all"} className={group === selected.group ? "" : "inactive"}>
-                      {images.map(
-                        (entry, index) =>
-                          entry.group === group && (
-                            <button
-                              key={`${entry.src}-${index}`}
-                              type="button"
-                              className={index === activeIndex ? "selected" : ""}
-                              aria-current={index === activeIndex ? "true" : undefined}
-                              aria-label={`Show ${entry.name || `example ${index + 1}`}: ${entry.description}`}
-                              onClick={() => showImage(index)}
-                            >
-                              <img
-                                src={entry.thumb}
-                                alt=""
-                                width="64"
-                                height="48"
-                                onError={({ currentTarget }) => {
-                                  if (currentTarget.getAttribute("src") !== entry.src) currentTarget.src = entry.src;
-                                }}
-                              />
-                              {entry.name && <span>{entry.name}</span>}
-                            </button>
-                          ),
+                  <div className="portfolio-asset-feature">
+                    <div className="portfolio-asset-frame">
+                      {selected.view ? (
+                        <div
+                          className="portfolio-asset-view"
+                          style={{
+                            "--canvas": selected.pixels,
+                            "--x": selected.view[0],
+                            "--y": selected.view[1],
+                            "--w": selected.view[2],
+                            "--h": selected.view[3],
+                          }}
+                        >
+                          <img src={selected.src} alt={selected.description} className="portfolio-asset-illustration pixel-art" />
+                        </div>
+                      ) : (
+                        <img
+                          src={selected.src}
+                          alt={selected.description}
+                          className={`portfolio-asset-illustration${type === "2d" ? " pixel-art" : ""}${selected.pixels ? " portfolio-asset-exact" : ""}`}
+                          style={selected.pixels ? { "--art": `${selected.pixels}px` } : undefined}
+                        />
                       )}
                     </div>
-                  ))}
-                </div>
-                <button type="button" onClick={() => step(1)} disabled={images.length <= 1} aria-label="Next image">
-                  Next →
-                </button>
-              </div>
-              {categoryNotes[activeCategory] && (
-                <div className="portfolio-asset-notes">
-                  <div className="portfolio-asset-group-notes">
-                    {groups.map((group) => (
-                      <p key={group} className={group === selected.group ? "" : "inactive"}>
-                        <strong>{group}:</strong> {groupNotes[group]}
-                      </p>
-                    ))}
                   </div>
-                  <p>{categoryNotes[activeCategory]}</p>
+                  <p className="portfolio-asset-caption">{selected.description}</p>
+
+                  <div className="portfolio-asset-controls" aria-label="Gallery navigation">
+                    <button
+                      type="button"
+                      onClick={() => step(-1)}
+                      disabled={images.length <= 1}
+                      aria-label="Previous image"
+                    >
+                      ← Previous
+                    </button>
+                    <div className="portfolio-asset-pagination" aria-label="Select an image">
+                      {/* One row of buttons per group, stacked so the height never changes. */}
+                      {(groups.length ? groups : [undefined]).map((group) => (
+                        <div key={group || "all"} className={group === selected.group ? "" : "inactive"}>
+                          {images.map(
+                            (entry, index) =>
+                              entry.group === group && (
+                                <button
+                                  key={`${entry.src}-${index}`}
+                                  type="button"
+                                  className={index === activeIndex ? "selected" : ""}
+                                  aria-current={index === activeIndex ? "true" : undefined}
+                                  aria-label={`Show ${entry.name || `example ${index + 1}`}: ${entry.description}`}
+                                  onClick={() => showImage(index)}
+                                >
+                                  <img
+                                    src={entry.thumb}
+                                    alt=""
+                                    width="64"
+                                    height="48"
+                                    onError={({ currentTarget }) => {
+                                      if (currentTarget.getAttribute("src") !== entry.src) currentTarget.src = entry.src;
+                                    }}
+                                  />
+                                  {entry.name && <span>{entry.name}</span>}
+                                </button>
+                              ),
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                    <button type="button" onClick={() => step(1)} disabled={images.length <= 1} aria-label="Next image">
+                      Next →
+                    </button>
+                  </div>
                 </div>
-              )}
-              <p id={`asset-viewer-${type}-hint`} className="portfolio-asset-hint">
-                Use ← → to browse and Esc to close. You can also click outside this panel.
-              </p>
+
+                {categoryNotes[activeCategory] && (
+                  <div className="portfolio-asset-notes">
+                    <div className="portfolio-asset-group-notes">
+                      {groups.map((group) => (
+                        <p key={group} className={group === selected.group ? "" : "inactive"}>
+                          <strong>{group}:</strong> {groupNotes[group]}
+                        </p>
+                      ))}
+                    </div>
+                    <p>{categoryNotes[activeCategory]}</p>
+                  </div>
+                )}
+                <p id={`asset-viewer-${type}-hint`} className="portfolio-asset-hint">
+                  Use ← → to browse and Esc to close. You can also click outside this panel.
+                </p>
+              </div>
             </div>
           </div>,
           document.body,

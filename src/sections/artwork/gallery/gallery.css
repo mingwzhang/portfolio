@@ -114,18 +114,28 @@
 }
 
 .portfolio-asset-feature {
-  display: grid;
-  /* One cell the size of the frame, so large pictures shrink to fit inside it. */
-  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-  place-items: center;
+  position: relative;
   margin: 15px 18px 8px;
-  padding: 8px;
   background: rgba(0,0,0,.55);
   border: 1px solid rgba(66, 214, 212, .22);
   border-radius: 6px;
   height: clamp(260px, 49vh, 480px);
   min-height: 0;
   overflow: hidden;
+}
+
+/*
+  The space inside the frame. It is positioned so that it always has a known size,
+  which the pictures below are measured against.
+*/
+.portfolio-asset-frame {
+  position: absolute;
+  inset: 8px;
+  display: grid;
+  /* One cell the size of the frame, so large pictures shrink to fit inside it. */
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  container-type: size;
 }
 
 .portfolio-asset-illustration.pixel-art {
@@ -232,12 +242,12 @@
 
 @media (max-width: 640px) {
   .portfolio-asset-pagination button img {
-    width: 56px;
-    height: 42px;
+    width: 50px;
+    height: 38px;
   }
 
   .portfolio-asset-dialog-named .portfolio-asset-pagination button {
-    width: 64px;
+    width: 58px;
     font-size: 14px;
   }
 
@@ -260,7 +270,6 @@
   }
 
   .portfolio-asset-dialog .portfolio-asset-feature {
-    height: clamp(180px, 43vh, 340px);
     margin: 10px 10px 6px;
   }
 }
@@ -279,11 +288,13 @@
   max-height: none;
 }
 
-.portfolio-asset-dialog-named > * {
+.portfolio-asset-header,
+.portfolio-asset-main > *,
+.portfolio-asset-body > * {
   flex-shrink: 0;
 }
 
-.portfolio-asset-dialog-named > .portfolio-asset-feature {
+.portfolio-asset-dialog-named .portfolio-asset-feature {
   flex: 1 0 0;
   height: auto;
   min-height: 210px;
@@ -348,10 +359,6 @@
   Small pixel art is enlarged by whole steps of its own pixels, so every pixel
   stays the same size. Browsers without round() show it as before.
 */
-.portfolio-asset-feature-exact {
-  container-type: size;
-}
-
 .portfolio-asset-dialog .portfolio-asset-illustration.portfolio-asset-exact {
   --step: var(--art);
   width: max(var(--step), round(down, min(100cqw, 100cqh), var(--step)));
@@ -380,34 +387,34 @@
   }
 
   .portfolio-asset-dialog-named > .portfolio-asset-header,
-  .portfolio-asset-dialog-named > .portfolio-asset-hint {
+  .portfolio-asset-dialog-named .portfolio-asset-hint {
     grid-column: 1 / -1;
   }
 
-  .portfolio-asset-dialog-named > .portfolio-asset-feature {
+  .portfolio-asset-dialog-named .portfolio-asset-feature {
     grid-area: 2 / 1 / 6 / 2;
     min-height: 0;
     margin: 12px 0 0 18px;
   }
 
-  .portfolio-asset-dialog-named > .portfolio-asset-groups {
+  .portfolio-asset-dialog-named .portfolio-asset-groups {
     grid-area: 2 / 2;
   }
 
-  .portfolio-asset-dialog-named > .portfolio-asset-caption {
+  .portfolio-asset-dialog-named .portfolio-asset-caption {
     grid-area: 3 / 2;
     min-height: 2.7em;
   }
 
-  .portfolio-asset-dialog-named > .portfolio-asset-controls {
+  .portfolio-asset-dialog-named .portfolio-asset-controls {
     grid-area: 4 / 2;
   }
 
-  .portfolio-asset-dialog-named > .portfolio-asset-notes {
+  .portfolio-asset-dialog-named .portfolio-asset-notes {
     grid-area: 5 / 2;
   }
 
-  .portfolio-asset-dialog-named > .portfolio-asset-hint {
+  .portfolio-asset-dialog-named .portfolio-asset-hint {
     grid-row: 6;
     margin-top: 10px;
   }
@@ -438,10 +445,6 @@
 }
 
 @media (max-width: 640px) {
-  .portfolio-asset-dialog-named > .portfolio-asset-feature {
-    min-height: min(86vw, 340px);
-  }
-
   .portfolio-asset-dialog-named .portfolio-asset-caption {
     min-height: 2.7em;
   }
@@ -452,5 +455,118 @@
 
   .portfolio-asset-notes {
     margin: 10px 12px 0;
+  }
+}
+
+/*
+  Character art with a wide empty margin: only the part it moves in is shown.
+  On wider screens it is enlarged by whole steps of its own pixels.
+*/
+.portfolio-asset-view {
+  --k: min(calc(100cqw / var(--w)), calc(100cqh / var(--h)));
+  position: relative;
+  overflow: hidden;
+  width: calc(var(--w) * var(--k));
+  height: calc(var(--h) * var(--k));
+}
+
+@media (min-width: 641px) and (min-height: 600px) {
+  @supports (width: round(down, 5px, 2px)) {
+    .portfolio-asset-view {
+      --k: round(down, min(100cqw / var(--w), 100cqh / var(--h)), 1px);
+    }
+  }
+}
+
+.portfolio-asset-dialog .portfolio-asset-view > .portfolio-asset-illustration {
+  position: absolute;
+  top: calc(var(--y) * var(--k) * -1);
+  left: calc(var(--x) * var(--k) * -1);
+  width: calc(var(--canvas) * var(--k));
+  max-width: none;
+  max-height: none;
+}
+
+/* These two only matter on phones; elsewhere their contents sit in the dialog itself. */
+.portfolio-asset-body,
+.portfolio-asset-main {
+  display: contents;
+}
+
+/*
+  Phones: the title stays put, the picture takes whatever height the buttons leave,
+  and only the text under them needs scrolling to.
+*/
+@media (max-width: 640px) {
+  .portfolio-asset-dialog {
+    display: flex;
+    flex-direction: column;
+    height: min(94vh, 880px);
+    height: min(94dvh, 880px);
+    max-height: none;
+    overflow: hidden;
+    padding-bottom: 0;
+  }
+
+  .portfolio-asset-body {
+    display: block;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: 14px;
+  }
+
+  .portfolio-asset-main {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+  }
+
+  .portfolio-asset-dialog .portfolio-asset-main > .portfolio-asset-feature {
+    flex: 1 1 0;
+    height: auto;
+    min-height: 150px;
+  }
+
+  .portfolio-asset-main > .portfolio-asset-controls {
+    padding-bottom: 8px;
+  }
+
+  /* With no extra text to scroll to, the hint stays on screen with the rest. */
+  .portfolio-asset-body:not(:has(> .portfolio-asset-notes)) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .portfolio-asset-body:not(:has(> .portfolio-asset-notes)) > .portfolio-asset-main {
+    flex: 1 0 auto;
+    min-height: 0;
+  }
+}
+
+/*
+  Short phones: the buttons show only their pictures, which leaves the artwork room.
+  The names are still read out, and the caption describes the one selected.
+*/
+@media (max-width: 640px) and (max-height: 760px) {
+  .portfolio-asset-dialog .portfolio-asset-pagination button {
+    position: relative;
+  }
+
+  .portfolio-asset-dialog .portfolio-asset-pagination button span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* Very short phones: keep the artwork a readable size, even if the buttons then need scrolling to. */
+@media (max-width: 640px) and (max-height: 620px) {
+  .portfolio-asset-dialog .portfolio-asset-main > .portfolio-asset-feature {
+    min-height: 220px;
   }
 }

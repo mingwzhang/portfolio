@@ -21,17 +21,27 @@ const boss = (group, pixels) => (name, file, description) => ({
   pixels,
 });
 const yeti = boss("Yeti", 80);
+
+// The character's frames are 128 of its own pixels square, mostly empty. "view" is
+// the part to show: [left, top, width, height]. Idle, run and the ground combo share
+// one, so the character stays the same size between them.
+const close = [9, 2, 113, 91];
+const komachi = (name, file, description, view = close) => ({
+  ...animation(name, `Animation/${file}.gif`, description),
+  pixels: 128,
+  view,
+});
 const wyvern = boss("Wyvern", 200);
 
 export const categories2D = {
   "Boss Animations": [
+    yeti("Ground slam", "ground_slam", "Overhead windup, two-arm slam and recovery"),
     yeti("Idle", "idle", "Breathing idle stance"),
     yeti("Walk", "walk", "Heavy walk cycle"),
     yeti("Roar windup", "roar_windup", "Rise and forward lean into a roar"),
     yeti("Roar", "roar", "Looping roar while leaning in"),
     yeti("Slam windup", "slam_windup", "Crouch into raised arms as a warning before the slam"),
     yeti("Slam hold", "slam_hold", "Arms held overhead while roaring, extending the warning"),
-    yeti("Ground slam", "ground_slam", "Overhead windup, two-arm slam and recovery"),
     yeti("Claw swipe", "claw_swipe", "One-claw windup, sweeping strike and recovery"),
     yeti("Double swipe", "double_swipe", "Two-claw windup, sweeping strike and recovery"),
     wyvern("Side flight", "side_flight", "Wing flap cycle seen from the side"),
@@ -44,17 +54,18 @@ export const categories2D = {
   ],
   // One set for each character, so the same one never shows up on two cards.
   "Character Animations": [
-    animation("Idle", "Animation/komachi_pose.gif", "Idle stance with subtle aura animation"),
-    animation("Run", "Animation/komachi_run.gif", "Running animation for movement or chasing"),
-    animation(
+    komachi("Idle", "komachi_pose", "Idle stance with subtle aura animation"),
+    komachi("Run", "komachi_run", "Running animation for movement or chasing"),
+    komachi(
       "Ground combo",
-      "Animation/komachi_attacklist_melee.gif",
+      "komachi_attacklist_melee",
       "Ground melee combo animations with multiple possible transition paths",
     ),
-    animation(
+    komachi(
       "Air combo",
-      "Animation/komachi_attacklist_aerial.gif",
+      "komachi_attacklist_aerial",
       "Mid-air combo animations with multiple possible transition orders",
+      [0, 0, 128, 128],
     ),
   ],
   "Player Sprites": [
