@@ -215,3 +215,97 @@ button[type="submit"]:hover {
   justify-content: center;
   margin-bottom: 1rem;
 }
+
+/* In a wide control room panel: two columns, sized to fit without scrolling. */
+@container control-panel (min-width: 660px) {
+  .portfolio-app .control-room #contact .portfolio-contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    gap: 16px;
+  }
+
+  .portfolio-app .control-room #contact .portfolio-section-heading {
+    margin-bottom: 14px;
+  }
+
+  .portfolio-app .control-room #contact .contact-form {
+    width: 100%;
+    margin: 0;
+    padding: clamp(8px, 2cqh, 20px) 16px;
+  }
+
+  .portfolio-app .control-room #contact .contact-form > div {
+    margin-bottom: clamp(6px, 1.6cqh, 12px) !important;
+  }
+
+  .portfolio-app .control-room #contact .contact-textarea {
+    height: clamp(84px, 100cqh - 350px, 175px);
+    min-height: 84px;
+  }
+
+  .portfolio-app .control-room #contact .send-button-container {
+    min-height: 0;
+    height: auto;
+    margin: 0;
+  }
+
+  .portfolio-app .control-room #contact .contact-button {
+    margin-bottom: 4px;
+  }
+
+  .portfolio-app .control-room #contact .contact-fallback {
+    margin: 0;
+  }
+
+  .portfolio-app .control-room #contact .contact-fallback p {
+    margin: 0;
+  }
+}
+
+@container control-panel (max-width: 659px) {
+  .portfolio-app .control-room #contact .portfolio-section-heading {
+    margin-bottom: 8px;
+  }
+
+  .portfolio-app .control-room #contact .portfolio-contact-actions {
+    margin-bottom: 5px;
+  }
+
+  .portfolio-app .control-room #contact .contact-fallback p {
+    line-height: 1.2 !important;
+  }
+
+  .portfolio-app .control-room #contact .contact-form {
+    margin-top: 0;
+    padding: 10px;
+  }
+
+  .portfolio-app .control-room #contact .contact-title {
+    margin: 0 0 4px;
+    padding: 0;
+  }
+
+  .portfolio-app .control-room #contact .contact-form > div {
+    margin-bottom: 8px !important;
+  }
+
+  .portfolio-app .control-room #contact .contact-textarea {
+    height: 88px;
+    min-height: 88px;
+  }
+
+  .portfolio-app .control-room #contact .send-button-container {
+    min-height: 0;
+    height: auto;
+    margin: 0;
+  }
+
+  .portfolio-app .control-room #contact .contact-fallback {
+    margin: 0;
+  }
+
+  .portfolio-app .control-room #contact .contact-fallback p {
+    margin: 0;
+  }
+}

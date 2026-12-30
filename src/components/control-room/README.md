@@ -56,6 +56,21 @@ Menu buttons, dots, angles, addresses (`#id`) and arrows follow the registry.
 Links in the Developer ID card point to `about`, `projects` and `skills-section`; change `sections/intro/Intro.js`
 if you remove one. The card itself is not a panel; see `../developer-id/README.md`.
 
+## Fitting a section into a panel
+
+Each screen's scrolling area is a size container named `control-panel`, so a section can respond to the
+panel's real width and height instead of the window's:
+
+    @container control-panel (min-width: 660px) and (max-height: 850px) { ... }
+
+`100cqh` is the panel's height. These rules sit at the end of each section's own CSS file;
+the shared heading and spacing rules are under "Fitting the panel" in `control-room.css`.
+`--body-leading` sets paragraph line height and `--body-size` paragraph size, for all screens alike.
+Anything that does not fit still scrolls. Do not hide overflow to make it fit.
+
+Technical Demos & Assets shows one part at a time (`DemoTabs.js`). All three stay loaded, so the
+score, video choice and gallery are kept; the hidden ones are paused.
+
 ## A section with timers or video
 
 `usePanelActive()` (in `src/shared/PanelActiveContext.js`) is `false` while the panel is not in front,

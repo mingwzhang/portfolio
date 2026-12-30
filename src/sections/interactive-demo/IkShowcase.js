@@ -87,9 +87,9 @@ export default function IkShowcase() {
               <p>{project.contribution}</p>
             </div>
           </div>
+          <footer className="ik-credits">Asset credits: {project.credits}</footer>
         </article>
       </div>
-      <p className="ik-credits">Asset credits: {project.credits}</p>
     </div>
   );
 }

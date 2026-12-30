@@ -1,6 +1,7 @@
 // Technical Demos section: the IK showcase, the target mini-game and 2D/3D asset galleries.
 import React, { useState } from "react";
 import DemoGroup from "./DemoGroup";
+import DemoTabs from "./DemoTabs";
 import IkShowcase from "./IkShowcase";
 import MiniGameBox from "./MiniGameBox";
 import AssetGallery2D from "./gallery/AssetGallery2D";
@@ -8,7 +9,14 @@ import AssetGallery3D from "./gallery/AssetGallery3D";
 import SlideReveal from "../../shared/SlideReveal";
 import SectionHeading from "../../shared/SectionHeading";
 
+const tabs = [
+  { kind: "tech", title: "Technical Demo" },
+  { kind: "game", title: "Mini-Game" },
+  { kind: "art", title: "My Artwork" },
+];
+
 export default function InteractiveDemo() {
+  const [tab, setTab] = useState("tech");
   // Starts closed on phones, to keep the page shorter.
   const [showAssets, setShowAssets] = useState(() => !window.matchMedia?.("(max-width: 768px)").matches);
 
@@ -20,10 +28,11 @@ export default function InteractiveDemo() {
         title={"Technical Demos & Assets"}
         intro="My graduate project, a mini-game you can play, and my 2D and 3D artwork."
       />
-      <DemoGroup kind="tech" title="Technical Demo">
+      <DemoTabs tabs={tabs} selected={tab} onSelect={setTab} />
+      <DemoGroup kind="tech" selected={tab === "tech"}>
         <IkShowcase />
       </DemoGroup>
-      <DemoGroup kind="game" title="Mini-Game" note="Just for fun. Play it right here on the site.">
+      <DemoGroup kind="game" selected={tab === "game"} note="Just for fun. Play it right here on the site.">
         <div className="portfolio-demo-panel">
           <div className="portfolio-demo-description">
             <h3 className="pixel-text">Hit the Target!</h3>
@@ -34,7 +43,7 @@ export default function InteractiveDemo() {
           </div>
         </div>
       </DemoGroup>
-      <DemoGroup kind="art" title="My Artwork">
+      <DemoGroup kind="art" selected={tab === "art"}>
         <button
           type="button"
           className="portfolio-action portfolio-asset-toggle"

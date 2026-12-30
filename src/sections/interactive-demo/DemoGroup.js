@@ -1,16 +1,30 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
+import PanelActiveContext, { usePanelActive } from "../../shared/PanelActiveContext";
 
-// A framed panel with a title bar, so visitors can tell the parts of this section apart.
-export default function DemoGroup({ kind, title, note, children }) {
+// One part of the section, shown when its tab is chosen. It stays in the page while
+// hidden, so a score, a video position or an open gallery is kept. Hidden parts
+// rest: videos pause, and timers that use usePanelActive() stop.
+export default function DemoGroup({ kind, selected, note, children }) {
+  const panelActive = usePanelActive();
+  const element = useRef(null);
+
+  useEffect(() => {
+    if (!selected) element.current.querySelectorAll("video").forEach((video) => video.pause());
+  }, [selected]);
+
   return (
-    <div className={`demo-group demo-group-${kind}`} role="group" aria-labelledby={`demo-group-${kind}`}>
-      <div className="demo-group-header">
-        <span className="demo-group-title" id={`demo-group-${kind}`}>
-          {title}
-        </span>
-        {note && <p>{note}</p>}
+    <div
+      ref={element}
+      id={`demo-panel-${kind}`}
+      className={`demo-group demo-group-${kind}`}
+      role="tabpanel"
+      aria-labelledby={`demo-tab-${kind}`}
+      hidden={!selected}
+    >
+      {note && <p className="demo-group-note">{note}</p>}
+      <div className="demo-group-body">
+        <PanelActiveContext.Provider value={panelActive && selected}>{children}</PanelActiveContext.Provider>
       </div>
-      <div className="demo-group-body">{children}</div>
     </div>
   );
 }
