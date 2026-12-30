@@ -135,6 +135,11 @@
   padding: 4px 2px 7px;
 }
 
+.portfolio-app #skills-education .skill-icon-row:focus-visible {
+  outline: 2px solid #ffee8d;
+  outline-offset: -2px;
+}
+
 /* Auto margins center a short row. A row that overflows starts at the left, so every icon stays reachable. */
 .portfolio-app #skills-education .skill-icon-row > .icon-wrapper:first-child {
   margin-left: auto !important;

@@ -65,7 +65,8 @@ const NavBar = ({ items, activeId, cardOpen, onNavigate, onNameClick, onHeightCh
   return (
     <nav ref={navRef} className={`nav-bar ${navHidden ? "hidden" : ""}`} aria-label="Main navigation">
       <div className="nav-container nav-layout">
-        <div className="nav-content" id="portfolio-navigation">
+        {/* Folded away, the menu is off screen, so the keyboard skips it too. */}
+        <div className="nav-content" id="portfolio-navigation" inert={navHidden}>
           <div className="nav-upper">
             <div className="nav-left">
               {/* Opens and closes the Developer ID card. */}

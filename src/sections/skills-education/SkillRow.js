@@ -30,7 +30,13 @@ function SkillRow({ label, children }) {
           ‹
         </button>
       )}
-      <div ref={row} className="skill-icon-row" onScroll={update}>
+      {/* A row with more to show can take focus, so the arrow keys scroll it. */}
+      <div
+        ref={row}
+        className="skill-icon-row"
+        onScroll={update}
+        {...(more.left || more.right ? { tabIndex: 0, role: "group", "aria-label": label } : null)}
+      >
         {children}
       </div>
       {more.right && (

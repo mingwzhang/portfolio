@@ -19,7 +19,9 @@ export default function usePanelGeometry(stageRef, count) {
     [stageRef],
   );
 
-  useLayoutEffect(measure, [measure]);
+  // After every render, before the browser paints: the menu's height arrives just
+  // after the first one, and measuring later would resize the screens in view.
+  useLayoutEffect(measure);
 
   useEffect(() => {
     window.addEventListener("resize", measure);
