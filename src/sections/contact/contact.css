@@ -234,8 +234,16 @@ button[type="submit"]:hover {
 }
 
 .portfolio-app .control-room #contact textarea.contact-textarea {
-  height: 96px;
-  min-height: 96px;
+  height: 126px;
+  min-height: 126px;
+}
+
+/* Small phones keep the shorter box, so the form still fits the panel. */
+@media (max-width: 340px), (max-width: 640px) and (max-height: 720px) {
+  .portfolio-app .control-room #contact textarea.contact-textarea {
+    height: 96px;
+    min-height: 96px;
+  }
 }
 
 .portfolio-app .control-room #contact .contact-form > .send-button-container {
