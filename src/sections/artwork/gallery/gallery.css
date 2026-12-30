@@ -570,3 +570,17 @@
     min-height: 220px;
   }
 }
+
+/* Touch screens have no arrow or Esc keys, so the keyboard hint is left out. */
+@media (hover: none) and (pointer: coarse) {
+  .portfolio-asset-dialog .portfolio-asset-hint {
+    display: none;
+  }
+
+  /* The hint also spaced the bottom edge. */
+  @media (min-width: 641px) {
+    .portfolio-asset-dialog {
+      padding-bottom: 16px;
+    }
+  }
+}
