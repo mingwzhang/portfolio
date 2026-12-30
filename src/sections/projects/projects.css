@@ -647,3 +647,31 @@
     letter-spacing: 0;
   }
 }
+
+/* In the control room: smaller project buttons, so the video starts higher. */
+.portfolio-app .control-room #projects .featured-project-tab {
+  padding: 4px;
+}
+
+.portfolio-app .control-room #projects .featured-project-tab.selected {
+  padding: 3px;
+}
+
+.portfolio-app .control-room #projects .featured-project-tab img {
+  height: 60px;
+}
+
+.portfolio-app .control-room #projects .featured-project-tab span {
+  margin-top: 4px;
+  padding-right: 2px;
+  padding-left: 2px;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+/* Narrower too on wide panels. Phones keep their width, or names would split. */
+@container control-panel (min-width: 801px) {
+  .portfolio-app .control-room #projects .featured-project-tab {
+    flex-basis: calc((100% - 40px) / 4.9);
+  }
+}
