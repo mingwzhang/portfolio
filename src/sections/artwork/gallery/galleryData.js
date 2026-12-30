@@ -42,9 +42,22 @@ export const categories2D = {
     wyvern("Tornado", "tornado", "Looping tornado form"),
     wyvern("Tornado burst", "tornado_burst", "Tornado breaking into wind rings to reveal the wyvern"),
   ],
+  // One set for each character, so the same one never shows up on two cards.
   "Character Animations": [
     animation("Idle", "Animation/komachi_pose.gif", "Idle stance with subtle aura animation"),
     animation("Run", "Animation/komachi_run.gif", "Running animation for movement or chasing"),
+    animation(
+      "Ground combo",
+      "Animation/komachi_attacklist_melee.gif",
+      "Ground melee combo animations with multiple possible transition paths",
+    ),
+    animation(
+      "Air combo",
+      "Animation/komachi_attacklist_aerial.gif",
+      "Mid-air combo animations with multiple possible transition orders",
+    ),
+  ],
+  "Player Sprites": [
     animation("Sprite preview", "SpriteSheets/character_example.gif", "Quick preview of the sprite in motion"),
     animation(
       "Sprite sheet",
@@ -57,18 +70,6 @@ export const categories2D = {
     image2D("Enemy/enemy_dark2.gif", "Gazer-type eyeball"),
     image2D("Enemy/enemy_pig.gif", "Charging boar"),
     image2D("Enemy/enemy_slime.gif", "Idle slime"),
-  ],
-  "Combat Animations": [
-    animation(
-      "Ground combo",
-      "Animation/komachi_attacklist_melee.gif",
-      "Ground melee combo animations with multiple possible transition paths",
-    ),
-    animation(
-      "Air combo",
-      "Animation/komachi_attacklist_aerial.gif",
-      "Mid-air combo animations with multiple possible transition orders",
-    ),
   ],
   "Props & Environments": [
     image2D("Props/Props.png", "Various props I drew for level decoration and hazards, each made as separate assets"),
@@ -107,8 +108,8 @@ const card = (name, moving = true) => ({
 export const previews = {
   "Boss Animations": card("boss"),
   "Character Animations": card("character"),
+  "Player Sprites": card("player"),
   "Enemy Sprites": card("enemy"),
-  "Combat Animations": card("combat"),
   "Props & Environments": card("props", false),
   "Tilesets & Tilemaps": card("tileset", false),
   "Modular Marble Race": card("marble"),
