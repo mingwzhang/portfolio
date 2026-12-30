@@ -179,7 +179,7 @@ export default function AssetGalleryViewer({ title, type, categories }) {
               <div className="portfolio-asset-body">
                 <div className="portfolio-asset-main">
                   {groups.length > 0 && (
-                    <div className="portfolio-asset-groups" role="group" aria-label="Choose a boss">
+                    <div className="portfolio-asset-groups" role="group" aria-label="Choose a set">
                       {groups.map((group) => (
                         <button
                           key={group}
@@ -267,12 +267,16 @@ export default function AssetGalleryViewer({ title, type, categories }) {
                   </div>
                 </div>
 
-                {categoryNotes[activeCategory] && (
+                {(categoryNotes[activeCategory] || groups.some((group) => groupNotes[group])) && (
                   <div className="portfolio-asset-notes">
                     <div className="portfolio-asset-group-notes">
                       {groups.map((group) => (
                         <p key={group} className={group === selected.group ? "" : "inactive"}>
-                          <strong>{group}:</strong> {groupNotes[group]}
+                          {groupNotes[group] && (
+                            <>
+                              <strong>{group}:</strong> {groupNotes[group]}
+                            </>
+                          )}
                         </p>
                       ))}
                     </div>

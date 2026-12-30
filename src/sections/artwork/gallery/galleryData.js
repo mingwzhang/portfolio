@@ -30,8 +30,26 @@ const komachi = (name, file, description, view = close) => ({
   ...animation(name, `Animation/${file}.gif`, description),
   pixels: 128,
   view,
+  group: "Komachi",
 });
 const wyvern = boss("Wyvern", 200);
+
+// Art from an unreleased fan game. Each set is cut to one size, so a character
+// stays the same size from one animation to the next.
+const fanArt = (group, name, file, width, height, description) => ({
+  ...animation(name, `FanGame/${file}.webp`, description),
+  group,
+  pixels: width,
+  view: [0, 0, width, height],
+});
+const akyuu = (name, file, description) => fanArt("Akyuu", name, `akyuu_${file}`, 82, 61, description);
+const eiki = (name, file, description) => fanArt("Eiki", name, `eiki_${file}`, 32, 51, description);
+const spirit = (name, file, size, description) => fanArt("Touhou fan art", name, file, size, size, description);
+const original = (name, file, description) => ({
+  ...animation(name, `Enemy/${file}.gif`, description),
+  group: "Original",
+});
+const background = (name, file, description) => animation(name, `FanGame/bg_${file}.webp`, description);
 
 export const categories2D = {
   "Boss Animations": [
@@ -67,6 +85,21 @@ export const categories2D = {
       "Mid-air combo animations with multiple possible transition orders",
       [0, 0, 128, 128],
     ),
+    akyuu("Punch combo", "punch_combo", "Jabs that build into a flurry and a heavy finishing punch"),
+    akyuu("Idle", "idle", "Boxing stance with the guard up"),
+    akyuu("Run", "run", "Run cycle"),
+    akyuu("Jump", "jump", "Take-off and fall, each with its own loop"),
+    akyuu("Dash", "dash", "Low forward dash"),
+    akyuu("Dash attack", "dash_attack", "Punch thrown out of a dash"),
+    akyuu("Uppercut", "uppercut", "Rising punch with an impact ring"),
+    akyuu("Down strike", "downward_strike", "Flip into a punch straight down"),
+    akyuu("Counter", "counter", "Flash and fade used for a counter"),
+    akyuu("Hurt", "hurt", "White hit flash and recoil"),
+    eiki("Attack", "attack", "Attack with a sweep of the sleeve"),
+    eiki("Spell", "spell", "Raising the rod to cast"),
+    eiki("Idle", "idle", "Standing idle"),
+    eiki("Hurt", "hurt", "Flinch with a white hit flash"),
+    eiki("Turnaround", "turnaround", "Front, three-quarter and side views"),
   ],
   "Player Sprites": [
     animation("Sprite preview", "SpriteSheets/character_example.gif", "Quick preview of the sprite in motion"),
@@ -77,13 +110,29 @@ export const categories2D = {
     ),
   ],
   "Enemy Sprites": [
-    image2D("Enemy/enemy_dark1.gif", "Corrupted creature"),
-    image2D("Enemy/enemy_dark2.gif", "Gazer-type eyeball"),
-    image2D("Enemy/enemy_pig.gif", "Charging boar"),
-    image2D("Enemy/enemy_slime.gif", "Idle slime"),
+    original("Corrupted", "enemy_dark1", "Corrupted creature"),
+    original("Gazer", "enemy_dark2", "Gazer-type eyeball"),
+    original("Boar", "enemy_pig", "Charging boar"),
+    original("Slime", "enemy_slime", "Idle slime"),
+    spirit("Blue spirit", "blue_float", 62, "Floating loop"),
+    spirit("Blue defeat", "blue_defeat", 62, "Bursting apart when defeated"),
+    spirit("Red spirit", "red_float", 61, "Floating loop"),
+    spirit("Red charge", "red_charge", 61, "Wind-up, charge and recovery"),
+    spirit("Yellow spirit", "yellow_float", 55, "Floating loop"),
+    spirit("Yellow charge", "yellow_charge", 55, "Wind-up, charge and recovery"),
+    spirit("Fairy", "fairy_flight", 64, "Flying, seen from the side and the front"),
+    spirit("Fairy defeat", "fairy_defeat", 64, "Defeat burst"),
+    spirit("Fairy shot", "fairy_shot", 64, "Projectile that pulses and bursts"),
   ],
   "Props & Environments": [
-    image2D("Props/Props.png", "Various props I drew for level decoration and hazards, each made as separate assets"),
+    animation(
+      "Props",
+      "Props/Props.png",
+      "Various props I drew for level decoration and hazards, each made as separate assets",
+    ),
+    background("Netherworld", "netherworld", "Netherworld background with a path to a great tree"),
+    background("Sakura", "sakura", "Blossom trees in front of the mountains"),
+    background("Mountains", "mountains", "Misty mountain background"),
   ],
   "Tilesets & Tilemaps": [
     image2D(
@@ -102,8 +151,15 @@ export const categories2D = {
 export const categoryNotes = {
   "Boss Animations":
     "I designed and animated two pixel-art bosses for a team game project, focusing on distinct movement patterns, attack anticipation, and visual feedback to help players recognize incoming attacks.",
+  "Character Animations":
+    "Fan art of Touhou Project characters, which belong to ZUN. Akyuu and Eiki are from an unreleased game.",
+  "Props & Environments": "The backgrounds are from an unreleased fan game. Touhou Project belongs to ZUN.",
 };
 export const groupNotes = {
+  Komachi: "A scythe fighter with ground and air combos.",
+  Akyuu: "A boxing moveset with punches, dashes and a counter.",
+  Eiki: "Attack, spell and hit reactions.",
+  "Touhou fan art": "Spirits and a fairy from an unreleased fan game. Touhou Project belongs to ZUN.",
   Yeti: "A heavy melee boss featuring exaggerated windups, sweeping attacks, ground slams, and recovery animations.",
   Wyvern:
     "A flying boss featuring directional flight, changing perspectives, wing movement, and tornado transformation effects.",

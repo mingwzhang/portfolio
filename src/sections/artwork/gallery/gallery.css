@@ -584,3 +584,16 @@
     }
   }
 }
+
+/* The tabs narrow to fit, however many there are; on phones they share the width. */
+.portfolio-asset-groups button {
+  flex: 0 1 120px;
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .portfolio-asset-groups button {
+    flex: 1;
+    padding-inline: 6px;
+  }
+}
