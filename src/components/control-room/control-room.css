@@ -294,8 +294,7 @@ body.project-controls-visible .portfolio-app.control-room-mode :is(.effects-togg
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .portfolio-app .control-room #about .portfolio-about-content,
-    .portfolio-app .control-room .portfolio-assets-grid {
+    .portfolio-app .control-room #about .portfolio-about-content {
       grid-template-columns: minmax(0, 1fr);
     }
   }
@@ -456,12 +455,22 @@ body.project-controls-visible .portfolio-app.control-room-mode :is(.effects-togg
   }
 }
 
-@container control-panel (min-width: 905px) {
+@container control-panel (min-width: 660px) {
   .portfolio-app .control-room #more-work .portfolio-section-heading {
     padding-top: 0;
   }
 
   .portfolio-app .control-room #more-work .portfolio-section-heading > .portfolio-kicker {
+    top: 12px;
+  }
+}
+
+@container control-panel (min-width: 860px) {
+  .portfolio-app .control-room #artwork .portfolio-section-heading {
+    padding-top: 0;
+  }
+
+  .portfolio-app .control-room #artwork .portfolio-section-heading > .portfolio-kicker {
     top: 12px;
   }
 }

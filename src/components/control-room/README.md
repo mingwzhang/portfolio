@@ -53,7 +53,7 @@ Use at least four panels.
   Allowed: `borderColor`, `borderWidth`, `glowSize`, `panelBackground`, `adjacentPanelOpacity`, `adjacentPanelBrightness`.
 
 Menu buttons, dots, angles, addresses (`#id`) and arrows follow the registry.
-Links in the Developer ID card point to `about`, `projects` and `skills-section`; change `sections/intro/Intro.js`
+Links in the Developer ID card point to `about`, `projects`, `artwork` and `skills-section`; change `sections/intro/Intro.js`
 if you remove one. The card itself is not a panel; see `../developer-id/README.md`.
 
 ## Fitting a section into a panel
@@ -68,8 +68,8 @@ The size is chosen from how the section first looks. Opening a card or switching
 it; a new window size does. Text that is still being typed can be counted in advance with
 `data-fit-full` (see `AboutMe.js`).
 
-Technical Demos & Assets shows one part at a time (`DemoTabs.js`). All three stay loaded, so the
-score, video choice and gallery are kept; the hidden ones are paused.
+Technical Demos shows one part at a time (`DemoTabs.js`). Both stay loaded, so the score and the
+video choice are kept; the hidden one is paused.
 
 ## A section with timers or video
 

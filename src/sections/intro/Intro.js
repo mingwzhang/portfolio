@@ -45,6 +45,9 @@ export default function Intro({ onResumeClick, onNavigate }) {
               <a className="portfolio-action" href="#projects" onClick={goTo("projects")}>
                 Explore projects
               </a>
+              <a className="portfolio-action" href="#artwork" onClick={goTo("artwork")}>
+                View artwork
+              </a>
             </div>
             <div className="portfolio-intro-links">
               <button

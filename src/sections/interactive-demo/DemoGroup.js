@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from "react";
 import PanelActiveContext, { usePanelActive } from "../../shared/PanelActiveContext";
 
 // One part of the section, shown when its tab is chosen. It stays in the page while
-// hidden, so a score, a video position or an open gallery is kept. Hidden parts
+// hidden, so a score or a video position is kept. Hidden parts
 // rest: videos pause, and timers that use usePanelActive() stop.
 export default function DemoGroup({ kind, selected, note, children }) {
   const panelActive = usePanelActive();

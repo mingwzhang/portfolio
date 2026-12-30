@@ -19,7 +19,7 @@ export default function DemoTabs({ tabs, selected, onSelect }) {
   };
 
   return (
-    <div className="demo-tabs" role="tablist" aria-label="Technical demos and assets">
+    <div className="demo-tabs" role="tablist" aria-label="Technical demos">
       {tabs.map(({ kind, title }, index) => (
         <button
           key={kind}

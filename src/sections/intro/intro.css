@@ -176,6 +176,13 @@
 .portfolio-app .portfolio-intro-actions .portfolio-action {
   line-height: 1.5;
   font-size: 16px;
+  padding-right: 8px;
+  padding-left: 8px;
+}
+
+/* Close enough together for all three buttons to share a row. */
+.portfolio-app .portfolio-intro-actions .portfolio-intro-buttons {
+  column-gap: 8px;
 }
 
 .portfolio-app .portfolio-intro-actions .portfolio-intro-secondary-link {
@@ -335,7 +342,7 @@
   /* Side by side and the same height. Columns follow the text, so neither wraps alone. */
   .portfolio-app .portfolio-intro-buttons {
     display: grid;
-    grid-template-columns: repeat(2, auto);
+    grid-template-columns: repeat(3, auto);
     align-items: stretch;
     width: 100%;
     max-width: 420px;

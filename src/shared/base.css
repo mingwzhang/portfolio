@@ -14,7 +14,7 @@
   }
 }
 
-/* Expand/collapse animation shared by the technology list and asset galleries. */
+/* Expand/collapse animation used by the technology list. */
 /* Grid rows animate between zero and the natural content height. */
 .portfolio-app .slide-reveal {
   display: grid;
@@ -155,7 +155,7 @@
   font-family: var(--pixel-ui) !important;
 }
 
-.portfolio-app :where( .portfolio-intro-copy h1.pixel-heading, .portfolio-intro-copy .software-title, .portfolio-section-heading h2, #about h2.pixel-bold-title, #skills-education h4, #skills-education h6, .portfolio-demo-description h3, .portfolio-asset-panel h5, .featured-project-copy h3 ) {
+.portfolio-app :where( .portfolio-intro-copy h1.pixel-heading, .portfolio-intro-copy .software-title, .portfolio-section-heading h2, #about h2.pixel-bold-title, #skills-education h4, #skills-education h6, .portfolio-demo-description h3, .featured-project-copy h3 ) {
   font-family: var(--pixel-display) !important;
 }
 

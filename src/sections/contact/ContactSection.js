@@ -10,7 +10,7 @@ export default function ContactSection() {
       aria-labelledby="portfolio-contact-heading"
     >
       <SectionHeading
-        kicker="05 / GET IN TOUCH"
+        kicker="06 / GET IN TOUCH"
         id="portfolio-contact-heading"
         title="Contact"
         intro="Feel free to reach out about software engineering, gameplay development, or collaboration."

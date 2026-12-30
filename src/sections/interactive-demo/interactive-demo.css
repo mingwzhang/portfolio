@@ -1,4 +1,4 @@
-/* Mini-game and asset gallery tiles */
+/* Mini-game and section tabs */
 /* Interactive mini-game presentation. */
 
 .portfolio-app .mini-game-score {
@@ -11,74 +11,6 @@
   border-radius: 5px;
   font-size: 14px;
   line-height: 1.6;
-}
-
-/* SHARED ASSET CATEGORY BUTTONS */
-.asset-list {
-  list-style: none;
-  padding: 0;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.asset-list li {
-  font-size: 18px;
-  margin: 10px auto;
-  width: 90%;
-  text-align: center;
-  color: #ffffff;
-  background: rgba(0, 255, 255, 0.05);
-  border: 1px solid rgba(0, 255, 255, 0.25);
-  border-radius: 6px;
-  transition: 0.25s ease;
-  padding: 0;
-}
-
-.asset-list li:hover {
-  background: rgba(0, 255, 255, 0.15);
-  border-color: rgba(0,255,255,0.7);
-  transform: scale(1.03);
-  text-shadow: 0 0 8px #00faff;
-}
-
-.asset-list li:active {
-  transform: scale(0.97);
-  background: rgba(0, 255, 255, 0.25);
-}
-
-/* Shared gallery improvements; keep the portfolio's existing arcade palette. */
-
-.asset-browser .asset-category-button:focus-visible {
-  outline: 3px solid #ffe990;
-  outline-offset: 3px;
-}
-
-/* Transparent category buttons sit inside tinted parent rows; add a small */
-/* keyboard/mouse cue without changing the existing list design. */
-.portfolio-app .asset-browser .asset-category-button {
-  border-radius: 3px;
-  background: rgba(77, 156, 159, .045);
-  transition: background-color 150ms ease;
-  border: 0;
-  color: inherit;
-  width: 100%;
-  min-height: 42px;
-  padding: 10px 12px;
-  font: inherit;
-  text-align: left;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-}
-
-.portfolio-app .asset-browser .asset-category-button:hover {
-  background: rgba(77, 156, 159, .15);
-}
-
-/* Keep the content wrapper inside the animated row so margins collapse with it. */
-.portfolio-app .portfolio-assets-slide {
-  width: 100%;
 }
 
 .portfolio-app #more-work {
@@ -137,51 +69,10 @@
   background-color: rgba(69, 202, 75, 0.12);
 }
 
-.portfolio-asset-toggle {
-  margin: 14px auto 0;
-}
-
-.portfolio-assets-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  width: 100%;
-  margin-top: 24px;
-}
-
-.portfolio-asset-panel {
-  min-width: 0;
-  padding: 16px 10px;
-  border-radius: 7px;
-  background: rgba(51,72,76,.45);
-}
-
-.portfolio-app .portfolio-asset-panel h5 {
-  line-height: 1.6;
-  font-size: 19px;
-  width: 90%;
-  max-width: 100%;
-  margin: 0 auto 10px;
-  padding: 4px 22px;
-  text-align: center;
-}
-
-.portfolio-app :is(.asset-category-count, .portfolio-asset-overline, .portfolio-asset-hint, .portfolio-asset-caption, .portfolio-asset-heading) {
-  line-height: 1.65;
-  color: #80eee6;
-  flex: none;
-  font-size: 16px;
-}
-
 .portfolio-app .portfolio-demo-description > .portfolio-kicker {
   font-size: clamp(15px, 1.02vw, 18px) !important;
   line-height: 1.7;
   letter-spacing: .2px;
-}
-
-.portfolio-app .portfolio-asset-toggle:hover {
-  background: rgba(33, 91, 101, .94);
-  border-color: #92ddde;
 }
 
 @media (max-width: 768px) {
@@ -195,8 +86,7 @@
 }
 
 @media (max-width: 640px) {
-  .portfolio-app .portfolio-demo-panel,
-  .portfolio-assets-grid {
+  .portfolio-app .portfolio-demo-panel {
     grid-template-columns: 1fr;
   }
 
@@ -213,13 +103,7 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .portfolio-app .asset-browser .asset-category-button {
-    transition: none;
-  }
-}
-
-/* Tabs for the three parts of the section, each with its own color. */
+/* Tabs for the two parts of the section, each with its own color. */
 .portfolio-app #more-work .demo-tabs {
   display: flex;
   gap: 4px;
@@ -232,10 +116,6 @@
 
 .portfolio-app #more-work :is(.demo-tab-game, .demo-group-game) {
   --group: 255, 214, 122;
-}
-
-.portfolio-app #more-work :is(.demo-tab-art, .demo-group-art) {
-  --group: 172, 160, 240;
 }
 
 .portfolio-app #more-work .demo-tab {
@@ -294,11 +174,6 @@
   margin: 0;
 }
 
-.portfolio-app #more-work .demo-group-body .portfolio-asset-toggle {
-  display: block;
-  margin: 0 auto;
-}
-
 @media (max-width: 640px) {
   .portfolio-app #more-work .demo-tab {
     padding: 6px 2px;
@@ -310,42 +185,6 @@
   }
 }
 
-/* Category buttons: preview, name (wraps when long), number of pictures. */
-.portfolio-app .asset-browser .asset-category-preview {
-  flex: none;
-  width: 56px;
-  height: 56px;
-  border-radius: 4px;
-  background: rgba(8, 18, 22, .6);
-}
-
-.portfolio-app .asset-browser .asset-category-name {
-  flex: 1;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-/* Phones and tablets: smaller previews and tighter spacing, so words stay whole. */
-@media (max-width: 900px) {
-  .portfolio-app #more-work .portfolio-asset-panel {
-    padding: 12px 2px;
-  }
-
-  .portfolio-app #more-work .asset-list li {
-    width: 96%;
-  }
-
-  .portfolio-app .asset-browser .asset-category-button {
-    padding: 6px;
-    gap: 8px;
-  }
-
-  .portfolio-app .asset-browser .asset-category-preview {
-    width: 44px;
-    height: 44px;
-  }
-}
-
 /* Too narrow for the mini-game text and board side by side inside the frame. */
 @media (max-width: 720px) {
   .portfolio-app #more-work .portfolio-demo-panel {
@@ -354,61 +193,5 @@
 
   .portfolio-app .portfolio-demo-description {
     text-align: center;
-  }
-}
-
-/* Very narrow phones: the name gets its own line, so words are not split. */
-@media (max-width: 360px) {
-  .portfolio-app .asset-browser .asset-category-button {
-    flex-wrap: wrap;
-    row-gap: 4px;
-  }
-
-  .portfolio-app .asset-browser .asset-category-name {
-    order: 1;
-    flex-basis: 100%;
-  }
-}
-
-/* Small tablets still show two columns, so give the names a little more room. */
-@media (min-width: 641px) and (max-width: 760px) {
-  .portfolio-app #more-work .demo-group-art .demo-group-body {
-    padding: 14px 6px;
-  }
-
-  .portfolio-app .portfolio-assets-grid {
-    gap: 8px;
-  }
-
-  .portfolio-app #more-work .asset-list li {
-    width: 100%;
-  }
-
-  .portfolio-app .asset-browser .asset-category-button {
-    flex-wrap: wrap;
-    row-gap: 4px;
-  }
-
-  .portfolio-app .asset-browser .asset-category-name {
-    order: 1;
-    flex-basis: 100%;
-  }
-}
-
-/* In the control room: a little more room for each gallery name, so no word is split. */
-.portfolio-app .control-room #more-work .asset-browser .asset-category-button {
-  gap: 8px;
-  padding-right: 8px;
-  padding-left: 8px;
-}
-
-.portfolio-app .control-room #more-work .asset-browser .asset-category-name {
-  letter-spacing: 0;
-}
-
-/* Phones and tablets: keep the gallery rows close to limit scrolling. */
-@media (max-width: 900px) {
-  .portfolio-app .control-room #more-work .asset-list li {
-    margin: 4px auto;
   }
 }

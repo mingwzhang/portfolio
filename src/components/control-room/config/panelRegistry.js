@@ -5,6 +5,7 @@ import ProjectsSection from "../../../sections/projects/ProjectsSection";
 import ArchitectureSection from "../../../sections/architecture/ArchitectureSection";
 import SkillsSection from "../../../sections/skills-education/SkillsSection";
 import InteractiveDemo from "../../../sections/interactive-demo/InteractiveDemo";
+import ArtworkSection from "../../../sections/artwork/ArtworkSection";
 import ContactSection from "../../../sections/contact/ContactSection";
 
 // id:       stable name, also used in the address bar (#id)
@@ -30,12 +31,14 @@ const registry = [
   },
   {
     id: "more-work",
-    title: "Technical Demos & Assets",
+    title: "Technical Demos",
     component: InteractiveDemo,
     enabled: true,
     settings: busy,
     anchors: ["ik-showcase"],
   },
+  // Linked directly as #artwork, for example in an application for an artist position.
+  { id: "artwork", title: "Artwork & Animation", component: ArtworkSection, enabled: true, settings: busy },
   { id: "contact", title: "Contact", component: ContactSection, enabled: true },
 ];
 
