@@ -34,20 +34,20 @@ const komachi = (name, file, description, view = close) => ({
 });
 const wyvern = boss("Wyvern", 200);
 
-// Art from an unreleased fan game. Each set is cut to one size, so a character
+// Art from an unreleased game. Each set is cut to one size, so a character
 // stays the same size from one animation to the next.
-const fanArt = (group, name, file, width, height, description) => ({
+const sprite = (group, name, file, width, height, description) => ({
   ...animation(name, `FanGame/${file}.webp`, description),
   group,
   pixels: width,
   view: [0, 0, width, height],
 });
-const akyuu = (name, file, description) => fanArt("Akyuu", name, `akyuu_${file}`, 82, 61, description);
-const eiki = (name, file, description) => fanArt("Eiki", name, `eiki_${file}`, 32, 51, description);
-const spirit = (name, file, size, description) => fanArt("Touhou fan art", name, file, size, size, description);
+const akyuu = (name, file, description) => sprite("Akyuu", name, `akyuu_${file}`, 82, 61, description);
+const eiki = (name, file, description) => sprite("Eiki", name, `eiki_${file}`, 32, 51, description);
+const spirit = (name, file, size, description) => sprite("Spirits & fairy", name, file, size, size, description);
 const original = (name, file, description) => ({
   ...animation(name, `Enemy/${file}.gif`, description),
-  group: "Original",
+  group: "Creatures",
 });
 const background = (name, file, description) => animation(name, `FanGame/bg_${file}.webp`, description);
 
@@ -97,9 +97,7 @@ export const categories2D = {
     akyuu("Hurt", "hurt", "White hit flash and recoil"),
     eiki("Attack", "attack", "Attack with a sweep of the sleeve"),
     eiki("Spell", "spell", "Raising the rod to cast"),
-    eiki("Idle", "idle", "Standing idle"),
     eiki("Hurt", "hurt", "Flinch with a white hit flash"),
-    eiki("Turnaround", "turnaround", "Front, three-quarter and side views"),
   ],
   "Player Sprites": [
     animation("Sprite preview", "SpriteSheets/character_example.gif", "Quick preview of the sprite in motion"),
@@ -131,8 +129,6 @@ export const categories2D = {
       "Various props I drew for level decoration and hazards, each made as separate assets",
     ),
     background("Netherworld", "netherworld", "Netherworld background with a path to a great tree"),
-    background("Sakura", "sakura", "Blossom trees in front of the mountains"),
-    background("Mountains", "mountains", "Misty mountain background"),
   ],
   "Tilesets & Tilemaps": [
     image2D(
@@ -151,15 +147,8 @@ export const categories2D = {
 export const categoryNotes = {
   "Boss Animations":
     "I designed and animated two pixel-art bosses for a team game project, focusing on distinct movement patterns, attack anticipation, and visual feedback to help players recognize incoming attacks.",
-  "Character Animations":
-    "Fan art of Touhou Project characters, which belong to ZUN. Akyuu and Eiki are from an unreleased game.",
-  "Props & Environments": "The backgrounds are from an unreleased fan game. Touhou Project belongs to ZUN.",
 };
 export const groupNotes = {
-  Komachi: "A scythe fighter with ground and air combos.",
-  Akyuu: "A boxing moveset with punches, dashes and a counter.",
-  Eiki: "Attack, spell and hit reactions.",
-  "Touhou fan art": "Spirits and a fairy from an unreleased fan game. Touhou Project belongs to ZUN.",
   Yeti: "A heavy melee boss featuring exaggerated windups, sweeping attacks, ground slams, and recovery animations.",
   Wyvern:
     "A flying boss featuring directional flight, changing perspectives, wing movement, and tornado transformation effects.",

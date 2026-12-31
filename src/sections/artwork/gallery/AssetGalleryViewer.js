@@ -267,16 +267,12 @@ export default function AssetGalleryViewer({ title, type, categories }) {
                   </div>
                 </div>
 
-                {(categoryNotes[activeCategory] || groups.some((group) => groupNotes[group])) && (
+                {categoryNotes[activeCategory] && (
                   <div className="portfolio-asset-notes">
                     <div className="portfolio-asset-group-notes">
                       {groups.map((group) => (
                         <p key={group} className={group === selected.group ? "" : "inactive"}>
-                          {groupNotes[group] && (
-                            <>
-                              <strong>{group}:</strong> {groupNotes[group]}
-                            </>
-                          )}
+                          <strong>{group}:</strong> {groupNotes[group]}
                         </p>
                       ))}
                     </div>
