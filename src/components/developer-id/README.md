@@ -9,12 +9,13 @@ section), and from the name button or the Home button.
 | `developer-id.css` | Dimming, frame, header, narrow and short screens |
 | `config/developerIDSettings.js` | Times, easing, dimming, blur, width, opening turn |
 | `hooks/useDeveloperIDAnimation.js` | Comes down from above; shrinks into the name button |
-| `hooks/useIntroSequence.js` | First visit of a session: turn (if set), then card. Any input skips it |
+| `hooks/useIntroSequence.js` | Opening or refreshing: turn (if set), then card. Any input skips it |
 
 What the card says is in `sections/intro/` (`Intro.js`, `featuredTechnologies.js`, `intro.css`).
 
 - Both movements can be interrupted: the next one starts from where the card is.
 - With the menu folded away, the card shrinks into the "Show Menu" strip.
 - "Reduced motion" shows and hides it at once.
-- Kept until the tab is closed: whether the technologies are open, and that the opening turn has played.
+- Kept until the tab is closed: whether the technologies are open.
+- A refresh starts over with the card, unless the address is a section link that was followed or typed.
 - If it feels slow on a computer without a graphics card, set `blur` to 0.

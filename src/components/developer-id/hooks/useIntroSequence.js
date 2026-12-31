@@ -1,18 +1,14 @@
-// The first visit of a session: the room turns to a stop (if set to turn), then the card comes down.
+// Opening the site or refreshing it: the room turns to a stop (if set to turn), then the card comes down.
 // Any click, key, wheel or touch skips to the end.
 import { useEffect, useState } from "react";
 import { panelIdFromAddress } from "../../control-room/hooks/usePanelHistory";
-import { recall, remember } from "../../../shared/sessionMemory";
-
-const SEEN = "developerID.introSeen";
 // "click" and not "pointerdown": the card must not appear under a button that is still
 // held down, or its release would count as a click outside the card.
 const INPUTS = ["click", "keydown", "wheel", "touchmove"];
 
-// Not for a link to a section, a second load in the same session, or reduced motion.
+// Not for a link to a section, or with reduced motion.
 export const shouldPlayIntro = (panels) =>
   panelIdFromAddress(panels) === "home" &&
-  !recall(SEEN) &&
   !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 // Returns true until the card may come down.
@@ -21,7 +17,6 @@ export default function useIntroSequence(play, position, arrive, settings) {
 
   useEffect(() => {
     if (!playing) return undefined;
-    remember(SEEN, "yes");
     // Two frames, so that the starting position is drawn before the turn.
     let frame = requestAnimationFrame(() => {
       frame = requestAnimationFrame(() => arrive(position, settings.introTurnDuration));

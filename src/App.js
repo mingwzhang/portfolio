@@ -10,11 +10,14 @@ import ControlRoom from "./components/control-room/ControlRoom";
 import { panels } from "./components/control-room/config/panelRegistry";
 import { controlRoomSettings } from "./components/control-room/config/controlRoomSettings";
 import usePanelNavigation from "./components/control-room/hooks/usePanelNavigation";
-import usePanelHistory from "./components/control-room/hooks/usePanelHistory";
+import usePanelHistory, { restartOnReload } from "./components/control-room/hooks/usePanelHistory";
 import DeveloperID from "./components/developer-id/DeveloperID";
 import { developerIDSettings, developerIDStyle } from "./components/developer-id/config/developerIDSettings";
 import { nameButton } from "./components/developer-id/hooks/useDeveloperIDAnimation";
 import useIntroSequence, { shouldPlayIntro } from "./components/developer-id/hooks/useIntroSequence";
+
+// Once per page load, before anything reads the address.
+restartOnReload();
 
 // The panel behind the card when the address names no section.
 const homeIndex = Math.max(
