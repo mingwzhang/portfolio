@@ -1,8 +1,8 @@
 // Everything adjustable about the Developer ID card. Times are in ms.
 export const developerIDSettings = {
   // Opening visit
-  introPanel: "projects", // panel behind the card when the address names none (the first panel if missing)
-  introTurnSteps: 1, // panels the room turns before stopping there
+  introPanel: "about", // panel behind the card when the address names none (the first panel if missing)
+  introTurnSteps: 0, // panels the room turns before stopping there (0: it opens standing still)
   introTurnDuration: 600,
   introCardDelay: 350, // from the start of the turn until the card comes down
 

@@ -1,4 +1,4 @@
-// The first visit of a session: the room turns to a stop, then the card comes down.
+// The first visit of a session: the room turns to a stop (if set to turn), then the card comes down.
 // Any click, key, wheel or touch skips to the end.
 import { useEffect, useState } from "react";
 import { panelIdFromAddress } from "../../control-room/hooks/usePanelHistory";

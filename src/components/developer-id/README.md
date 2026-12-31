@@ -9,7 +9,7 @@ section), and from the name button or the Home button.
 | `developer-id.css` | Dimming, frame, header, narrow and short screens |
 | `config/developerIDSettings.js` | Times, easing, dimming, blur, width, opening turn |
 | `hooks/useDeveloperIDAnimation.js` | Comes down from above; shrinks into the name button |
-| `hooks/useIntroSequence.js` | First visit of a session: turn, then card. Any input skips it |
+| `hooks/useIntroSequence.js` | First visit of a session: turn (if set), then card. Any input skips it |
 
 What the card says is in `sections/intro/` (`Intro.js`, `featuredTechnologies.js`, `intro.css`).
 
