@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
-import { usePanelActive } from "../../shared/PanelActiveContext";
+import { usePanelActive, usePanelFront } from "../../shared/PanelActiveContext";
 
 // "kind" sets where each paragraph sits (see about.css).
 const paragraphs = [
@@ -30,21 +30,26 @@ function AboutMe() {
     window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? totalLength : 0,
   );
   const finished = typed >= totalLength;
-  // Typing waits while this section is off to the side.
+  // Typing runs while this section is in front, behind the Developer ID card too,
+  // and waits while it is off to the side.
+  const front = usePanelFront();
+  // False while the card is up: a click there is meant for the card.
   const active = usePanelActive();
 
   useEffect(() => {
-    if (finished || !active) return undefined;
+    if (finished || !front) return undefined;
     const timer = setInterval(() => setTyped((count) => count + 1), 16);
+    return () => clearInterval(timer);
+  }, [finished, front]);
+
+  useEffect(() => {
+    if (finished || !active) return undefined;
     // A click anywhere shows the rest at once. It runs before the clicked link
     // or button, and updates the page immediately, so a menu link measures the
     // page at its final height and lands in the right place.
     const showAll = () => flushSync(() => setTyped(totalLength));
     document.addEventListener("click", showAll, true);
-    return () => {
-      clearInterval(timer);
-      document.removeEventListener("click", showAll, true);
-    };
+    return () => document.removeEventListener("click", showAll, true);
   }, [finished, active]);
 
   let start = 0;

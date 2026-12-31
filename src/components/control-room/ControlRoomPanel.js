@@ -1,6 +1,6 @@
 // One screen of the ring: its frame, its own scrolling area and the section inside.
 import React, { memo, useCallback, useEffect, useRef } from "react";
-import PanelActiveContext from "../../shared/PanelActiveContext";
+import PanelActiveContext, { PanelFrontContext } from "../../shared/PanelActiveContext";
 import useFitToPanel from "./hooks/useFitToPanel";
 
 // Sections are not re-rendered just because the ring turns.
@@ -51,9 +51,11 @@ function ControlRoomPanel({ panel, fitMinimum, transform, isActive, isLive, isSh
         inert={!isActive}
         tabIndex={isActive ? 0 : -1}
       >
-        <PanelActiveContext.Provider value={isLive}>
-          <PanelContent component={panel.component} fitMinimum={fitMinimum} />
-        </PanelActiveContext.Provider>
+        <PanelFrontContext.Provider value={isActive}>
+          <PanelActiveContext.Provider value={isLive}>
+            <PanelContent component={panel.component} fitMinimum={fitMinimum} />
+          </PanelActiveContext.Provider>
+        </PanelFrontContext.Provider>
       </div>
       {/* Covers a side panel, so clicking it turns to it without pressing anything inside. */}
       {!isActive && onSelect && (
