@@ -133,7 +133,7 @@ export const categories2D = {
     spirit("Red spirit", "red_float", 61, "Floating loop"),
     spirit("Red charge", "red_charge", 61, "Wind-up, charge and recovery"),
     spirit("Red hurt", "red_hurt", 61, "Hit reaction, a single frame"),
-    spirit("Fairy", "fairy_flight", 40, "Turning from side to front and back"),
+    spirit("Fairy", "fairy_flight", 40, "Turning from left to right and back"),
   ],
   "Props & Environments": [
     animation(
