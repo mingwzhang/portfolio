@@ -473,8 +473,14 @@
 @media (min-width: 641px) and (min-height: 600px) {
   @supports (width: round(down, 5px, 2px)) {
     .portfolio-asset-view {
-      --k: round(down, min(100cqw / var(--w), 100cqh / var(--h)), 1px);
+      --k: round(down, min(100cqw / var(--w), 100cqh / var(--h)), var(--k-step, 1px));
     }
+  }
+}
+
+@media (min-resolution: 2dppx) {
+  .portfolio-asset-view {
+    --k-step: 0.5px;
   }
 }
 

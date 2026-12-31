@@ -22,11 +22,18 @@ const boss = (group, pixels) => (name, file, description) => ({
 });
 const yeti = boss("Yeti", 80);
 
-// The character's frames are 128 of its own pixels square, mostly empty. "view" is
-// the part to show: [left, top, width, height]. Idle, run and the ground combo share
-// one, so the character stays the same size between them.
-const close = [9, 2, 113, 91];
-const komachi = (name, file, description, view = close) => ({
+// Every character and enemy is shown on a stage of the same size, so they look the
+// same height in the viewer whatever size their pictures are. "view" is the stage,
+// as [left, top, width, height] in the picture's own pixels; it can reach past the
+// picture's edges. The stage is as wide as the widest move, and feet line up on it.
+const stage = [113, 94];
+const floor = 84; // from the top of the stage
+const feetAt = 51; // from the left of the stage
+
+// Komachi's frames are 128 of its own pixels square, with its feet at (60, 86).
+// The air combo flies across the whole frame, so it shows all of it.
+const komachiStage = [60 - feetAt, 86 - floor, ...stage];
+const komachi = (name, file, description, view = komachiStage) => ({
   ...animation(name, `Animation/${file}.gif`, description),
   pixels: 128,
   view,
@@ -34,20 +41,28 @@ const komachi = (name, file, description, view = close) => ({
 });
 const wyvern = boss("Wyvern", 200);
 
-// Art from an unreleased game. Each set is cut to one size, so a character
-// stays the same size from one animation to the next.
-const sprite = (group, name, file, width, height, description) => ({
+// Art from an unreleased game, drawn at the same scale as Komachi.
+const sprite = (group, name, file, pixels, view, description) => ({
   ...animation(name, `FanGame/${file}.webp`, description),
   group,
-  pixels: width,
-  view: [0, 0, width, height],
+  pixels,
+  view,
 });
-const akyuu = (name, file, description) => sprite("Akyuu", name, `akyuu_${file}`, 82, 61, description);
-const eiki = (name, file, description) => sprite("Eiki", name, `eiki_${file}`, 32, 51, description);
-const spirit = (name, file, size, description) => sprite("Spirits & fairy", name, file, size, size, description);
+// "centre" and "feet" are where the character stands in its own picture.
+const standing = (centre, feet) => [centre - feetAt, feet - floor, ...stage];
+const akyuu = (name, file, description) =>
+  sprite("Akyuu", name, `akyuu_${file}`, 82, standing(41, 51), description);
+const eiki = (name, file, description) => sprite("Eiki", name, `eiki_${file}`, 32, standing(16, 51), description);
+// Spirits float, so each one is centred on the stage.
+const spirit = (name, file, size, description) =>
+  sprite("Spirits & fairy", name, file, size, [(size - stage[0]) / 2, (size - stage[1]) / 2, ...stage], description);
+// The creatures are smaller drawings (three image pixels to one of theirs), so their
+// stage is smaller too, which shows them as large as the others.
 const original = (name, file, description) => ({
   ...animation(name, `Enemy/${file}.gif`, description),
   group: "Creatures",
+  pixels: 500 / 3,
+  view: [49, -11, 70, 58],
 });
 const background = (name, file, description) => animation(name, `FanGame/bg_${file}.webp`, description);
 
