@@ -1,6 +1,6 @@
-// On touch screens the ring is flat while it stands still. iPhone Safari can fail
-// to scroll an area inside 3D transforms, so the screen in front is left as an
-// ordinary box; each side screen carries its own perspective and looks the same.
+// On touch screens the ring is flat while it stands still. Phone browsers can be
+// unreliable about touches inside 3D transforms, so the screen in front is left as
+// an ordinary box; each side screen carries its own perspective and looks the same.
 // For a turn the 3D ring comes back. The turn starts one render late, so that the
 // ring is already in place when it begins to move.
 import { useLayoutEffect, useRef, useState } from "react";

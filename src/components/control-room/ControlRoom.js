@@ -8,8 +8,9 @@ import { ControlRoomArrow } from "./ControlRoomArrows";
 import useFlatAtRest from "./hooks/useFlatAtRest";
 import useKeyboardNavigation from "./hooks/useKeyboardNavigation";
 import usePanelGeometry from "./hooks/usePanelGeometry";
+import useRingDrag, { SWING_BACK } from "./hooks/useRingDrag";
 import useScrollForwarding from "./hooks/useScrollForwarding";
-import useSwipeNavigation from "./hooks/useSwipeNavigation";
+import useTouchGestures from "./hooks/useTouchGestures";
 import { panelTransform, ringTransform } from "./utils/panelGeometry";
 import { panelsInView, shortestSteps, wrapIndex } from "./utils/rotationMath";
 
@@ -25,17 +26,25 @@ export default function ControlRoom({ panels, navigation, covered, overlayRef })
   const { settings, geometry } = usePanelGeometry(stage, count);
 
   useKeyboardNavigation(step, !covered && settings.enableKeyboardNavigation);
-  useSwipeNavigation(room, step, settings);
   const front = useCallback(
     () => (covered ? overlayRef.current : scrollers.current[activeId]),
     [covered, activeId, overlayRef],
   );
-  useScrollForwarding(room, front, settings);
-  const { at, flat, moving } = useFlatAtRest(position, Boolean(sweep), room);
+  useScrollForwarding(front, settings);
+  const { drag, turn } = useRingDrag({
+    step,
+    turning: Boolean(sweep),
+    width: geometry.width,
+    animate: settings.enableRotationAnimation,
+  });
+  useTouchGestures(room, front, turn, settings);
+  const { at, flat, moving } = useFlatAtRest(position, Boolean(sweep || drag), room);
+  const ringAt = moving && drag ? at + drag.pull : at;
 
   // Draw only what can be seen. A panel is created the first time it comes into view
   // and then kept, so that videos, scores and typed text are not lost.
-  const inView = panelsInView(sweep?.low ?? position, sweep?.high ?? position, count);
+  const reach = drag ? 1 : 0; // a dragged ring shows a screen further each way
+  const inView = panelsInView(sweep?.low ?? position - reach, sweep?.high ?? position + reach, count);
   inView.forEach((i) => visited.current.add(panels[i].id));
 
   // Move keyboard focus to the new panel, unless it is on the menu, an arrow or a dot.
@@ -62,7 +71,7 @@ export default function ControlRoom({ panels, navigation, covered, overlayRef })
   const gapOffset = (geometry.width + geometry.screenGap) / 2;
 
   const variables = {
-    "--cr-duration": `${duration}ms`,
+    "--cr-duration": `${drag && !drag.held ? SWING_BACK : duration}ms`,
     "--cr-easing": settings.rotationEasing,
     "--cr-side-opacity": settings.adjacentPanelOpacity,
     "--cr-side-shade": 1 - settings.adjacentPanelBrightness,
@@ -75,7 +84,12 @@ export default function ControlRoom({ panels, navigation, covered, overlayRef })
   };
 
   return (
-    <div ref={room} className={`control-room${moving ? " is-turning" : ""}${flat ? " is-flat" : ""}`} style={variables} inert={covered}>
+    <div
+      ref={room}
+      className={`control-room${moving ? " is-turning" : ""}${drag?.held ? " is-dragging" : ""}${flat ? " is-flat" : ""}`}
+      style={variables}
+      inert={covered}
+    >
       {!covered && <h1 className="visually-hidden">Mingwei Zhang, Software &amp; Game Developer</h1>}
       <p className="visually-hidden" aria-live="polite">
         {covered ? "" : `Showing ${panels[index].title}`}
@@ -87,7 +101,7 @@ export default function ControlRoom({ panels, navigation, covered, overlayRef })
           style={{
             width: geometry.width,
             height: geometry.height,
-            transform: flat ? "none" : ringTransform(at, geometry),
+            transform: flat ? "none" : ringTransform(ringAt, geometry),
           }}
         >
           {panels.map((panel, i) => {

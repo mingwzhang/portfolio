@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { categoryNotes, groupNotes, previews } from "./galleryData";
 import { usePanelActive } from "../../../shared/PanelActiveContext";
 import ArtworkCard from "./ArtworkCard";
+import useSwipeSlide from "../../../shared/useSwipeSlide";
 
 /**
  * Shared 2D/3D gallery: preview cards that open a viewer, with keyboard navigation and preloading.
@@ -77,6 +78,7 @@ export default function AssetGalleryViewer({ title, type, categories }) {
     },
     [showImage],
   );
+  const swipeRef = useSwipeSlide(step);
 
   useEffect(() => {
     if (!activeCategory) return undefined;
@@ -195,7 +197,7 @@ export default function AssetGalleryViewer({ title, type, categories }) {
                   )}
 
                   <div className="portfolio-asset-feature">
-                    <div className="portfolio-asset-frame">
+                    <div ref={swipeRef} data-swipe className="portfolio-asset-frame">
                       {selected.view ? (
                         <div
                           className="portfolio-asset-view"

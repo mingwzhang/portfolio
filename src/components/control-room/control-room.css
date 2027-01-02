@@ -71,6 +71,11 @@
   transition: transform var(--cr-duration) var(--cr-easing), opacity var(--cr-duration) var(--cr-easing);
 }
 
+/* Under a finger the ring goes where the finger goes, with no delay. */
+.control-room.is-dragging .control-room-ring {
+  transition: none;
+}
+
 .control-room-panel:not(.is-active) .control-room-scroller * {
   animation-play-state: paused !important;
 }

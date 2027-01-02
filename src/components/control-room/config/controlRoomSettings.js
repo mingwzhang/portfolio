@@ -31,15 +31,14 @@ export const controlRoomSettings = {
   wheelNotch: 50, // px; wheel steps this large are eased, smaller ones (touchpads) are applied at once
   lineStep: 40, // px for an arrow key, or for a wheel that reports lines
   pageShare: 0.875, // of the panel height, for Page Up, Page Down and Space
-  flingFriction: 325, // ms; how long a finger flick outside the panel carries on
+  flingFriction: 325, // ms; how long a finger flick carries on
 
   // Controls
   arrowSize: 46, // px, side arrows
   arrowPlacement: "auto", // "auto" (in the gaps when they are wide enough), "gap" or "bar" (beside the dots)
   indicatorSize: 12, // px, each position dot
-  swipeMinDistance: 60, // px sideways before a swipe counts
-  swipeDirectionRatio: 1.8, // how much more sideways than vertical a swipe must be
-  swipeMaxDuration: 800, // ms
+  swipeMinDistance: 40, // px sideways before a drag turns the room
+  swipeFlickSpeed: 0.3, // px per ms; a quick flick turns it even when shorter
 
   // Switches
   showNavigationArrows: true,

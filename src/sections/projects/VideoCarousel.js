@@ -1,5 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { projects } from "./projectsData";
+import useSwipeSlide from "../../shared/useSwipeSlide";
 
 const PlayIcon = () => (
   <span aria-hidden="true">
@@ -183,6 +184,9 @@ function VideoCarousel() {
     setCurrentIndex((index + projects.length) % projects.length);
   };
 
+  // A finger swipes between projects; the mouse is handled below.
+  const swipeRef = useSwipeSlide((direction) => selectIndex(currentIndex + direction));
+
   const playSelected = () => {
     if (justSwiped.current) {
       justSwiped.current = false;
@@ -219,7 +223,7 @@ function VideoCarousel() {
 
   const handlePointerUp = (event) => {
     setIsTouchingVideoControls(false);
-    if (!pointerStart.current) return;
+    if (!pointerStart.current || event.pointerType !== "mouse") return;
     const deltaX = event.clientX - pointerStart.current.x;
     const deltaY = event.clientY - pointerStart.current.y;
     pointerStart.current = null;
@@ -328,6 +332,8 @@ function VideoCarousel() {
       >
         <div className="featured-project-media">
           <div
+            ref={swipeRef}
+            data-swipe
             className="featured-video-frame"
             onPointerDownCapture={handlePointerDown}
             onPointerUpCapture={handlePointerUp}

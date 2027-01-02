@@ -134,6 +134,7 @@
   border-radius: 7px;
   overflow: hidden;
   touch-action: pan-y;
+  touch-action: pan-y pinch-zoom; /* browsers that do not know this keep the line above */
 }
 
 .featured-video-frame video {
@@ -624,9 +625,10 @@
   }
 }
 
+/* Snapping pulls a short finger drag back to where it began. */
 @media (pointer: coarse) {
-  .featured-video-frame {
-    touch-action: manipulation;
+  .featured-project-picker {
+    scroll-snap-type: none;
   }
 }
 

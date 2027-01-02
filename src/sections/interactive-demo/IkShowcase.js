@@ -1,6 +1,7 @@
 import React, { useRef, useState } from "react";
 import useHideFloatingButtons from "../../shared/useHideFloatingButtons";
 import { ikShowcase as project } from "./ikShowcaseData";
+import useSwipeSlide from "../../shared/useSwipeSlide";
 
 const file = (path) => `${process.env.PUBLIC_URL}/${path}`;
 
@@ -18,6 +19,12 @@ export default function IkShowcase() {
     setHasStarted(false);
   };
 
+  // Swiping the video goes between with and without IK.
+  const swipeRef = useSwipeSlide((direction) => {
+    const { videos } = project;
+    choose(videos[(videos.indexOf(mode) + direction + videos.length) % videos.length]);
+  });
+
   const play = () => {
     setHasStarted(true);
     const request = videoRef.current?.play();
@@ -28,7 +35,7 @@ export default function IkShowcase() {
     <div id="ik-showcase" ref={showcase} className="ik-showcase">
       <div className="featured-project-detail">
         <div className="featured-project-media">
-          <div className="featured-video-frame ik-video-frame">
+          <div ref={swipeRef} data-swipe className="featured-video-frame ik-video-frame">
             <video
               key={mode.id}
               ref={videoRef}
