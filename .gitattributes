@@ -1,0 +1,2 @@
+# Hook scripts must keep Unix line endings, also on Windows.
+security/hooks/* text eol=lf

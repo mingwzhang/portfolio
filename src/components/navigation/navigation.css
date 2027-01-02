@@ -1,0 +1,411 @@
+/* Navigation bar and back-to-top button */
+/* NavBar Base Layout */
+/* A more compact navbar, with the same menu/hide interaction and colors. */
+.portfolio-app .nav-bar {
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  transition: transform 0.3s ease-in-out;
+  background: rgba(4,11,17,.94);
+  border-color: rgba(60,237,226,.3);
+  padding: 7px 16px 0;
+}
+
+.portfolio-app .nav-container.nav-layout {
+  align-items: center;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 9px;
+  display: block;
+  width: min(1330px, 100%);
+  margin: 0 auto;
+  padding: 0 0 29px;
+  position: relative;
+}
+
+/* Base button style for nav items */
+.nav-btn {
+  background: none;
+  border: none;
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out,
+    background 0.2s ease-in-out;
+  text-transform: uppercase;
+}
+
+/* LinkedIn Link: Adjusted for a larger border radius and extra left margin */
+.nav-linkedin {
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+/* Resume Button */
+.nav-resume {
+  display: inline-flex;
+  align-items: center;
+  color: #00ff88;
+  font-weight: bold;
+  transition: transform 0.2s ease-in-out, background 0.2s ease-in-out,
+    box-shadow 0.2s ease-in-out;
+  border-width: 2px;
+  border-style: dashed;
+  border-color: #55e4c5;
+}
+
+/* Hover & Active Effects */
+/* For nav buttons (name, items, resume) */
+.nav-btn:hover,
+.nav-resume:hover,
+.nav-linkedin:hover {
+  transform: scale(1.08);
+  box-shadow: 4px 4px 0 #000;
+  background: linear-gradient(to bottom, #6ad3f381, #48ffe774);
+}
+
+.nav-btn:active,
+.nav-resume:active,
+.nav-linkedin:active {
+  transform: scale(1);
+  box-shadow: 0 0 0 #888;
+}
+
+.scroll-top-btn.show {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid #4ff0ff;
+  background-color: rgba(0, 50, 70, 0.7);
+  color: #4ff0ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-size: 20px;
+  z-index: 999999;
+  pointer-events: auto;
+  opacity: 1;
+  transform: scale(1);
+}
+
+.scroll-top-btn:hover {
+  background-color: rgba(0, 255, 255, 0.3);
+  transform: scale(1.15);
+}
+
+.portfolio-app .nav-bar.hidden {
+  transform: translateY(calc(-100% + 30px));
+}
+
+.portfolio-app .nav-btn:focus-visible {
+  outline: 3px solid #ffee8d;
+  outline-offset: 3px;
+}
+
+.portfolio-app .nav-content {
+  width: 100%;
+}
+
+.portfolio-app .nav-upper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 44px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(96, 224, 229, .16);
+}
+
+.portfolio-app .nav-upper .nav-left {
+  display: flex;
+  justify-content: flex-start;
+  margin: 0;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  gap: 3px;
+  align-items: center;
+}
+
+.portfolio-app .nav-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.portfolio-app .nav-section-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  column-gap: clamp(9px, 1.15vw, 17px);
+  row-gap: 8px;
+  min-height: 60px;
+  padding: 9px 0 12px;
+}
+
+.portfolio-app .nav-section-row .nav-item {
+  white-space: nowrap;
+  max-width: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 43px;
+  color: #ebffff;
+  background: rgba(18, 52, 65, .93);
+  border: 1px solid rgba(88, 213, 218, .48);
+  border-radius: 5px;
+  box-shadow: inset 0 1px 0 rgba(156, 249, 245, .05);
+  transition: background-color .16s ease, border-color .16s ease, transform .16s ease;
+  font-family: "Silkscreen", "Press Start 2P", monospace !important;
+  letter-spacing: .25px;
+  text-shadow: 1px 1px 0 rgba(4, 19, 27, .9);
+  padding: 12px 14px;
+  font-size: clamp(13px, 1.0vw, 15px);
+  line-height: 1.5;
+}
+
+.portfolio-app .nav-actions .nav-btn {
+  margin: 0;
+  white-space: nowrap;
+  max-width: none;
+  font-family: "Silkscreen", "Press Start 2P", monospace !important;
+  letter-spacing: .25px;
+  min-height: 43px;
+  padding: 11px 13px;
+  background-color: rgba(12, 29, 37, .96);
+  border-radius: 4px;
+  text-shadow: 1px 1px 0 #08222b, 0 0 3px rgba(85, 221, 225, .18);
+  line-height: 1.45;
+  font-size: clamp(13px, .95vw, 15px);
+}
+
+.portfolio-app .nav-section-row .nav-item:hover {
+  color: #fff;
+  background: rgba(28, 91, 104, .98);
+  border-color: #71efed;
+  transform: translateY(-2px);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, .35);
+}
+
+.portfolio-app .nav-section-row .nav-item:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.portfolio-app .nav-section-row .nav-item:focus-visible {
+  outline: 3px solid #ffe49d;
+  outline-offset: 3px;
+}
+
+.portfolio-app .nav-upper .nav-name {
+  font-family: "Silkscreen", "Press Start 2P", monospace !important;
+  letter-spacing: .45px;
+  color: #ffdf91;
+  text-shadow: 1px 1px 0 #533b21, 0 0 4px rgba(255, 212, 113, .21);
+  padding: 10px 8px;
+  min-width: 0;
+  max-width: none;
+  line-height: 1.5;
+  font-size: clamp(16px, 1.13vw, 19px);
+  background: rgba(45, 92, 96, .14);
+  border: 1px solid rgba(128, 195, 194, .23);
+  border-radius: 3px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.portfolio-app .nav-actions .nav-github {
+  border: 1px solid rgba(95, 236, 222, .4);
+  color: #f1ffff;
+  border-color: rgba(114, 224, 224, .58);
+}
+
+.portfolio-app .nav-actions .nav-linkedin {
+  background-color: #0875a9;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: #ffffff;
+  border-radius: 3px;
+  font-weight: bold;
+}
+
+.portfolio-app .nav-actions .nav-btn:hover,
+.portfolio-app .nav-actions .nav-item:hover {
+  filter: brightness(1.13);
+}
+
+.portfolio-app .nav-layout .nav-toggle-text {
+  font-size: 14px;
+  line-height: 1.45;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 0 #000;
+  color: #ffffff;
+}
+
+.portfolio-app .nav-upper .nav-name:hover {
+  background: rgba(51, 112, 116, .33);
+  border-color: rgba(148, 220, 213, .55);
+}
+
+.portfolio-app .nav-bar .nav-layout .nav-toggle-btn {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  border: none;
+  z-index: 1100;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(20, 67, 76, .77);
+  border-top: 1px solid rgba(110, 212, 213, .55);
+  color: #ecfffc;
+  box-shadow: none;
+  transition: background-color 160ms ease, border-color 160ms ease;
+  height: 28px;
+}
+
+.portfolio-app .nav-bar .nav-layout .nav-toggle-btn > svg {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.portfolio-app .nav-bar .nav-layout .nav-toggle-btn:hover {
+  background: rgba(37, 113, 119, .95);
+  border-top-color: rgba(158, 244, 233, .83);
+}
+
+.portfolio-app .nav-bar .nav-layout .nav-toggle-btn:focus-visible {
+  outline: 2px solid #ffdf90;
+  outline-offset: -2px;
+}
+
+@media (max-width: 1190px) {
+  .portfolio-app .nav-container.nav-layout {
+    flex-direction: column;
+    gap: 5px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .portfolio-app .nav-section-row {
+    gap: 7px;
+  }
+
+  .portfolio-app .nav-section-row .nav-item {
+    font-size: 13px;
+    padding: 10px 10px;
+  }
+}
+
+@media (max-width: 980px) {
+  .portfolio-app .nav-upper {
+    gap: 7px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  /* Full-width name at the top */
+  .portfolio-app .nav-left {
+    text-align: center;
+  }
+
+  .nav-btn {
+    justify-content: center;
+    justify-items: center;
+    width: 100%;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out,
+      background 0.2s ease-in-out;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .portfolio-app .nav-name {
+    align-items: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .portfolio-app .nav-upper {
+    flex-direction: column;
+    gap: 4px;
+    padding: 4px 0 8px;
+  }
+
+  .portfolio-app .nav-upper .nav-left {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .portfolio-app .nav-actions {
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .portfolio-app .nav-section-row .nav-item {
+    text-align: center;
+    min-height: 46px;
+    white-space: normal;
+    font-size: 12px;
+    padding: 10px 8px;
+  }
+
+  .portfolio-app .nav-section-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .portfolio-app .nav-upper .nav-name {
+    padding: 8px 4px;
+    font-size: 15px;
+  }
+
+  .portfolio-app .nav-actions :is(.nav-resume, .nav-github, .nav-linkedin) {
+    text-align: center;
+    padding: 9px 8px;
+    font-size: 12px;
+    min-height: 40px;
+  }
+
+  .portfolio-app .nav-layout .nav-toggle-text {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  .portfolio-app .nav-section-row .nav-item {
+    font-size: 11px;
+  }
+}
+
+/* Sideways phones: the open menu scrolls instead of running off the screen. */
+@media (max-height: 500px) {
+  .portfolio-app .nav-content {
+    max-height: calc(100vh - 44px);
+    max-height: calc(100dvh - 44px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-app .nav-section-row .nav-item {
+    transition: none;
+  }
+
+  .portfolio-app .nav-bar .nav-layout .nav-toggle-btn {
+    transition: none;
+  }
+}

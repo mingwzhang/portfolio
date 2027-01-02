@@ -1,0 +1,159 @@
+/* Background canvas, floating shapes, click sparks and the effects toggle */
+/* Brief impact sparks emitted by the pointer interaction effect. */
+.impact-effects-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1000000;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.impact-origin {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.impact-flash {
+  position: absolute;
+  left: -6px;
+  top: -6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fffbe4;
+  box-shadow: 0 0 6px 3px #fff, 0 0 16px 5px rgba(80, 240, 255, .9);
+  animation: impact-flash .19s ease-out both;
+}
+
+.impact-ring {
+  position: absolute;
+  left: -5px;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid rgba(210, 255, 255, .95);
+  border-radius: 50%;
+  animation: impact-ring .38s ease-out both;
+}
+
+.impact-spark {
+  position: absolute;
+  left: -1.5px;
+  top: -3px;
+  width: 3px;
+  height: var(--spark-length);
+  border-radius: 2px;
+  background: linear-gradient(to bottom, #fff, #fff4af 40%, #64e9ff 85%, transparent);
+  box-shadow: 0 0 5px rgba(255, 246, 184, .85);
+  transform-origin: center 3px;
+  animation: impact-spark .43s cubic-bezier(.14,.55,.36,1) var(--spark-delay) both;
+}
+
+.portfolio-app.effects-paused .animated-background,
+.portfolio-app.effects-paused .floating-shapes-container,
+.portfolio-app.effects-paused .floating-shape {
+  animation-play-state: paused !important;
+}
+
+.effects-toggle {
+  position: fixed;
+  left: 16px;
+  bottom: 17px;
+  z-index: 100001;
+  min-height: 44px;
+  padding: 10px 13px;
+  background: rgba(4, 24, 34, .92);
+  border: 1px solid #66d6e4;
+  border-radius: 6px;
+  color: #d6ffff;
+  font: 11px/1.4 'Press Start 2P', cursive;
+  box-shadow: 0 2px 13px rgba(0,0,0,.35);
+}
+
+.effects-toggle:hover {
+  background: rgba(10, 64, 75, .96);
+}
+
+.effects-toggle:focus-visible {
+  outline: 3px solid #ffe997;
+  outline-offset: 3px;
+}
+
+.portfolio-app .floating-shape {
+  box-shadow: 0 0 5px rgba(77, 217, 163, .19) !important;
+  filter: drop-shadow(0 0 3px rgba(81, 231, 175, .15));
+  position: absolute;
+}
+
+.animated-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(120deg, #2ecacf, #00a2ff, #ffffff);
+  background-size: cover;
+  animation: backgroundMove 10s ease-in-out infinite alternate;
+}
+
+.floating-shapes-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@media (max-width: 640px) {
+  .effects-toggle {
+    left: 10px;
+    bottom: 12px;
+    padding: 9px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .impact-effects-layer {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  /* Dark fallback for the starfield canvas during mobile pinch-zoom repaints. */
+  /* If the canvas is temporarily not composited, no bright gradient shows through. */
+  canvas.animated-background {
+    background: #121212;
+  }
+}
+
+@keyframes impact-spark {
+  0% { opacity: 1; transform: translate(0, 0) rotate(var(--spark-angle)) scaleY(.6); }
+  75% { opacity: .8; }
+  100% { opacity: 0; transform: translate(var(--spark-x), var(--spark-y)) rotate(var(--spark-angle)) scaleY(.05); }
+}
+
+@keyframes impact-ring {
+  0% { opacity: .95; transform: scale(.2); }
+  100% { opacity: 0; transform: scale(5); }
+}
+
+@keyframes impact-flash {
+  0% { transform: scale(1.5); opacity: 1; }
+  100% { transform: scale(.2); opacity: 0; }
+}
+
+@keyframes backgroundMove {
+  0% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.2);
+  }
+  100% {
+    filter: brightness(1);
+  }
+}

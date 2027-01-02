@@ -1,0 +1,3 @@
+#!/bin/sh
+# Runs before every "git push" and cancels it if private information is found.
+exec node security/check.mjs --push

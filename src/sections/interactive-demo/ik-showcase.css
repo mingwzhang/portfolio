@@ -1,0 +1,55 @@
+/* Motion Capture & IK showcase. Most styling is shared with the featured projects. */
+.ik-showcase {
+  margin: 0 0 28px;
+}
+
+.ik-showcase .ik-video-frame {
+  aspect-ratio: 1008 / 584; /* the size of the videos */
+}
+
+.portfolio-app #ik-showcase .ik-modes {
+  justify-content: center;
+}
+
+.portfolio-app #ik-showcase .ik-modes button {
+  min-width: 96px;
+}
+
+.portfolio-app #ik-showcase .ik-modes button[aria-pressed="true"] {
+  background: #176675;
+  border-color: #4ef5eb;
+}
+
+.portfolio-app #ik-showcase .ik-credits {
+  margin: 14px 0 0;
+  padding: 0 5px;
+  text-align: center;
+  color: #b7cfd2;
+  font-family: var(--body-font) !important;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.portfolio-app #ik-showcase .featured-project-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 11px;
+  margin: 12px 0 0;
+}
+
+/* One column: show the project's name above its video. */
+@media (max-width: 960px) {
+  .portfolio-app #ik-showcase .featured-project-copy {
+    display: contents;
+  }
+
+  .portfolio-app #ik-showcase .featured-project-intro {
+    order: -1;
+    margin-bottom: 0;
+  }
+
+  .portfolio-app #ik-showcase .featured-project-facts {
+    margin-bottom: 0;
+  }
+}

@@ -1,0 +1,118 @@
+/* About me */
+/* One style for the whole text. Everything inside inherits it. */
+.portfolio-app #about .portfolio-about-content {
+  font-family: var(--body-font) !important;
+  font-size: var(--body-size);
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.portfolio-app #about .portfolio-about-content * {
+  font-family: inherit !important;
+}
+
+/* Intro across the top, software and games side by side, closing line below. */
+.portfolio-app #about .portfolio-about-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7em;
+}
+
+.portfolio-app #about .portfolio-about-content p {
+  margin: 0;
+}
+
+.portfolio-app #about .about-lead,
+.portfolio-app #about .about-closing {
+  grid-column: 1 / -1;
+}
+
+.portfolio-app #about .about-software,
+.portfolio-app #about .about-games {
+  padding: 0.6em 0.8em;
+  border-left: 3px solid rgba(90, 162, 214, 0.8);
+  background: rgba(27, 65, 100, 0.45);
+}
+
+.portfolio-app #about .about-games {
+  border-left-color: rgba(72, 212, 216, 0.8);
+  background: rgba(23, 72, 76, 0.45);
+}
+
+@media (max-width: 768px) {
+  .portfolio-app #about .portfolio-about-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+.portfolio-app #about .about-cursor {
+  animation: about-cursor-blink 1s steps(1) infinite;
+}
+
+@keyframes about-cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* The paragraph itself; long words wrap instead of overflowing. */
+.portfolio-app #about .portfolio-about-content.portfolio-about-content {
+  overflow-wrap: break-word;
+  margin: 12px auto 3px;
+  text-align: left;
+  color: #e2f0f2;
+  text-shadow: 0 0 2px rgba(93, 223, 228, .12);
+  max-width: none;
+}
+
+.portfolio-app #about.container {
+  scroll-margin-top: 130px;
+  margin: 26px auto 0;
+  background: rgba(15,24,32,.93);
+  box-shadow: 0 18px 40px rgba(0,0,0,.23);
+  margin-bottom: 40px;
+  background-color: rgba(15, 24, 32, .93) !important;
+  background-image: none !important;
+  background-blend-mode: normal;
+  border: 1px solid rgba(72, 212, 216, .36) !important;
+  border-radius: 12px !important;
+  padding: 28px !important;
+}
+
+.portfolio-app #about .pixel-text {
+  text-shadow: 0 0 2px rgba(89, 238, 238, .39),
+               0 0 5px rgba(58, 205, 218, .14);
+}
+
+.portfolio-app #about h2.pixel-bold-title {
+  font-size: clamp(24px, 1.75vw, 30px);
+  line-height: 1.55;
+  text-align: center;
+  padding: 10px 0;
+  white-space: nowrap;
+  transform: scale(1);
+}
+
+@media (max-width: 768px) {
+  .portfolio-app #about h2.pixel-bold-title {
+    font-size: 20px;
+    margin-bottom: 1rem;
+    transform: scale(0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    text-align: center;
+    padding: 10px 0;
+    flex-wrap: nowrap;
+  }
+}
+
+@media (max-width: 640px) {
+  .portfolio-app #about.container {
+    scroll-margin-top: 55px;
+    padding: 18px 12px !important;
+  }
+}

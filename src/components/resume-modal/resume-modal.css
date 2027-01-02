@@ -1,0 +1,213 @@
+/* Resume viewer */
+.resume-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000000; /* above the back-to-top button */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(2, 12, 19, .91);
+  padding: 6px;
+  overscroll-behavior: contain;
+}
+
+.resume-modal-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 1040px);
+  height: calc(100vh - 12px);
+  height: calc(100dvh - 12px);
+  min-height: 0;
+  overflow: hidden;
+  border: 2px solid #64c9ce;
+  border-radius: 9px;
+  background: #091d27;
+  box-shadow: 0 24px 85px rgba(0, 0, 0, .75);
+  color: #e3f6f4;
+}
+
+.resume-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  background: #102b36;
+  border-bottom: 1px solid #385f68;
+}
+
+.resume-modal-heading {
+  min-width: 0;
+}
+
+.resume-modal-kicker {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  color: #8dd5d4;
+  font: 12px/1.5 'Silkscreen', 'Press Start 2P', monospace;
+}
+
+.resume-modal-header h2 {
+  margin: 4px 0 0;
+  color: #e5f9f6;
+  font: 20px/1.5 'Silkscreen', 'Press Start 2P', monospace;
+}
+
+.resume-modal-open {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  min-height: 44px;
+  margin-left: auto;
+  padding: 0 12px;
+  border: 1px solid #649ca6;
+  border-radius: 5px;
+  background: #153b49;
+  color: #eaffff;
+  font: 13px/1.5 'Silkscreen', 'Press Start 2P', monospace;
+  text-decoration: none;
+}
+
+.resume-modal-open:hover {
+  background: #24566a;
+  color: #eaffff;
+}
+
+.resume-modal-close {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #649ca6;
+  border-radius: 5px;
+  background: #153b49;
+  color: #eaffff;
+}
+
+.resume-modal-close:hover {
+  background: #24566a;
+}
+
+/* Cover the browser's native PDF loading/toolbar flash until it is stable. */
+.resume-modal-viewer {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  background: #263942;
+  position: relative;
+}
+
+.resume-modal-viewer iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: white;
+}
+
+.resume-modal-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  padding: 30px;
+  width: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
+  color: #c7e5e5;
+  font: 18px/1.5 'VT323', monospace;
+}
+
+.resume-modal-message p {
+  margin: 0;
+}
+
+.resume-modal-message-detail {
+  max-width: 600px;
+  font-size: 15px;
+}
+
+.resume-modal-message code {
+  color: #b7f2df;
+  font: inherit;
+}
+
+.resume-modal-close:focus-visible {
+  outline: 3px solid #ffdd7b;
+  outline-offset: 3px;
+}
+
+/* Keep the PDF viewer loaded between opens, but make the closed modal inert. */
+.resume-modal-backdrop.resume-modal-closed {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.resume-modal-preview-shield {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #263942;
+  opacity: 1;
+  transition: opacity .12s ease;
+}
+
+.resume-modal-preview-shield.resume-modal-preview-shield-ready {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .12s ease, visibility 0s linear .12s;
+  pointer-events: none;
+}
+
+.resume-modal-preview-wait {
+  text-align: center;
+  font: 18px/1.5 'VT323', monospace;
+  color: #c7e5e5;
+  padding: 20px;
+}
+
+.resume-modal-preview-wait p {
+  margin: 8px 0 0;
+}
+
+.resume-modal-preview-fallback {
+  font-size: 16px;
+}
+
+.resume-modal-preview-fallback a {
+  color: #b7f2df;
+}
+
+@media (max-width: 680px) {
+  .resume-modal-backdrop {
+    padding: 4px;
+  }
+
+  .resume-modal-panel {
+    height: calc(100dvh - 8px);
+  }
+
+  .resume-modal-header {
+    padding: 7px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resume-modal-close {
+    transition: none;
+  }
+
+  .resume-modal-preview-shield {
+    transition: none;
+  }
+
+  .resume-modal-preview-shield.resume-modal-preview-shield-ready {
+    transition: none;
+  }
+}

@@ -1,0 +1,677 @@
+/* Featured projects browser */
+.portfolio-app #projects {
+  scroll-margin-top: 130px;
+}
+
+/* Featured project selector, video presentation, and project details. */
+/* The detail styles are shared with the IK showcase (#ik-showcase). */
+.featured-picker-row {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.portfolio-app .featured-picker-arrow {
+  flex: 0 0 36px;
+  margin: 6px 0 10px;
+  padding: 0;
+  border-radius: 5px;
+  border: 1px solid rgba(64,242,236,.47);
+  background: rgba(11,52,60,.8);
+  color: white;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.portfolio-app .featured-picker-arrow:hover:not(:disabled) {
+  background: #176675;
+}
+
+.portfolio-app .featured-picker-arrow:disabled {
+  opacity: .3;
+}
+
+.portfolio-app .featured-picker-row.expanded .featured-picker-arrow {
+  display: none;
+}
+
+.featured-project-picker {
+  flex: 1 1 auto;
+  min-width: 0;
+  user-select: none;
+  position: relative;
+  display: flex;
+  gap: 10px;
+  padding: 6px 6px 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(92, 209, 217, .65) transparent;
+}
+
+.featured-project-tab {
+  /* Part of the next button stays in view, to show that the row scrolls. */
+  flex: 0 0 calc((100% - 40px) / 4.5);
+  scroll-snap-align: center;
+  overflow: hidden;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  background: rgba(10,30,37,.88);
+  border: 1px solid rgba(79,191,192,.3);
+  color: white;
+  border-radius: 7px;
+  padding: 6px;
+  transition: transform .18s ease, border-color .18s ease, background .18s ease;
+}
+
+.featured-project-tab:hover {
+  transform: translateY(-2px);
+  border-color: #50dddd;
+}
+
+.featured-project-tab.selected {
+  background: rgba(13,78,90,.85);
+  border: 2px solid #4ef5eb;
+  padding: 5px;
+}
+
+.featured-project-tab img {
+  width: 100%;
+  height: 87px;
+  object-fit: cover;
+  border-radius: 3px;
+  background: #000;
+}
+
+.portfolio-app .featured-project-tab span {
+  display: block;
+  margin-top: 8px;
+  padding: 0 5px 3px;
+  font: 18px/1.15 VT323, monospace;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Snapping would fight a mouse drag. */
+.featured-project-picker.dragging {
+  scroll-snap-type: none;
+}
+
+/* "Show all" lays the same buttons out as a grid. */
+.featured-project-picker.expanded {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  overflow: visible;
+}
+
+.portfolio-app .featured-picker-toggle {
+  display: flex;
+  width: fit-content;
+  margin: 0 auto 22px;
+}
+
+.featured-project-detail {
+  display: grid;
+  grid-template-columns: minmax(0,1.25fr) minmax(300px,1fr);
+  gap: 26px;
+  align-items: start;
+}
+
+.featured-project-media {
+  min-width: 0;
+}
+
+.featured-video-frame {
+  position: relative;
+  aspect-ratio: 16/10;
+  background: #000;
+  border: 1px solid #2c7779;
+  border-radius: 7px;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.featured-video-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: #000;
+}
+
+.featured-play-button > span:first-child {
+  transition: transform .2s;
+  flex: 0 0 70px;
+  width: 70px;
+  height: 70px;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(113, 252, 251, .85);
+  border-radius: 50%;
+  background: rgba(1, 31, 41, .89);
+  box-shadow: 0 2px 14px rgba(0, 0, 0, .40);
+  color: #81fdf5;
+  font: 28px/1 Arial, sans-serif;
+  text-indent: 3px;
+  aspect-ratio: 1 / 1;
+}
+
+.featured-video-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 11px;
+}
+
+.featured-video-controls button {
+  padding: 7px 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(64,242,236,.47);
+  background: rgba(11,52,60,.8);
+  color: white;
+  font: 17px VT323, monospace;
+}
+
+.featured-video-controls span {
+  font: 18px VT323, monospace;
+  white-space: nowrap;
+}
+
+.featured-video-controls button:hover {
+  background: #176675;
+}
+
+.featured-profile-link {
+  text-align: center;
+  margin: 21px 0 0;
+}
+
+.portfolio-app .featured-profile-link a {
+  color: #8bfaff;
+  display: inline-block;
+  padding: 2px 3px;
+  border-radius: 2px;
+  text-underline-offset: 4px;
+  background: rgba(44, 103, 106, .14);
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.portfolio-app .featured-resume-button {
+  position: absolute;
+  z-index: 3;
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 2px solid rgba(113, 252, 251, .85);
+  border-radius: 50%;
+  background: rgba(1, 31, 41, .89);
+  box-shadow: 0 2px 14px rgba(0, 0, 0, .40);
+  color: #81fdf5;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.portfolio-app .featured-resume-button:hover {
+  background: rgba(14, 79, 90, .96);
+}
+
+.portfolio-app .featured-resume-button:focus-visible {
+  outline: 3px solid #ffe49d;
+  outline-offset: 3px;
+}
+
+.portfolio-app .featured-resume-button span {
+  font: 28px/1 Arial, sans-serif;
+  padding: 0;
+  transform: translateX(2px);
+}
+
+.portfolio-app :is(.featured-video-controls button, .featured-video-controls span, .featured-profile-link) {
+  line-height: 1.65;
+  font-size: 15px;
+}
+
+.portfolio-app .featured-video-frame .featured-play-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  flex-direction: column;
+  background: rgba(0,0,0,.12);
+  color: #e2ffff;
+}
+
+.portfolio-app .featured-video-frame .featured-play-button:hover > span:first-child {
+  background: rgba(14, 79, 90, .96);
+  transform: scale(1.08);
+}
+
+.portfolio-app .featured-video-frame .featured-play-button:focus-visible > span:first-child {
+  outline: 3px solid #ffe49d;
+  outline-offset: 3px;
+}
+
+.portfolio-app .featured-profile-link a:hover {
+  color: #fff;
+  background: rgba(58, 132, 136, .39);
+}
+
+.portfolio-app .featured-profile-link a:focus-visible {
+  outline: 2px solid #ffdf90;
+  outline-offset: 2px;
+}
+
+.portfolio-app :is(#projects, #ik-showcase) .featured-project-copy {
+  padding: 0;
+  min-width: 0;
+  color: #e6f0f0;
+  text-align: left;
+}
+
+.portfolio-app :is(#projects, #ik-showcase) .featured-project-intro {
+  border-bottom: 1px solid rgba(102, 181, 184, .34);
+  padding: 3px 0 14px;
+  margin: 0 0 14px;
+}
+
+.portfolio-app :is(#projects, #ik-showcase) .featured-project-intro > .portfolio-kicker {
+  display: block;
+  color: #8edccb;
+  font-size: 15px !important;
+}
+
+.portfolio-app :is(#projects, #ik-showcase) .featured-project-intro h3 {
+  color: #9df5f5;
+  font-size: clamp(21px, 1.55vw, 27px);
+  line-height: 1.52;
+  margin: 9px 0 0;
+  text-shadow: none;
+}
+
+.portfolio-app :is(#projects, #ik-showcase) .featured-project-result {
+  margin: 8px 0 0;
+  color: #ffe2a1;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.portfolio-app :is(#projects, #ik-showcase) .featured-detail-label {
+  display: block;
+  margin: 0 0 8px;
+  font-family: var(--pixel-ui, "Silkscreen", monospace) !important;
+  font-size: 15px;
+  letter-spacing: .35px;
+  line-height: 1.5;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 10px 0;
+  white-space: nowrap;
+}
+
+.portfolio-app :is(#projects, #ik-showcase) .featured-project-overview {
+  background: rgba(27, 65, 100, .45);
+  border-left: 3px solid rgba(90, 162, 214, .8);
+  padding: 11px 12px 12px;
+  margin: 0 0 12px;
+}
+
+.portfolio-app :is(#projects, #ik-showcase) .featured-project-overview > .featured-detail-label {
+  color: #9fd8f8;
+  text-align: left;
+  font-weight: 400;
+}
+
+.portfolio-app :is(#projects, #ik-showcase) .featured-project-overview .featured-project-summary {
+  font: 23px/1.35 VT323, monospace;
+  margin: 0;
+  color: #e5f2f2;
+  font-size: 19px;
+  line-height: 1.7;
+  font-weight: 400;
+}
+
+.portfolio-app :is(#projects, #ik-showcase) .featured-project-facts {
+  display: grid;
+  gap: 9px;
+  margin: 0 0 16px;
+}
+
+.portfolio-app :is(#projects, #ik-showcase) .featured-project-facts > div {
+  margin: 0;
+  border-radius: 3px;
+  padding: 11px 12px 12px;
+  box-shadow: none;
+}
+
+.portfolio-app :is(#projects, #ik-showcase) .featured-project-facts > .featured-project-role {
+  background: rgba(61, 60, 98, .46);
+  border-left: 3px solid rgba(153, 151, 213, .82);
+}
+
+.portfolio-app :is(#projects, #ik-showcase) .featured-project-facts > .featured-project-contribution {
+  background: rgba(24, 76, 78, .45);
+  border-left: 3px solid rgba(85, 198, 186, .8);
+}
+
+.portfolio-app :is(#projects, #ik-showcase) .featured-project-role > .featured-fact-label {
+  color: #c2bff3;
+}
+
+.portfolio-app :is(#projects, #ik-showcase) .featured-project-contribution > .featured-fact-label {
+  color: #97e5d8;
+}
+
+.portfolio-app :is(#projects, #ik-showcase) .featured-project-facts .featured-fact-label {
+  font: 9px/1.5 'Press Start 2P', cursive;
+  text-transform: uppercase;
+  display: block;
+  font-size: 15px;
+  line-height: 1.55;
+  letter-spacing: .25px;
+}
+
+.portfolio-app :is(#projects, #ik-showcase) .featured-project-facts p {
+  font: 20px/1.3 VT323, monospace;
+  margin: 7px 0 0;
+  color: #e7f0f0;
+  font-size: 18px;
+  line-height: 1.72;
+}
+
+.portfolio-app :is(#projects, #ik-showcase) .featured-project-media > .featured-project-links {
+  justify-content: center;
+  margin: 17px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.portfolio-app :is(#projects, #ik-showcase) .featured-project-media > .featured-project-metadata {
+  margin: 20px 0 0;
+  padding: 0 5px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.portfolio-app :is(#projects, #ik-showcase) .featured-project-media .featured-project-metadata > .featured-detail-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+  color: #9dd4d9;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  text-align: left;
+}
+
+.portfolio-app :is(#projects, #ik-showcase) .featured-project-media .featured-project-metadata > .featured-detail-label::before {
+  content: "";
+  display: block;
+  flex: 0 0 4px;
+  height: 13px;
+  border-radius: 1px;
+  background: #69bfbe;
+}
+
+.portfolio-app :is(#projects, #ik-showcase) .featured-project-media .featured-project-metadata > .featured-detail-label::after {
+  content: "";
+  display: block;
+  flex: 1 1 auto;
+  height: 1px;
+  min-width: 15px;
+  background: linear-gradient(to right, rgba(110, 197, 197, .45), transparent);
+}
+
+.portfolio-app :is(#projects, #ik-showcase) .featured-project-media .featured-project-metadata .featured-project-tags {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 0;
+  row-gap: 7px;
+  margin: 0 0 0 14px;
+  padding: 0;
+}
+
+.portfolio-app :is(#projects, #ik-showcase) .featured-project-media .featured-project-metadata .featured-project-tags span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  text-shadow: none;
+  transform: none;
+  transition: none;
+  padding: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #d4e8e9;
+}
+
+.portfolio-app :is(#projects, #ik-showcase) .featured-project-media .featured-project-metadata .featured-project-tags span:first-child {
+  color: #83ddd4;
+}
+
+.portfolio-app :is(#projects, #ik-showcase) .featured-project-media .featured-project-metadata .featured-project-tags span::before {
+  font-family: monospace;
+  font-size: .9em;
+  color: #8eaebb;
+  content: none;
+}
+
+.portfolio-app :is(#projects, #ik-showcase) .featured-project-media .featured-project-metadata .featured-project-tags span + span::before {
+  content: "·";
+  display: inline-block;
+  padding: 0 11px;
+  color: #739fa6;
+  font-family: inherit;
+}
+
+#projects h4 {
+  transform: scale(1);
+}
+
+@media (max-width: 1000px) {
+  .featured-project-tab {
+    flex-basis: calc((100% - 30px) / 3.4);
+  }
+
+  .featured-project-picker.expanded {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .featured-project-detail {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 920px) {
+  .portfolio-app :is(#projects, #ik-showcase) .featured-project-intro h3 {
+    font-size: clamp(20px, 3.2vw, 26px);
+  }
+}
+
+@media (max-width: 768px) {
+  .portfolio-app .featured-video-frame .featured-play-button > span:first-child {
+    flex-basis: 60px;
+    width: 60px;
+    height: 60px;
+    font-size: 24px;
+  }
+
+  .portfolio-app .featured-video-frame .featured-resume-button {
+    width: 60px;
+    height: 60px;
+  }
+
+  .portfolio-app .featured-video-frame .featured-resume-button span {
+    font-size: 24px;
+  }
+
+  .portfolio-app #projects {
+    margin: 0 auto;
+    flex-direction: column;
+    overflow-x: hidden;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  #projects>* {
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+  }
+}
+
+@media (max-width: 640px) {
+
+  .featured-project-tab img {
+    height: 76px;
+  }
+
+  .portfolio-app #projects {
+    scroll-margin-top: 55px;
+  }
+
+  .portfolio-app :is(#projects, #ik-showcase) .featured-project-intro {
+    margin-bottom: 12px;
+  }
+
+  .portfolio-app :is(#projects, #ik-showcase) .featured-project-overview {
+    padding: 10px 11px;
+  }
+
+  .featured-project-picker {
+    gap: 7px;
+  }
+
+  .featured-project-tab {
+    flex-basis: 47%;
+  }
+
+  .portfolio-app .featured-picker-arrow {
+    flex-basis: 30px;
+  }
+
+  .featured-project-picker.expanded {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .portfolio-app :is(#projects, #ik-showcase) .featured-project-overview .featured-project-summary {
+    font-size: 18px;
+  }
+
+  .portfolio-app :is(#projects, #ik-showcase) .featured-project-facts p {
+    font-size: 17px;
+  }
+
+  .portfolio-app :is(#projects, #ik-showcase) .featured-detail-label,
+  .portfolio-app :is(#projects, #ik-showcase) .featured-project-facts .featured-fact-label,
+  .portfolio-app :is(#projects, #ik-showcase) .featured-project-media .featured-project-metadata > .featured-detail-label {
+    font-size: 13px;
+  }
+
+  .portfolio-app :is(#projects, #ik-showcase) .featured-project-intro > .portfolio-kicker {
+    font-size: 13px !important;
+  }
+
+  .portfolio-app :is(#projects, #ik-showcase) .featured-project-media .featured-project-metadata .featured-project-tags span {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 380px) {
+  .featured-project-tab {
+    flex-basis: 70%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featured-project-tab,
+  .featured-play-button > span:first-child {
+    transition: none;
+  }
+
+  .portfolio-app .featured-profile-link a {
+    transition: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .featured-video-frame {
+    touch-action: manipulation;
+  }
+}
+
+/* Keep the floating buttons off the project controls. Screens 1680px and wider
+   have enough space beside the page for both. */
+@media (max-width: 1679px) {
+  body.project-controls-visible .portfolio-app :is(.effects-toggle, .scroll-top-btn) {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+/* Phones: a little more room for each name, so no word is split. */
+@container control-panel (max-width: 659px) {
+  .portfolio-app .control-room #projects .featured-project-tab span {
+    padding-right: 0;
+    padding-left: 0;
+    letter-spacing: 0;
+  }
+}
+
+/* In the control room: smaller project buttons, so the video starts higher. */
+.portfolio-app .control-room #projects .featured-project-tab {
+  padding: 4px;
+}
+
+.portfolio-app .control-room #projects .featured-project-tab.selected {
+  padding: 3px;
+}
+
+.portfolio-app .control-room #projects .featured-project-tab img {
+  height: 60px;
+}
+
+.portfolio-app .control-room #projects .featured-project-tab span {
+  margin-top: 4px;
+  padding-right: 2px;
+  padding-left: 2px;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+/* Narrower too on wide panels. Phones keep their width, or names would split. */
+@container control-panel (min-width: 801px) {
+  .portfolio-app .control-room #projects .featured-project-tab {
+    flex-basis: calc((100% - 40px) / 4.9);
+  }
+}

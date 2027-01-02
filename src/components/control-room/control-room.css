@@ -1,0 +1,510 @@
+/* The control room: a ring of screens seen from inside. */
+.portfolio-app .control-room {
+  position: fixed;
+  top: var(--nav-height, 30px);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+  overscroll-behavior: none;
+}
+
+.control-room-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Only the panels take clicks; the flat ring itself must not block them. */
+.control-room-ring {
+  position: relative;
+  flex: 0 0 auto;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.control-room-panel {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  backface-visibility: hidden;
+  border: var(--cr-border-width) solid var(--cr-border-color);
+  border-radius: 10px;
+  background: var(--cr-background);
+  box-shadow: 0 0 var(--cr-glow) rgba(72, 232, 236, 0.3), inset 0 0 var(--cr-glow) rgba(72, 232, 236, 0.07);
+  opacity: var(--cr-side-opacity);
+}
+
+.control-room-panel.is-active {
+  opacity: 1;
+}
+
+.control-room-panel.is-out-of-view {
+  visibility: hidden;
+}
+
+/* Movement is switched on only while turning, so that resizing does not animate. */
+.control-room.is-turning .control-room-ring {
+  transition: transform var(--cr-duration) var(--cr-easing);
+  will-change: transform;
+}
+
+.control-room.is-turning .control-room-panel {
+  transition: transform var(--cr-duration) var(--cr-easing), opacity var(--cr-duration) var(--cr-easing);
+}
+
+.control-room-panel:not(.is-active) .control-room-scroller * {
+  animation-play-state: paused !important;
+}
+
+.control-room-scroller {
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: inherit;
+  container: control-panel / inline-size;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(72, 232, 236, 0.45) transparent;
+}
+
+/* A screen that has turned away stops moving, even under a finger still on it. */
+.control-room-panel:not(.is-active) .control-room-scroller {
+  overflow-y: hidden;
+}
+
+.control-room-scroller:focus {
+  outline: none;
+}
+
+.control-room-scroller:focus-visible {
+  outline: 2px solid #ffee8d;
+  outline-offset: -5px;
+}
+
+.control-room-select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  border-radius: inherit;
+  background: rgba(0, 0, 0, var(--cr-side-shade));
+}
+
+.control-room-select:hover {
+  background: rgba(0, 0, 0, calc(var(--cr-side-shade) / 2));
+}
+
+/* A section fills its panel; the panel supplies the frame. */
+.portfolio-app .control-room .control-room-content {
+  max-width: none;
+  padding: 8px 0;
+}
+
+.portfolio-app .control-room .control-room-content > .portfolio-section {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* The same selector strength as the page rules in base.css, which these replace. */
+.portfolio-app .control-room .control-room-content > :is(#about, .portfolio-section) {
+  margin: 0;
+  padding-top: 8px;
+  padding-bottom: 12px;
+}
+
+/* About Me keeps its own box, which grows as the text types. */
+.portfolio-app .control-room .control-room-content > #about.container {
+  width: calc(100% - 20px);
+  margin: 4px auto;
+}
+
+/* Arrows: round, to differ from the square ones in the project list. */
+.portfolio-app .control-room-arrow {
+  flex: 0 0 var(--cr-arrow-size);
+  width: var(--cr-arrow-size);
+  height: var(--cr-arrow-size);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 2px solid #4ff0ff;
+  border-radius: 50%;
+  background: rgba(3, 30, 42, 0.92);
+  color: #4ff0ff;
+  box-shadow: 0 0 12px rgba(79, 240, 255, 0.4);
+}
+
+.portfolio-app .control-room-arrow:hover {
+  background: rgba(20, 92, 108, 0.95);
+}
+
+.portfolio-app .control-room-stage .control-room-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* The strip below the screens. It also gives the pause and top buttons their own space. */
+.control-room-bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 76px;
+  padding: 0 8px env(safe-area-inset-bottom, 0px);
+}
+
+/* Many panels on a narrow screen: the dots go onto a second line. */
+.control-room-indicators {
+  display: flex;
+  flex-wrap: wrap;
+  flex: 0 1 auto;
+  justify-content: center;
+  min-width: 0;
+}
+
+.portfolio-app .control-room-dot {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.control-room-dot::before {
+  content: "";
+  width: var(--cr-dot-size);
+  height: var(--cr-dot-size);
+  border-radius: 50%;
+  background: #7d949a;
+}
+
+.control-room-dot[aria-current="true"]::before {
+  background: #29f3ff;
+  box-shadow: 0 0 9px #29f3ff;
+  transform: scale(1.25);
+}
+
+.portfolio-app .control-room-home {
+  position: fixed;
+  right: 80px;
+  bottom: 20px;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 2px solid #4ff0ff;
+  border-radius: 50%;
+  background: rgba(0, 50, 70, 0.7);
+  color: #4ff0ff;
+}
+
+/* The buttons have their own strip here, so they never need hiding. */
+body.project-controls-visible .portfolio-app.control-room-mode :is(.effects-toggle, .scroll-top-btn) {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.portfolio-app.control-room-mode .nav-section-row .nav-item[aria-current="page"] {
+  border: 2px solid #35f3f7;
+  background: rgba(14, 92, 104, 0.98);
+  box-shadow: 0 0 12px rgba(53, 243, 247, 0.55);
+}
+
+/*
+  Section layouts follow the window width, but a panel is narrower than the window.
+  These repeat the narrow layouts by panel width. Below 640px the sections' own
+  phone layouts already apply.
+*/
+@media (min-width: 641px) {
+  @container control-panel (max-width: 1100px) {
+    .portfolio-app .control-room .arch-detail-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    .portfolio-app .control-room .arch-detail-aside {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @container control-panel (max-width: 900px) {
+    .portfolio-app .control-room .featured-project-tab {
+      flex-basis: calc((100% - 30px) / 3.4);
+    }
+
+    .portfolio-app .control-room .featured-project-picker.expanded {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @container control-panel (max-width: 800px) {
+    .portfolio-app .control-room .featured-project-detail {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    .portfolio-app .control-room #ik-showcase .featured-project-copy {
+      display: contents;
+    }
+
+    .portfolio-app .control-room #ik-showcase .featured-project-intro {
+      order: -1;
+      margin-bottom: 0;
+    }
+
+    .portfolio-app .control-room #ik-showcase .featured-project-facts {
+      margin-bottom: 0;
+    }
+  }
+
+  @container control-panel (max-width: 720px) {
+    .portfolio-app .control-room #more-work .portfolio-demo-panel {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .portfolio-app .control-room .portfolio-demo-description {
+      text-align: center;
+    }
+  }
+
+  @container control-panel (max-width: 640px) {
+    .portfolio-app .control-room .featured-project-tab {
+      flex-basis: 47%;
+    }
+
+    .portfolio-app .control-room .featured-project-picker.expanded {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .portfolio-app .control-room #about .portfolio-about-content {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+/* The diagram boxes are stacked in narrow panels, so their words stay whole. */
+@container control-panel (max-width: 480px) {
+  .portfolio-app .control-room .arch-flow-nodes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* On the narrowest screens the pattern's title gets a line of its own. */
+@container control-panel (max-width: 340px) {
+  .portfolio-app .control-room .arch-system-toggle {
+    flex-wrap: wrap;
+  }
+
+  .portfolio-app .control-room .arch-toggle-copy {
+    order: 1;
+    flex-basis: 100%;
+  }
+}
+
+/* Too narrow for the dots and the pause button side by side: use two lines. */
+@media (max-width: 768px) {
+  .control-room-bar {
+    align-items: flex-start;
+    gap: 2px;
+    min-height: 114px;
+    padding: 2px 4px 0;
+  }
+
+  .portfolio-app .control-room-dot {
+    width: 27px;
+  }
+
+  /* Room below the dots for the pause, home and top buttons. */
+  .control-room-bar {
+    padding-bottom: 62px;
+  }
+
+  .portfolio-app .control-room-home {
+    right: 66px;
+    bottom: 12px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .portfolio-app.control-room-mode .scroll-top-btn.show {
+    right: 12px;
+    bottom: 12px;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (max-width: 640px) {
+  .portfolio-app .control-room .control-room-content {
+    padding: 2px 0;
+  }
+
+  .portfolio-app .control-room .control-room-content > #about.container {
+    width: calc(100% - 10px);
+    padding: 16px 9px !important;
+  }
+
+  .portfolio-app .control-room-bar .control-room-arrow {
+    --cr-arrow-size: 44px;
+  }
+}
+
+/* Sideways phones: every bit of height counts. */
+@media (max-height: 500px) {
+  .control-room-bar {
+    min-height: 62px;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+/* Panel headings: the number in the top left corner, the title and its line close together. */
+.portfolio-app .control-room .control-room-content > :is(#about, .portfolio-section) {
+  position: relative;
+  padding-top: 6px;
+}
+
+.portfolio-app .control-room .control-room-content > #about.container {
+  padding-top: 6px !important;
+}
+
+.portfolio-app .control-room :is(#about, .portfolio-section-heading) > .portfolio-kicker {
+  position: absolute;
+  top: 6px;
+  left: 12px;
+  font-size: 13px !important;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.portfolio-app .control-room :is(#about, .portfolio-section) .portfolio-section-heading {
+  margin-bottom: 12px;
+  padding-top: 24px;
+}
+
+.portfolio-app .control-room #about > h2.pixel-bold-title {
+  margin: 24px 0 0 !important;
+}
+
+.portfolio-app .control-room #about > h2.pixel-bold-title,
+.portfolio-app .control-room :is(#about, .portfolio-section) .portfolio-section-heading h2 {
+  padding: 0;
+  font-size: clamp(20px, 1.45vw, 25px);
+  line-height: 1.45;
+  transform: none;
+}
+
+.portfolio-app .control-room :is(#about, .portfolio-section) .portfolio-section-heading h2 {
+  margin: 0 0 2px;
+}
+
+.portfolio-app .control-room :is(#about, .portfolio-section) .portfolio-section-heading p {
+  margin-top: 0;
+  line-height: 1.35 !important;
+}
+
+/*
+  Where the panel is wide enough, the title shares the top row with the number.
+  The width each one needs depends on how long its title is. The architecture
+  title is too long at any size, so it always sits below.
+*/
+@container control-panel (min-width: 600px) {
+  .portfolio-app .control-room #about > h2.pixel-bold-title {
+    margin-top: 0 !important;
+  }
+
+  .portfolio-app .control-room #about > .portfolio-kicker {
+    top: 12px;
+  }
+}
+
+@container control-panel (min-width: 570px) {
+  .portfolio-app .control-room #contact .portfolio-section-heading {
+    padding-top: 0;
+  }
+
+  .portfolio-app .control-room #contact .portfolio-section-heading > .portfolio-kicker {
+    top: 12px;
+  }
+}
+
+@container control-panel (min-width: 800px) {
+  .portfolio-app .control-room #projects .portfolio-section-heading {
+    padding-top: 0;
+  }
+
+  .portfolio-app .control-room #projects .portfolio-section-heading > .portfolio-kicker {
+    top: 12px;
+  }
+}
+
+@container control-panel (min-width: 660px) {
+  .portfolio-app .control-room #more-work .portfolio-section-heading {
+    padding-top: 0;
+  }
+
+  .portfolio-app .control-room #more-work .portfolio-section-heading > .portfolio-kicker {
+    top: 12px;
+  }
+}
+
+@container control-panel (min-width: 860px) {
+  .portfolio-app .control-room #artwork .portfolio-section-heading {
+    padding-top: 0;
+  }
+
+  .portfolio-app .control-room #artwork .portfolio-section-heading > .portfolio-kicker {
+    top: 12px;
+  }
+}
+
+@container control-panel (min-width: 1000px) {
+  .portfolio-app .control-room #skills-section .portfolio-section-heading {
+    padding-top: 0;
+  }
+
+  .portfolio-app .control-room #skills-section .portfolio-section-heading > .portfolio-kicker {
+    top: 12px;
+  }
+}
+
+@container control-panel (max-width: 660px) {
+  .portfolio-app .control-room #about > h2.pixel-bold-title,
+  .portfolio-app .control-room :is(#about, .portfolio-section) .portfolio-section-heading h2 {
+    font-size: 17px;
+  }
+}
+
+/*
+  Large monitors: About Me sits in the middle of its panel. It is placed by its
+  finished height, so it stays put and grows downward as the text types.
+  Its number stays in the panel's top left corner with the others.
+*/
+@media (min-width: 1600px) and (min-height: 900px) {
+  .portfolio-app .control-room .control-room-content > #about.container {
+    margin-top: calc(4px + var(--fit-spare, 0px));
+    padding-top: 18px !important;
+    padding-bottom: 18px !important;
+  }
+
+  .portfolio-app .control-room #about > .portfolio-kicker {
+    top: calc(12px - var(--fit-spare, 0px));
+  }
+}

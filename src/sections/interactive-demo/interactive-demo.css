@@ -1,0 +1,197 @@
+/* Mini-game and section tabs */
+/* Interactive mini-game presentation. */
+
+.portfolio-app .mini-game-score {
+  color: #ffffff;
+  text-shadow: 2px 2px 5px rgba(0, 255, 255, 0.8);
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.portfolio-app #more-work {
+  scroll-margin-top: 130px;
+}
+
+.portfolio-app .portfolio-demo-panel {
+  display: grid;
+  grid-template-columns: minmax(250px,0.8fr) minmax(320px,1fr);
+  gap: 28px;
+  margin: 14px 0 18px;
+  align-items: start;
+}
+
+.portfolio-app .portfolio-demo-description {
+  text-align: left;
+  align-self: start;
+  padding-top: 5px;
+}
+
+.portfolio-app .portfolio-demo-description h3 {
+  font: 16px/1.7 'Press Start 2P', cursive;
+  color: #95faff;
+  margin: 18px 0;
+  animation: none;
+  text-shadow: 0 0 2px rgba(89, 238, 238, .39),
+               0 0 5px rgba(58, 205, 218, .14);
+  line-height: 1.75;
+  font-size: 20px;
+}
+
+.portfolio-app .portfolio-demo-description p {
+  font: 22px/1.4 VT323, monospace;
+  line-height: 1.75;
+  font-size: 19px;
+}
+
+.portfolio-app .portfolio-demo-game {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+  align-self: start;
+}
+
+.portfolio-demo-game .mini-game-container {
+  width: min(100%,440px);
+  height: 350px;
+  max-width: 500px;
+  max-height: 500px;
+  margin: auto;
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 2px solid rgba(0, 255, 255, 0.5);
+  box-shadow: 0px 0px 5px rgba(0, 255, 255, 0.5);
+  background-color: rgba(69, 202, 75, 0.12);
+}
+
+.portfolio-app .portfolio-demo-description > .portfolio-kicker {
+  font-size: clamp(15px, 1.02vw, 18px) !important;
+  line-height: 1.7;
+  letter-spacing: .2px;
+}
+
+@media (max-width: 768px) {
+  .portfolio-app .portfolio-demo-description {
+    padding-top: 0;
+  }
+
+  .portfolio-app .portfolio-demo-description p {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 640px) {
+  .portfolio-app .portfolio-demo-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .portfolio-app .portfolio-demo-description {
+    text-align: center;
+  }
+
+  .portfolio-demo-game .mini-game-container {
+    height: 300px;
+  }
+
+  .portfolio-app #more-work {
+    scroll-margin-top: 55px;
+  }
+}
+
+/* Tabs for the two parts of the section, each with its own color. */
+.portfolio-app #more-work .demo-tabs {
+  display: flex;
+  gap: 4px;
+  align-items: stretch;
+}
+
+.portfolio-app #more-work :is(.demo-tab, .demo-group) {
+  --group: 91, 214, 209;
+}
+
+.portfolio-app #more-work :is(.demo-tab-game, .demo-group-game) {
+  --group: 255, 214, 122;
+}
+
+.portfolio-app #more-work .demo-tab {
+  flex: 1;
+  min-width: 0;
+  min-height: 42px;
+  padding: 6px 8px;
+  border: 2px solid rgba(var(--group), .4);
+  border-bottom-width: 0;
+  border-radius: 8px 8px 0 0;
+  background: rgba(var(--group), .06);
+  color: rgb(var(--group));
+  font-family: "Silkscreen", "Press Start 2P", monospace;
+  font-size: 17px;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.portfolio-app #more-work .demo-tab:hover {
+  background: rgba(var(--group), .14);
+}
+
+.portfolio-app #more-work .demo-tab[aria-selected="true"] {
+  border-color: rgba(var(--group), .85);
+  background: rgba(var(--group), .24);
+  box-shadow: inset 0 3px 0 rgb(var(--group));
+}
+
+.portfolio-app #more-work .demo-tab:focus-visible {
+  outline-offset: -5px;
+}
+
+.portfolio-app #more-work .demo-group {
+  border: 2px solid rgba(var(--group), .65);
+  border-radius: 0 0 10px 10px;
+  overflow: hidden;
+}
+
+.portfolio-app #more-work .demo-group-note {
+  margin: 0;
+  padding: 4px 12px;
+  text-align: center;
+  color: #dcebec;
+  background: rgba(var(--group), .1);
+  font-family: var(--body-font) !important;
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.portfolio-app #more-work .demo-group-body {
+  padding: 18px 16px;
+}
+
+.portfolio-app #more-work .demo-group-body .ik-showcase,
+.portfolio-app #more-work .demo-group-body .portfolio-demo-panel {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .portfolio-app #more-work .demo-tab {
+    padding: 6px 2px;
+    font-size: 13px;
+  }
+
+  .portfolio-app #more-work .demo-group-body {
+    padding: 14px 8px;
+  }
+}
+
+/* Too narrow for the mini-game text and board side by side inside the frame. */
+@media (max-width: 720px) {
+  .portfolio-app #more-work .portfolio-demo-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .portfolio-app .portfolio-demo-description {
+    text-align: center;
+  }
+}
