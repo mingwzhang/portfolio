@@ -11,6 +11,9 @@ import { dialogIsOpen } from "./useKeyboardNavigation";
 const OWN_KEYS = "input, textarea, select, video, [contenteditable='true'], [role='slider']";
 // Where looking for an inner scrolling area ends: the screens and the card are handled here.
 const OUTER = ".control-room-scroller, .developer-id-scroll, body";
+// A drag this long that has not scrolled anything is taken over (see below).
+const STUCK_DISTANCE = 24; // px
+const STUCK_TIME = 80; // ms, enough for the browser to report its own scrolling
 
 // An area between the target and the screen that can still scroll that way by itself.
 const scrollsItself = (target, direction) => {
@@ -112,6 +115,56 @@ export default function useScrollForwarding(roomRef, front, settings) {
       finger = null;
     };
 
+    // Some phone browsers do not scroll an area that sits inside 3D transforms.
+    // If a finger drags over the screen in front and nothing moves, scroll it here.
+    // Once the browser scrolls by itself, the drag is left to it.
+    let drag = null;
+    const dragEnd = (event) => {
+      if (!drag) return;
+      const { area, ownScroll, taken, time, speed } = drag;
+      area.removeEventListener("scroll", ownScroll);
+      drag = null;
+      const flung = event?.type === "touchend" && event.timeStamp - time < 80 && Math.abs(speed) > 0.2;
+      if (taken && flung) scroller.fling(area, speed);
+    };
+    const dragStart = (event) => {
+      dragEnd();
+      const area = frontRef.current();
+      const zoomed = window.visualViewport?.scale > 1.01;
+      if (event.touches.length !== 1 || zoomed || !area?.contains(event.target)) return;
+      const { clientX: x, clientY: y } = event.touches[0];
+      const started = { area, x, y, lastY: y, started: event.timeStamp, time: event.timeStamp, speed: 0 };
+      started.ownScroll = () => (started.native = !started.taken);
+      area.addEventListener("scroll", started.ownScroll, { passive: true });
+      drag = started;
+    };
+    const dragMove = (event) => {
+      if (!drag || drag.native || event.defaultPrevented || event.touches.length !== 1) return;
+      const { area } = drag;
+      if (area !== frontRef.current()) return;
+      const { clientX: x, clientY: y } = event.touches[0];
+      let distance = drag.lastY - y;
+      if (!drag.taken) {
+        const whole = drag.y - y;
+        const upright = Math.abs(whole) > Math.abs(drag.x - x);
+        const room = whole > 0 ? area.scrollHeight - area.clientHeight - area.scrollTop : area.scrollTop;
+        const waited = event.timeStamp - drag.started >= STUCK_TIME;
+        if (!upright || !waited || Math.abs(whole) < STUCK_DISTANCE) return;
+        if (room <= 1 || scrollsItself(event.target, whole)) return;
+        drag.taken = true;
+        distance = whole;
+      } else if (event.timeStamp > drag.time) {
+        drag.speed = 0.8 * (distance / (event.timeStamp - drag.time)) + 0.2 * drag.speed;
+      }
+      scroller.by(area, distance, false);
+      drag.lastY = y;
+      drag.time = event.timeStamp;
+    };
+
+    window.addEventListener("touchstart", dragStart, { passive: true });
+    window.addEventListener("touchmove", dragMove, { passive: true });
+    window.addEventListener("touchend", dragEnd, { passive: true });
+    window.addEventListener("touchcancel", dragEnd, { passive: true });
     window.addEventListener("wheel", wheel, { passive: false });
     window.addEventListener("keydown", key);
     // Only the room: dragging the menu's own strip opens and closes the menu.
@@ -121,6 +174,11 @@ export default function useScrollForwarding(roomRef, front, settings) {
     room.addEventListener("touchcancel", touchEnd, { passive: true });
     return () => {
       scroller.stop();
+      dragEnd();
+      window.removeEventListener("touchstart", dragStart);
+      window.removeEventListener("touchmove", dragMove);
+      window.removeEventListener("touchend", dragEnd);
+      window.removeEventListener("touchcancel", dragEnd);
       window.removeEventListener("wheel", wheel);
       window.removeEventListener("keydown", key);
       room.removeEventListener("touchstart", touchStart);
