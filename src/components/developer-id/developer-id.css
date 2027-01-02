@@ -45,6 +45,14 @@
   visibility: hidden;
 }
 
+/* iPhone Safari can fail to scroll inside a layer that ignores the finger. */
+@media (pointer: coarse) {
+  .developer-id-layer[data-phase="opening"],
+  .developer-id-layer[data-phase="open"] {
+    pointer-events: auto;
+  }
+}
+
 /* Over the menu, to finish on the name button. */
 .developer-id-layer[data-phase="closing"] {
   z-index: 1100;

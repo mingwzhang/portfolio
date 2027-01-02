@@ -136,6 +136,9 @@
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
   container-type: size;
+  /* Sideways swipes are ours (useSwipeSlide); browsers that know no pinch-zoom keep pan-y. */
+  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
 }
 
 .portfolio-asset-illustration.pixel-art {

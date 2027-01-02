@@ -12,7 +12,7 @@ The section components are the same ones the scrolling page used.
 | `utils/panelGeometry.js` | Layout maths |
 | `utils/rotationMath.js` | Short way round, wrap, which panels to draw |
 | `utils/scroller.js` | Moves a scrolling area: eased for a wheel notch, at once for a touchpad, momentum for a flick |
-| `hooks/` | Navigation state, address bar, layout size, swipe, arrow keys, scrolling |
+| `hooks/` | Navigation state, address bar, layout size, finger drags, arrow keys, scrolling |
 | `ControlRoom.js` | Puts it together |
 | `ControlRoomPanel.js` | One screen: frame, scrolling, side-panel click cover |
 | `ControlRoomArrows.js`, `ControlRoomIndicators.js` | Arrows and dots |
@@ -22,15 +22,30 @@ The menu is `components/navigation/NavBar.js`, which reads its buttons from the 
 
 ## Scrolling
 
-The page never scrolls. `useScrollForwarding.js` sends the wheel, the keyboard and fingers to the panel
-in front, from the moment a turn starts. While the Developer ID card is open they go to the card.
+The page never scrolls. `useScrollForwarding.js` sends the wheel and the keyboard to the panel in front,
+from the moment a turn starts. While the Developer ID card is open they go to the card, which a finger
+scrolls the ordinary way.
 
 All wheel events are handled by that hook, over the panel too: the browser ties a scroll gesture to the
 area it started on, so after a turn it would keep moving the screen just left.
-Fingers on the panel itself scroll it the ordinary way.
 
 Left to the browser: zoom, sideways scrolling, inner areas that can still scroll, and dialogs.
 Sensitivity and easing are under "Scrolling" in `controlRoomSettings.js`.
+
+## Finger drags
+
+`useTouchGestures.js` moves every drag in the room itself, so that phone browsers all behave the same:
+
+- up and down scrolls what is in front, and a flick carries on;
+- sideways on a row (projects, skills) drags the row, even from its arrow buttons;
+- sideways anywhere else turns the room, which follows the finger (`useRingDrag.js`);
+- videos and gallery pictures handle their own sideways swipe (`shared/useSwipeSlide.js`, marked `data-swipe`).
+
+Taps, form fields in use, a video's seek bar and two-finger zoom are left to the browser.
+`shared/touch.js` holds what these share.
+
+On touch screens `useFlatAtRest.js` takes the resting ring out of 3D, so the screen in front is an
+ordinary box. The 3D ring comes back for each turn or drag.
 
 ## Geometry
 
