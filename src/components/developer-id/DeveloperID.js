@@ -38,7 +38,14 @@ function DeveloperID({ open, scrollRef, onClose, onNavigate, onResumeClick }) {
         onClick={() => onClose(false)}
         aria-hidden="true"
       />
-      <div ref={layer} className="developer-id-layer" data-phase="closed" inert={!open}>
+      {/* On touch screens this layer takes the taps around the card (see the style sheet). */}
+      <div
+        ref={layer}
+        className="developer-id-layer"
+        data-phase="closed"
+        inert={!open}
+        onClick={(event) => event.target === event.currentTarget && onClose(false)}
+      >
         <div
           ref={card}
           id="developer-id"

@@ -29,6 +29,18 @@
   pointer-events: none;
 }
 
+/* Touch screens at rest (see useFlatAtRest): nothing around the front screen is
+   3D or ignores the finger, so the browser scrolls it like any page. */
+.control-room.is-flat .control-room-ring {
+  transform-style: flat;
+  pointer-events: auto;
+}
+
+.control-room.is-flat .control-room-panel.is-active {
+  z-index: 1;
+  backface-visibility: visible;
+}
+
 .control-room-panel {
   position: absolute;
   inset: 0;

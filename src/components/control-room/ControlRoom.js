@@ -5,6 +5,7 @@ import TopButton from "../navigation/TopButton";
 import ControlRoomPanel from "./ControlRoomPanel";
 import ControlRoomIndicators from "./ControlRoomIndicators";
 import { ControlRoomArrow } from "./ControlRoomArrows";
+import useFlatAtRest from "./hooks/useFlatAtRest";
 import useKeyboardNavigation from "./hooks/useKeyboardNavigation";
 import usePanelGeometry from "./hooks/usePanelGeometry";
 import useScrollForwarding from "./hooks/useScrollForwarding";
@@ -30,6 +31,7 @@ export default function ControlRoom({ panels, navigation, covered, overlayRef })
     [covered, activeId, overlayRef],
   );
   useScrollForwarding(room, front, settings);
+  const { at, flat, moving } = useFlatAtRest(position, Boolean(sweep), room);
 
   // Draw only what can be seen. A panel is created the first time it comes into view
   // and then kept, so that videos, scores and typed text are not lost.
@@ -73,31 +75,37 @@ export default function ControlRoom({ panels, navigation, covered, overlayRef })
   };
 
   return (
-    <div ref={room} className={`control-room${sweep ? " is-turning" : ""}`} style={variables} inert={covered}>
+    <div ref={room} className={`control-room${moving ? " is-turning" : ""}${flat ? " is-flat" : ""}`} style={variables} inert={covered}>
       {!covered && <h1 className="visually-hidden">Mingwei Zhang, Software &amp; Game Developer</h1>}
       <p className="visually-hidden" aria-live="polite">
         {covered ? "" : `Showing ${panels[index].title}`}
       </p>
 
-      <div ref={stage} className="control-room-stage" style={{ perspective: `${geometry.perspective}px` }}>
+      <div ref={stage} className="control-room-stage" style={{ perspective: flat ? undefined : `${geometry.perspective}px` }}>
         <div
           className="control-room-ring"
           style={{
             width: geometry.width,
             height: geometry.height,
-            transform: ringTransform(position, geometry),
+            transform: flat ? "none" : ringTransform(at, geometry),
           }}
         >
           {panels.map((panel, i) => {
             if (!visited.current.has(panel.id)) return null;
             const isActive = i === index;
             const isSide = Math.abs(shortestSteps(index, i, count)) > 0;
+            let transform = panelTransform(i, geometry, isSide ? settings.sidePanelHeightScale : 1);
+            if (flat) {
+              transform = isActive
+                ? "none"
+                : `perspective(${geometry.perspective}px) ${ringTransform(at, geometry)} ${transform}`;
+            }
             return (
               <ControlRoomPanel
                 key={panel.id}
                 panel={panel}
                 fitMinimum={Math.max(settings.fitMinimum, panel.settings?.fitMinimum ?? 0)}
-                transform={panelTransform(i, geometry, isSide ? settings.sidePanelHeightScale : 1)}
+                transform={transform}
                 isActive={isActive}
                 isLive={isActive && !covered}
                 isShown={inView.has(i)}

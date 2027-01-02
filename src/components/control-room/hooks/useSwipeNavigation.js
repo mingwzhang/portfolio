@@ -1,9 +1,10 @@
-// Turns the ring for a clear sideways swipe that starts on plain content.
+// Turns the ring for a clear sideways swipe. It may start on a button or a link:
+// a finger that has travelled this far does not press it.
 import { useEffect } from "react";
 
 // Places where a sideways drag already means something else.
 const OWN_GESTURES =
-  "a, button, input, textarea, select, video, iframe, [role='tablist'], [role='dialog'], " +
+  "input, textarea, select, video, iframe, [role='tablist'], [role='dialog'], " +
   ".featured-video-frame, .skill-row, .mini-game-container, [data-no-swipe]";
 
 const startsOnOwnGesture = (target, boundary) => {

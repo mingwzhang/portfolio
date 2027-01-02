@@ -27,7 +27,10 @@ in front, from the moment a turn starts. While the Developer ID card is open the
 
 All wheel events are handled by that hook, over the panel too: the browser ties a scroll gesture to the
 area it started on, so after a turn it would keep moving the screen just left.
-Fingers on the panel itself scroll it the ordinary way.
+Fingers on the panel itself scroll it the ordinary way. If a drag moves nothing, the hook scrolls it.
+
+On touch screens `useFlatAtRest.js` takes the resting ring out of 3D, because iPhone Safari can fail to
+scroll inside 3D transforms. The 3D ring comes back for each turn.
 
 Left to the browser: zoom, sideways scrolling, inner areas that can still scroll, and dialogs.
 Sensitivity and easing are under "Scrolling" in `controlRoomSettings.js`.
